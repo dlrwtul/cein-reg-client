@@ -255,7 +255,7 @@ public class ClientPreLoader extends Preloader {
                 || m.startsWith("Nothing to be upgraded")) return 1;
         if (m.startsWith("Language setup complete") || m.startsWith("Properties with local preferences")) return 2;
         if (m.startsWith("Checking server connectivity") || m.startsWith("Machine is ONLINE") || m.startsWith("Machine is OFFLINE")) return 3;
-        if (m.startsWith("Biometric device scanning started")) return 4;
+        if (m.startsWith("Biometric device scanning started") || m.startsWith("Scanning port")) return 4;
         if (m.startsWith("Client settings startup sync started") || m.startsWith("Warning : ** NO VALID AUTH-TOKEN")) return 5;
         if (m.startsWith("Job scheduler started")) return 6;
         return -1;
@@ -267,7 +267,9 @@ public class ClientPreLoader extends Preloader {
         if (m.startsWith("Machine is OFFLINE")) return "hors ligne";
         if (m.startsWith("Nothing to be upgraded")) return "aucune mise à niveau";
         if (m.startsWith("Warning : ** NO VALID AUTH-TOKEN")) return "reportée à la connexion";
-        if (m.startsWith("Biometric device scanning started")) return "ports 4501 à 4600";
+        java.util.regex.Matcher ports = java.util.regex.Pattern.compile("Scanning port\\s*(\\d+)\\s*-\\s*(\\d+)").matcher(m);
+        if (ports.find()) return "ports " + ports.group(1) + " à " + ports.group(2);
+        if (m.startsWith("Biometric device scanning started")) return null;
         return null;
     }
 

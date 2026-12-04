@@ -943,6 +943,7 @@ public class BiometricsController extends BaseController /* implements Initializ
 						if (!isStreamStarted) {
 							LOGGER.info(LOG_REG_BIOMETRIC_CONTROLLER, APPLICATION_NAME, APPLICATION_ID,
 									"URL Stream was null for : " + System.currentTimeMillis());
+							io.mosip.registration.cein.CeinSettings.applyMdmPortRange();
 							deviceSpecificationFactory.initializeDeviceMap(true);
 							streamer.setUrlStream(null);
 							generateAlert(RegistrationConstants.ERROR, RegistrationUIConstants.getMessageLanguageSpecific(RegistrationUIConstants.STREAMING_ERROR));

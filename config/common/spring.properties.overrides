@@ -4,3 +4,7 @@ mosip.mandatory-languages=fra
 mosip.optional-languages=
 mosip.min-languages.count=1
 mosip.max-languages.count=1
+# Plage de ports interrogee pour trouver les services biometriques (MDS) quand le serveur n'en
+# definit pas (valeur MOSIP : 4501-4600). Voir aussi mosip.registration.cein.mdm.port-from / port-to.
+mosip.registration.mdm.default.portRangeFrom=4500
+mosip.registration.mdm.default.portRangeTo=4520

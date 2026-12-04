@@ -199,6 +199,7 @@ public class DeviceSettingsController extends BaseController implements Settings
 				&& Integer.parseInt(toPort.getText()) > Integer.parseInt(fromPort.getText())) {
 			ApplicationContext.setGlobalConfigValueOf(RegistrationConstants.MDM_START_PORT_RANGE, fromPort.getText());
 			ApplicationContext.setGlobalConfigValueOf(RegistrationConstants.MDM_END_PORT_RANGE, toPort.getText());
+			io.mosip.registration.cein.CeinSettings.portRangeChangedByOperator();
 			SessionContext.map().put(RegistrationConstants.ISPAGE_NAVIGATION_ALERT_REQ,
 					RegistrationConstants.ENABLE);
 			generateAlert(RegistrationConstants.ALERT_INFORMATION,

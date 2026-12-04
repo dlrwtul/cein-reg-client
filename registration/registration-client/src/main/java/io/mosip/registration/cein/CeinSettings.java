@@ -37,10 +37,38 @@ public final class CeinSettings {
 	public static final String ACK_NAME_FIELDS = "mosip.registration.cein.ack.applicant-name-fields";
 	public static final String DEFAULT_ACK_NAME_FIELDS = "fullName,firstName,middleName,lastName";
 
+	/** Port range scanned for the biometric services (MDS); applied over the server global parameters. */
+	public static final String MDM_PORT_FROM = "mosip.registration.cein.mdm.port-from";
+	public static final String MDM_PORT_TO = "mosip.registration.cein.mdm.port-to";
+	public static final int DEFAULT_MDM_PORT_FROM = 4500;
+	public static final int DEFAULT_MDM_PORT_TO = 4520;
+	private static volatile boolean portRangeChangedByOperator;
+
 	public static final String WINDOW_MIN_WIDTH = "mosip.registration.cein.window.min-width";
 	public static final String WINDOW_MIN_HEIGHT = "mosip.registration.cein.window.min-height";
 
 	private CeinSettings() {
+	}
+
+	/**
+	 * Applies the configured MDS port range (default 4500-4520, MOSIP default 4501-4600) over the
+	 * value synchronised from the server, so that the start-up and the biometric screens do not scan
+	 * 100 ports. A range typed by the operator in Settings > Devices is kept for the session.
+	 */
+	public static void applyMdmPortRange() {
+		if (portRangeChangedByOperator) {
+			return;
+		}
+		int from = getInt(MDM_PORT_FROM, DEFAULT_MDM_PORT_FROM);
+		int to = getInt(MDM_PORT_TO, DEFAULT_MDM_PORT_TO);
+		if (from > 0 && to >= from) {
+			ApplicationContext.setGlobalConfigValueOf("mosip.registration.mdm.portRangeFrom", String.valueOf(from));
+			ApplicationContext.setGlobalConfigValueOf("mosip.registration.mdm.portRangeTo", String.valueOf(to));
+		}
+	}
+
+	public static void portRangeChangedByOperator() {
+		portRangeChangedByOperator = true;
 	}
 
 	public static String getString(String key, String defaultValue) {

@@ -190,6 +190,7 @@ public class ClientApplication extends Application {
 
 		notifyPreloader(new ClientPreLoaderNotification("Biometric device scanning started..."));
 		MosipDeviceSpecificationFactory deviceSpecificationFactory = applicationContext.getBean(MosipDeviceSpecificationFactory.class);
+		io.mosip.registration.cein.CeinSettings.applyMdmPortRange();
 		notifyPreloader(new ClientPreLoaderNotification("Scanning port "+
 				deviceSpecificationFactory.getPortFrom()+" - "+deviceSpecificationFactory.getPortTo()));
 		deviceSpecificationFactory.initializeDeviceMap(false);
