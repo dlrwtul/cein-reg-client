@@ -3405,7 +3405,7 @@ Working on new Css by taleev
 }
 /* capture panel */
 .ceinBioCapture { -fx-background-color: transparent; }
-.ceinBioCard { -fx-padding: 24; }
+.ceinBioCard { -fx-padding: 18 22 18 22; }
 .ceinBioTitle, .biometricTypeLabel {
 	-fx-font-family: 'Space Grotesk SemiBold';
 	-fx-font-size: 20px;
@@ -3413,7 +3413,7 @@ Working on new Css by taleev
 	-fx-padding: 0;
 }
 .ceinBioInstruction { -fx-font-size: 14px; -fx-text-fill: -cein-muted; }
-.ceinBioStage { -fx-background-color: -cein-bg; -fx-background-radius: 10; -fx-padding: 24; }
+.ceinBioStage { -fx-background-color: -cein-bg; -fx-background-radius: 10; -fx-padding: 14; }
 .biometricPaneSelected, .fingerPrintPanesSelected {
 	-fx-background-color: transparent;
 	-fx-border-color: transparent;

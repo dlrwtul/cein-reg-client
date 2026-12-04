@@ -290,10 +290,11 @@ public class GenericBiometricsController extends BaseController {
 
 		retryBox.setVisible(!isExceptionPhoto(modality));
 		thresholdBox.setVisible(!isExceptionPhoto(modality) && isQualityCheckWithSdkEnabled());
-		GridPane.setMargin(thresholdBox, new Insets(0, 0, isQualityCheckWithSdkEnabled() ? 50 : 0,0));
+		GridPane.setMargin(thresholdBox, new Insets(0));
 
 		biometricBox.setVisible(true);
 		biometricType.setText(applicationLabelBundle.getString(modality.name()));
+		updateScanIcon(modality);
 		if (ceinBioInstruction != null) {
 			String key = "ceinBioHint_" + modality.name();
 			ceinBioInstruction.setText(applicationLabelBundle.containsKey(key) ? applicationLabelBundle.getString(key) : "");
@@ -346,6 +347,28 @@ public class GenericBiometricsController extends BaseController {
 		LOGGER.info("{} Biometrics captured", fxControl.getUiSchemaDTO().getId());
 	}
 
+	// CEIN: Scan button icon follows the modality (fingerprint / eye / face)
+	private static final String ICON_FINGERPRINT = "M12 11v2.5c0 3-1 5.5-2.5 7.5M8 5.6A7 7 0 0 1 19 11v2M5 9a7 7 0 0 0-.4 2.3v2M15.5 13c0 3-.6 5.5-1.8 7.6M8.6 11a3.5 3.5 0 0 1 6.9 0";
+	private static final String ICON_EYE = "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z";
+	private static final String ICON_FACE = "M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 10v1M15 10v1M9.5 15c.7.7 1.5 1 2.5 1s1.8-.3 2.5-1";
+
+	private void updateScanIcon(Modality modality) {
+		if (scanBtn == null || !(scanBtn.getGraphic() instanceof javafx.scene.layout.StackPane)) {
+			return;
+		}
+		String content = ICON_FINGERPRINT;
+		if (modality == Modality.IRIS_DOUBLE) {
+			content = ICON_EYE;
+		} else if (isFace(modality) || modality == Modality.EXCEPTION_PHOTO) {
+			content = ICON_FACE;
+		}
+		for (Node node : ((javafx.scene.layout.StackPane) scanBtn.getGraphic()).getChildren()) {
+			if (node instanceof javafx.scene.shape.SVGPath) {
+				((javafx.scene.shape.SVGPath) node).setContent(content);
+			}
+		}
+	}
+
 	private void setExceptionImg() {
 		exceptionImgVBox = new VBox();
 		exceptionImgVBox.setSpacing(5);
@@ -355,8 +378,17 @@ public class GenericBiometricsController extends BaseController {
 		exceptionImgVBox.getChildren().addAll(checkBoxTitle);
 		checkBoxTitle.getStyleClass().add("demoGraphicFieldLabel");
 
-		exceptionImgVBox.getChildren().add(
-				getExceptionImagePane(currentModality, configBioAttributes, nonConfigBioAttributes, fxControl.getUiSchemaDTO().getId()));
+		Pane exceptionPane = getExceptionImagePane(currentModality, configBioAttributes, nonConfigBioAttributes,
+				fxControl.getUiSchemaDTO().getId());
+		if (exceptionPane != null) {
+			// CEIN: smaller hand / eyes picture (children are placed in a 200 x 200 area) so the page scrolls less
+			final double scale = 0.78;
+			exceptionPane.setPrefSize(200 * scale, 200 * scale);
+			exceptionPane.setMinSize(200 * scale, 200 * scale);
+			exceptionPane.setMaxSize(200 * scale, 200 * scale);
+			exceptionPane.getTransforms().add(new javafx.scene.transform.Scale(scale, scale, 0, 0));
+		}
+		exceptionImgVBox.getChildren().add(exceptionPane);
 
 		exceptionImgVBox.setVisible(true);
 		exceptionImgVBox.setManaged(true);

@@ -232,8 +232,15 @@ final class PreviewDemo {
 			fingers.getChildren().add(r);
 		}
 		fingers.setAlignment(Pos.BOTTOM_LEFT);
-		exceptions.add(new VBox(6, t, fingers), 0, 0);
-		Rectangle print = new Rectangle(200, 230, Color.web("#C4CED6"));
+		// as in the controller: 200 x 200 area scaled to 78 %
+		javafx.scene.layout.Pane hand = new Pane(fingers);
+		hand.setPrefSize(156, 156);
+		hand.setMinSize(156, 156);
+		hand.setMaxSize(156, 156);
+		fingers.setLayoutY(60);
+		fingers.getTransforms().add(new javafx.scene.transform.Scale(0.78 * 1.6, 0.78 * 1.6, 0, 0));
+		exceptions.add(new VBox(6, t, hand), 0, 0);
+		Rectangle print = new Rectangle(140, 160, Color.web("#C4CED6"));
 		print.setArcWidth(40);
 		print.setArcHeight(40);
 		((Pane) find(root, "biometricPane")).getChildren().add(print);
