@@ -111,4 +111,80 @@ public final class CeinModal {
 		modal.showAndWait();
 		root.getChildren().clear();
 	}
+
+	/**
+	 * Large dialog for reading content (a dossier preview): header with icon, title, subtitle and a
+	 * close cross, the body filling the card, and a footer with the given actions on the right. The
+	 * size follows the owner window.
+	 */
+	public static void showLarge(Stage owner, String iconPath, String title, String subtitle, Node body,
+			java.util.List<Node> actions, Runnable afterClose) {
+		Stage modal = new Stage(StageStyle.TRANSPARENT);
+		modal.initOwner(owner);
+		modal.initModality(Modality.WINDOW_MODAL);
+
+		SVGPath icon = new SVGPath();
+		icon.setContent(iconPath);
+		icon.getStyleClass().addAll("ceinIconStroke", "ceinIconGreen");
+		StackPane badge = new StackPane(icon);
+		badge.getStyleClass().addAll("ceinModalBadge", "ceinModalBadgeGreen");
+		Label titleLabel = new Label(title);
+		titleLabel.getStyleClass().add("ceinModalTitle");
+		Label subtitleLabel = new Label(subtitle);
+		subtitleLabel.getStyleClass().add("ceinModalSubtitle");
+		VBox titles = new VBox(4, titleLabel, subtitleLabel);
+		HBox.setHgrow(titles, Priority.ALWAYS);
+		SVGPath cross = new SVGPath();
+		cross.setContent("M6 6l12 12M18 6L6 18");
+		cross.getStyleClass().add("ceinIconStroke");
+		Button closeButton = new Button();
+		closeButton.setGraphic(cross);
+		closeButton.getStyleClass().add("ceinIconButton");
+		closeButton.setOnAction(e -> modal.close());
+		HBox header = new HBox(14, badge, titles, closeButton);
+		header.getStyleClass().add("ceinModalHeader");
+
+		StackPane page = new StackPane(body);
+		page.getStyleClass().add("ceinLargePage");
+		VBox.setVgrow(page, Priority.ALWAYS);
+		VBox bodyBox = new VBox(page);
+		bodyBox.getStyleClass().add("ceinModalBody");
+		VBox.setVgrow(bodyBox, Priority.ALWAYS);
+
+		Region spacer = new Region();
+		HBox.setHgrow(spacer, Priority.ALWAYS);
+		HBox footer = new HBox(12);
+		footer.getChildren().add(spacer);
+		footer.getChildren().addAll(actions);
+		footer.setAlignment(Pos.CENTER_RIGHT);
+		footer.getStyleClass().add("ceinModalFooter");
+
+		VBox card = new VBox(header, bodyBox, footer);
+		card.getStyleClass().add("ceinModalCard");
+		card.setPrefWidth(Math.min(1100, Math.max(640, owner.getWidth() * 0.86)));
+		card.setPrefHeight(Math.max(480, owner.getHeight() * 0.88));
+		card.setMinWidth(560);
+		card.setMaxWidth(1100);
+		StackPane root = new StackPane(card);
+		root.getStyleClass().add("ceinModalRoot");
+
+		Scene scene = new Scene(root);
+		scene.setFill(Color.TRANSPARENT);
+		scene.getStylesheets().addAll(owner.getScene().getStylesheets());
+		scene.setOnKeyPressed(e -> {
+			if (e.getCode() == KeyCode.ESCAPE) {
+				modal.close();
+			}
+		});
+		modal.setScene(scene);
+		modal.setOnShown(e -> {
+			modal.setX(owner.getX() + (owner.getWidth() - modal.getWidth()) / 2);
+			modal.setY(owner.getY() + Math.max(8, (owner.getHeight() - modal.getHeight()) / 2));
+		});
+		modal.showAndWait();
+		root.getChildren().clear();
+		if (afterClose != null) {
+			afterClose.run();
+		}
+	}
 }

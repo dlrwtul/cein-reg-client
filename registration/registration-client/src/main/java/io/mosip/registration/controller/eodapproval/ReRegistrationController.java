@@ -208,6 +208,8 @@ public class ReRegistrationController extends BaseController implements Initiali
 				applicationContext.getApplicationLanguageLabelBundle().getString("ceinCopyId"),
 				applicationContext.getApplicationLanguageLabelBundle().getString("ceinCopied")));
 		date.setCellValueFactory(new PropertyValueFactory<PacketStatusVO, String>("createdTime"));
+		date.setCellFactory(column -> new io.mosip.registration.cein.CeinFitCell<>());
+		status.setCellFactory(column -> new io.mosip.registration.cein.CeinFitCell<>());
 		acknowledgementFormPath.setCellValueFactory(new PropertyValueFactory<PacketStatusVO, String>("sourcePath"));
 		status.setCellValueFactory(new PropertyValueFactory<PacketStatusVO, String>("packetStatus"));
 		

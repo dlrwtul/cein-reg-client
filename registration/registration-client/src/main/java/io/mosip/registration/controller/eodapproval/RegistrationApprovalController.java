@@ -48,6 +48,10 @@ import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
+import io.mosip.registration.cein.CeinModal;
+import io.mosip.registration.context.ApplicationContext;
 import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -256,6 +260,8 @@ public class RegistrationApprovalController extends BaseController implements In
 				new PropertyValueFactory<RegistrationApprovalVO, String>(RegistrationConstants.EOD_PROCESS_DATE));
 //		statusComment.setCellValueFactory(new PropertyValueFactory<RegistrationApprovalVO, Image>(
 //				RegistrationConstants.EOD_PROCESS_STATUSCOMMENT));
+		date.setCellFactory(column -> new io.mosip.registration.cein.CeinFitCell<>());
+		operatorId.setCellFactory(column -> new io.mosip.registration.cein.CeinFitCell<>());
 		acknowledgementFormPath.setCellValueFactory(new PropertyValueFactory<RegistrationApprovalVO, String>(
 				RegistrationConstants.EOD_PROCESS_ACKNOWLEDGEMENTFORMPATH));
 		operatorId.setCellValueFactory(new PropertyValueFactory<RegistrationApprovalVO, String>(
@@ -333,6 +339,53 @@ public class RegistrationApprovalController extends BaseController implements In
 		LOGGER.info(LOG_REG_PENDING_APPROVAL, APPLICATION_NAME, APPLICATION_ID, "Page loading has been completed");
 	}
 
+	// CEIN: dossier shown in the preview, reused by the enlarged dialog
+	private String ceinAckContent;
+
+	@FXML
+	private Button ceinExpandBtn;
+
+	/** CEIN: opens the selected dossier in a large dialog, with the decision buttons. */
+	@FXML
+	public void expandPreview() {
+		if (ceinAckContent == null || ceinAckContent.isEmpty() || table.getSelectionModel().getSelectedItem() == null) {
+			return;
+		}
+		ResourceBundle bundle = ApplicationContext.getInstance().getApplicationLanguageLabelBundle();
+		javafx.scene.web.WebView big = new javafx.scene.web.WebView();
+		big.getEngine().loadContent(ceinAckContent);
+		big.setPrefSize(900, 600);
+
+		Button reject = new Button(bundle.getString("reject"));
+		reject.getStyleClass().addAll("ceinDanger", "ceinListAction");
+		Button approve = new Button(bundle.getString("approve"));
+		approve.getStyleClass().addAll("ceinOutline", "ceinListAction");
+		Button close = new Button(bundle.getString("ceinExceptionsDone"));
+		close.getStyleClass().addAll("contiuneButton", "ceinListAction");
+		close.setDefaultButton(true);
+		final ToggleButton[] decision = new ToggleButton[1];
+		reject.setOnAction(e -> {
+			decision[0] = rejectionBtn;
+			((Button) e.getSource()).getScene().getWindow().hide();
+		});
+		approve.setOnAction(e -> {
+			decision[0] = approvalBtn;
+			((Button) e.getSource()).getScene().getWindow().hide();
+		});
+		close.setOnAction(e -> ((Button) e.getSource()).getScene().getWindow().hide());
+		reject.disableProperty().bind(rejectionBtn.disabledProperty());
+		approve.disableProperty().bind(approvalBtn.disabledProperty());
+
+		String id = table.getSelectionModel().getSelectedItem().getId();
+		CeinModal.showLarge((Stage) table.getScene().getWindow(), "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
+				bundle.getString("ceinApprovalPreviewTitle"), id, big, java.util.Arrays.<Node>asList(reject, approve, close),
+				() -> {
+					if (decision[0] != null) {
+						decision[0].fire();
+					}
+				});
+	}
+
 	/**
 	 * Viewing RegistrationAcknowledgement on selecting the Registration record.
 	 */
@@ -345,6 +398,7 @@ public class RegistrationApprovalController extends BaseController implements In
 				authenticateBtn.setDisable(false);
 			}
 
+			ceinAckContent = null;
 			webView.getEngine().loadContent(RegistrationConstants.EMPTY);
 
 			approvalBtn.setVisible(true);
@@ -354,6 +408,7 @@ public class RegistrationApprovalController extends BaseController implements In
 			try{
 				String acknowledgementContent = packetHandlerService.getAcknowledgmentReceipt(table.getSelectionModel().getSelectedItem().getPacketId(),
 						table.getSelectionModel().getSelectedItem().getAcknowledgementFormPath());
+				ceinAckContent = acknowledgementContent;
 				webView.getEngine().loadContent(acknowledgementContent);
 			} catch (RegBaseCheckedException | io.mosip.kernel.core.exception.IOException ex) {
 				LOGGER.error("REGSITRATION_ACKNOWLEDGEMNT_PAGE_LOADING_FAILED", ex);

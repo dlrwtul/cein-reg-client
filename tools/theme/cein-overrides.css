@@ -1340,3 +1340,23 @@
 .ceinDashStatusDotActive { -fx-background-color: #00853F; }
 .ceinDashStatusDotInactive { -fx-background-color: #9AA6B1; }
 .ceinDashStatusDotNew { -fx-background-color: #E8A317; }
+
+/* approval: enlarge button, decision buttons side by side, large dialog */
+.ceinExpandButton { -fx-min-height: 32; -fx-pref-height: 32; -fx-font-size: 14px; -fx-padding: 0 4 0 8; }
+.ceinApprovalPreview .ceinListFooter .ceinListAction { -fx-padding: 0 12 0 12; }
+.ceinModalBadgeGreen { -fx-background-color: #E6F2EB; }
+.ceinLargePage { -fx-background-color: #E3E7EA; -fx-background-radius: 12; -fx-padding: 14; }
+
+/* devices: compact so that the cards are visible at startup */
+.ceinDeviceDetect { -fx-padding: 14 22 14 22; }
+.ceinDeviceCard { -fx-padding: 16 20 18 20; }
+
+/* UIN update options: the card is drawn by the GridPane, the check box inside has no frame of its own */
+.ceinChoiceCard .updateUinCheckBox, .ceinChoiceCard .updateUinCheckBoxSelected, .ceinChoiceCard .check-box {
+	-fx-background-color: transparent; -fx-border-color: transparent; -fx-border-width: 0; -fx-padding: 0; -fx-background-insets: 0;
+}
+/* choice buttons: the selected one stays readable on hover / press / focus */
+.genderSelectedButton:hover, .genderSelectedButton:focused, .genderSelectedButton:pressed, .genderSelectedButton:focused:hover {
+	-fx-background-color: -cein-green-hover; -fx-border-color: -cein-green-hover; -fx-text-fill: white;
+}
+.genderButton:hover, .genderButton:pressed { -fx-text-fill: -cein-green-dark; }

@@ -64,7 +64,7 @@ public class DeviceSettingsController extends BaseController implements Settings
 	private GridPane subContentGridPane;
 
 	@FXML
-	private ScrollPane contentPane;
+	private VBox contentPane;
 
 	// CEIN: "N devices ready" line of the detection card
 	@FXML
@@ -243,7 +243,7 @@ public class DeviceSettingsController extends BaseController implements Settings
 		taskService.start();
 		taskService.setOnSucceeded(event -> {
 			if (taskService.getValue()) {
-				contentPane.setContent(null);
+				contentPane.getChildren().clear();
 				setContent();
 			}
 			getStage().getScene().getRoot().setDisable(false);
@@ -287,7 +287,7 @@ public class DeviceSettingsController extends BaseController implements Settings
 			}
 			GridPane gridPane = createGridPane(columnsCount);
 			addContentToGridPane(gridPane, biometricDevices, scannerDevices);
-			contentPane.setContent(gridPane);
+			contentPane.getChildren().setAll(gridPane);
 			
 			SessionContext.map().put(RegistrationConstants.ISPAGE_NAVIGATION_ALERT_REQ,
 					RegistrationConstants.ENABLE);

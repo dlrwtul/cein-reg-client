@@ -43,51 +43,44 @@
     <HBox fx:id="ceinSettingsTabs" spacing="24.0" styleClass="ceinSettingsTabs" GridPane.rowIndex="1" />
     <Label fx:id="headerLabel" managed="false" visible="false" />
 
-    <VBox spacing="16.0" styleClass="ceinListPage" GridPane.rowIndex="2">
-      <children>
-        <!-- device detection -->
-        <GridPane fx:id="subContentGridPane" hgap="24.0" styleClass="ceinCard, ceinDeviceDetect">
-          <columnConstraints>
-            <ColumnConstraints hgrow="ALWAYS" />
-            <ColumnConstraints halignment="RIGHT" />
-          </columnConstraints>
+    <!-- the whole page scrolls: detection card on one compact row, then the device cards -->
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="ceinHomeScroll" GridPane.rowIndex="2">
+      <content>
+        <VBox spacing="16.0" styleClass="ceinListPage">
           <children>
-            <VBox spacing="18.0">
+            <!-- device detection -->
+            <GridPane fx:id="subContentGridPane" hgap="28.0" styleClass="ceinCard, ceinDeviceDetect">
+              <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="220.0" />
+                <ColumnConstraints hgrow="NEVER" />
+                <ColumnConstraints halignment="RIGHT" hgrow="NEVER" />
+              </columnConstraints>
               <children>
                 <HBox alignment="CENTER_LEFT" spacing="14.0">
                   <children>
                     <SVGPath content="M12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2" styleClass="ceinIconStroke, ceinIconGreen, ceinDetectIcon" />
-                    <VBox spacing="2.0">
+                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
                       <children>
                         <Label styleClass="ceinCardTitle" text="%ceinDeviceDetection" />
                         <Label styleClass="ceinMuted" text="%ceinDevicePortHint" wrapText="true" />
+                        <Label fx:id="ceinDeviceSummary" styleClass="ceinDeviceSummary" />
                       </children>
                     </VBox>
                   </children>
                 </HBox>
-                <HBox alignment="BOTTOM_LEFT" spacing="12.0" styleClass="ceinPortRange">
+                <HBox alignment="BOTTOM_LEFT" spacing="12.0" styleClass="ceinPortRange" GridPane.columnIndex="1">
                   <children>
                     <VBox spacing="6.0">
                       <children>
-                        <HBox alignment="CENTER_LEFT" spacing="6.0">
-                          <children>
-                            <SVGPath content="M4 9h16M4 15h16M9 4v16M15 4v16" scaleX="0.7" scaleY="0.7" styleClass="ceinIconStroke" />
-                            <Label styleClass="ceinFieldLabel" text="%fromPort" />
-                          </children>
-                        </HBox>
-                        <TextField fx:id="fromPort" prefWidth="130.0" promptText="%fromPort" styleClass="deviceSettingsTextFieldStyle" />
+                        <Label styleClass="ceinFieldLabel" text="%fromPort" />
+                        <TextField fx:id="fromPort" prefWidth="110.0" promptText="%fromPort" styleClass="deviceSettingsTextFieldStyle" />
                       </children>
                     </VBox>
                     <SVGPath content="M5 12h14M13 6l6 6-6 6" styleClass="ceinIconStroke, ceinPortArrow" />
                     <VBox spacing="6.0">
                       <children>
-                        <HBox alignment="CENTER_LEFT" spacing="6.0">
-                          <children>
-                            <SVGPath content="M4 9h16M4 15h16M9 4v16M15 4v16" scaleX="0.7" scaleY="0.7" styleClass="ceinIconStroke" />
-                            <Label styleClass="ceinFieldLabel" text="%toPort" />
-                          </children>
-                        </HBox>
-                        <TextField fx:id="toPort" prefWidth="130.0" promptText="%toPort" styleClass="deviceSettingsTextFieldStyle" />
+                        <Label styleClass="ceinFieldLabel" text="%toPort" />
+                        <TextField fx:id="toPort" prefWidth="110.0" promptText="%toPort" styleClass="deviceSettingsTextFieldStyle" />
                       </children>
                     </VBox>
                     <Button fx:id="submit" graphicTextGap="8.0" managed="${submit.visible}" minWidth="-Infinity" mnemonicParsing="false" onAction="#modifyPortRange" styleClass="ceinOutline, ceinListAction" text="%ceinSave" visible="false">
@@ -97,23 +90,18 @@
                     </Button>
                   </children>
                 </HBox>
-              </children>
-            </VBox>
-            <VBox alignment="CENTER_RIGHT" spacing="10.0" GridPane.columnIndex="1" GridPane.valignment="BOTTOM">
-              <children>
-                <Label fx:id="ceinDeviceSummary" styleClass="ceinDeviceSummary" />
-                <Button graphicTextGap="10.0" minWidth="-Infinity" mnemonicParsing="false" onAction="#scanForDevices" styleClass="contiuneButton, ceinListAction" text="%ceinScanNow">
+                <Button graphicTextGap="10.0" minWidth="-Infinity" mnemonicParsing="false" onAction="#scanForDevices" styleClass="contiuneButton, ceinListAction" text="%ceinScanNow" GridPane.columnIndex="2" GridPane.valignment="BOTTOM">
                   <graphic>
                     <SVGPath content="M20 11a8 8 0 0 0-14.6-4.5L3 9M3 4v5h5M4 13a8 8 0 0 0 14.6 4.5L21 15M21 20v-5h-5" styleClass="ceinIconStroke, ceinIconOnPrimary" />
                   </graphic>
                 </Button>
               </children>
-            </VBox>
+            </GridPane>
+            <VBox fx:id="contentPane" />
           </children>
-        </GridPane>
-        <ScrollPane fx:id="contentPane" fitToHeight="true" fitToWidth="true" styleClass="ceinFormScroll" VBox.vgrow="ALWAYS" />
-      </children>
-    </VBox>
+        </VBox>
+      </content>
+    </ScrollPane>
     <StackPane fx:id="progressIndicatorPane" styleClass="ceinTableBusy" visible="false" GridPane.rowIndex="2">
       <children>
         <ProgressIndicator fx:id="progressIndicator" maxHeight="48.0" maxWidth="48.0" progress="0.0" />

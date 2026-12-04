@@ -44,7 +44,7 @@
     <GridPane fx:id="approveRegistrationRootSubPane" hgap="20.0" styleClass="ceinListPage" GridPane.rowIndex="1">
       <columnConstraints>
         <ColumnConstraints hgrow="ALWAYS" minWidth="480.0" />
-        <ColumnConstraints maxWidth="420.0" minWidth="270.0" prefWidth="380.0" />
+        <ColumnConstraints maxWidth="420.0" minWidth="300.0" prefWidth="380.0" />
       </columnConstraints>
       <rowConstraints>
         <RowConstraints vgrow="ALWAYS" />
@@ -118,11 +118,16 @@
         <!-- preview of the selected application -->
         <VBox styleClass="ceinCard, ceinListCard, ceinApprovalPreview" GridPane.columnIndex="1">
           <children>
-            <VBox spacing="2.0" styleClass="ceinApprovalPreviewHeader">
+            <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="ceinApprovalPreviewHeader">
               <children>
-                <Label styleClass="ceinOverline" text="%ceinApprovalPreviewTitle" />
+                <Label maxWidth="Infinity" styleClass="ceinOverline" text="%ceinApprovalPreviewTitle" HBox.hgrow="ALWAYS" />
+                <Button fx:id="ceinExpandBtn" graphicTextGap="6.0" minWidth="-Infinity" mnemonicParsing="false" onAction="#expandPreview" styleClass="ceinLinkButton, ceinExpandButton" text="%ceinPreviewExpand">
+                  <graphic>
+                    <SVGPath content="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" styleClass="ceinIconStroke, ceinIconGreen" />
+                  </graphic>
+                </Button>
               </children>
-            </VBox>
+            </HBox>
             <GridPane fx:id="imageAnchorPane" styleClass="imageAnchorPaneStyle" VBox.vgrow="ALWAYS">
               <columnConstraints>
                 <ColumnConstraints hgrow="ALWAYS" />
@@ -134,9 +139,9 @@
                 <WebView fx:id="webView" prefHeight="-1.0" prefWidth="-1.0" />
               </children>
             </GridPane>
-            <FlowPane alignment="CENTER_RIGHT" hgap="10.0" vgap="8.0" styleClass="ceinListFooter">
+            <HBox alignment="CENTER" spacing="10.0" styleClass="ceinListFooter">
               <children>
-                <ToggleButton fx:id="rejectionBtn" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" onAction="#updateStatus" styleClass="ceinDanger, ceinListAction" text="%reject">
+                <ToggleButton fx:id="rejectionBtn" graphicTextGap="8.0" maxWidth="Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#updateStatus" HBox.hgrow="ALWAYS" styleClass="ceinDanger, ceinListAction" text="%reject">
                   <graphic>
                     <StackPane>
                       <children>
@@ -146,7 +151,7 @@
                     </StackPane>
                   </graphic>
                 </ToggleButton>
-                <ToggleButton fx:id="approvalBtn" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" onAction="#updateStatus" styleClass="ceinOutline, ceinListAction" text="%approve">
+                <ToggleButton fx:id="approvalBtn" graphicTextGap="8.0" maxWidth="Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#updateStatus" HBox.hgrow="ALWAYS" styleClass="ceinOutline, ceinListAction" text="%approve">
                   <graphic>
                     <StackPane>
                       <children>
@@ -157,7 +162,7 @@
                   </graphic>
                 </ToggleButton>
               </children>
-            </FlowPane>
+            </HBox>
           </children>
         </VBox>
 

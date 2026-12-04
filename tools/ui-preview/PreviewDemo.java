@@ -137,7 +137,7 @@ final class PreviewDemo {
 					}
 					g.add(card, i % 2, i / 2);
 				}
-				((javafx.scene.control.ScrollPane) ns.get("contentPane")).setContent(g);
+				((VBox) ns.get("contentPane")).getChildren().setAll(g);
 				Label sum = (Label) ns.get("ceinDeviceSummary");
 				sum.setText(MessageFormat.format(b.getString("ceinDevSummary"), 3, 1));
 				sum.getStyleClass().add("ceinDeviceMissing");

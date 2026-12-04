@@ -387,6 +387,11 @@ public class PacketUploadController extends BaseController implements Initializa
 				applicationContext.getApplicationLanguageLabelBundle().getString("ceinCopied")));
 		regType.setCellValueFactory(new PropertyValueFactory<>("packetStatus"));
 		regDate.setCellValueFactory(new PropertyValueFactory<>(RegistrationConstants.PACKET_UPLOAD_DATE));
+		regDate.setCellFactory(column -> new io.mosip.registration.cein.CeinFitCell<>());
+		regType.setCellFactory(column -> new io.mosip.registration.cein.CeinFitCell<>());
+		clientStatus.setCellFactory(column -> new io.mosip.registration.cein.CeinFitCell<>());
+		serverStatus.setCellFactory(column -> new io.mosip.registration.cein.CeinFitCell<>());
+		operatorId.setCellFactory(column -> new io.mosip.registration.cein.CeinFitCell<>());
 		slno.setCellValueFactory(new PropertyValueFactory<>(RegistrationConstants.PACKET_UPLOAD_SNO));
 		clientStatus.setCellValueFactory(new PropertyValueFactory<>(RegistrationConstants.PACKET_CLIENT_STATUS));
 		serverStatus.setCellValueFactory(new PropertyValueFactory<>(RegistrationConstants.PACKET_SERVER_STATUS));
