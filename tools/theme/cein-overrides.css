@@ -727,11 +727,7 @@
 .progress-barGreen > .bar { -fx-background-color: -cein-green; }
 .progress-barRed > .bar { -fx-background-color: -cein-error; }
 #thresholdBar { -fx-border-color: -cein-ink; -fx-border-width: 0 2 0 0; }
-.ceinBioAttemptsBlock {
-	-fx-padding: 14 0 14 0;
-	-fx-border-color: -cein-line-soft transparent -cein-line-soft transparent;
-	-fx-border-width: 1 0 1 0;
-}
+.ceinBioAttemptsBlock { -fx-padding: 10 0 0 0; }
 /* attempts: "Attempt n / score" cards, the selected one has a green border */
 .qualityLabelGrey, .qualityLabelGreen, .qualityLabelRed {
 	-fx-min-height: 56;

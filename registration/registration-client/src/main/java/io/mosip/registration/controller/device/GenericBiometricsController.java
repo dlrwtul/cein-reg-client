@@ -257,6 +257,10 @@ public class GenericBiometricsController extends BaseController {
 		if (ceinBioExceptions != null && checkBoxPane != null) {
 			// CEIN: the exceptions block is shown only for modalities that have an exception pane
 			final javafx.scene.layout.VBox exceptionsBlock = ceinBioExceptions;
+			if (applicationLabelBundle.containsKey("ceinExceptionsHint")) {
+				javafx.scene.control.Tooltip.install(exceptionsBlock,
+						new javafx.scene.control.Tooltip(applicationLabelBundle.getString("ceinExceptionsHint")));
+			}
 			exceptionsBlock.setVisible(!checkBoxPane.getChildren().isEmpty());
 			checkBoxPane.getChildren().addListener((javafx.collections.ListChangeListener<Node>) change ->
 					exceptionsBlock.setVisible(!change.getList().isEmpty()));
