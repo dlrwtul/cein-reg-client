@@ -61,10 +61,22 @@ public final class CeinShell {
 			fill(screen);
 			shell.setCenter(screen);
 			setTitle(screen, titleFor(screen.getId()));
+			localizeTables(screen);
 			return shell;
 		} catch (RuntimeException e) {
 			LOGGER.error("CEIN shell not applied", e);
 			return screen;
+		}
+	}
+
+	/** Replaces the untranslated JavaFX "No content in table" of the tables of a screen. */
+	private static void localizeTables(Node screen) {
+		for (Node node : screen.lookupAll(".table-view")) {
+			if (node instanceof javafx.scene.control.TableView && ((javafx.scene.control.TableView<?>) node).getPlaceholder() == null) {
+				Label empty = new Label(label("ceinTableEmpty", "Aucun élément à afficher"));
+				empty.getStyleClass().add("ceinMuted");
+				((javafx.scene.control.TableView<?>) node).setPlaceholder(empty);
+			}
 		}
 	}
 

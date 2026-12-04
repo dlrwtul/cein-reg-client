@@ -958,3 +958,40 @@
 .ceinChipGreen { -fx-background-color: -cein-green-light; -fx-text-fill: -cein-green-dark; }
 .tab .ceinTabCurrent .ceinStepNumber, .tab:selected .ceinTabCurrent .ceinStepNumber { -fx-text-fill: white; }
 .ceinRequiredStar, .label .ceinRequiredStar, .ceinRequiredStar .text { -fx-text-fill: -cein-error; -fx-fill: -cein-error; }
+
+/* ---------- list screens: packet upload, approval, re-registration (designs "EnvoiPaquets", "Approbation") ---------- */
+.ceinListPage { -fx-background-color: -cein-bg; -fx-padding: 24 32 24 32; }
+.ceinListCard { -fx-padding: 0; -fx-background-radius: 12; }
+.ceinListToolbar { -fx-padding: 14 16 14 16; -fx-border-color: transparent transparent -cein-line-soft transparent; -fx-border-width: 0 0 1 0; }
+.ceinSearchField { -fx-pref-height: 44; -fx-padding: 0 12 0 40; -fx-pref-width: 420; }
+.ceinSearchIcon { -fx-translate-x: 14; -fx-stroke: -cein-muted; }
+.ceinToolbarButton { -fx-min-height: 40; -fx-pref-height: 40; -fx-font-size: 14px; -fx-padding: 0 14 0 14; }
+.ceinLinkButton { -fx-text-fill: -cein-green; -fx-font-family: 'Inter Medium'; -fx-min-height: 40; }
+.ceinLinkButton:hover { -fx-text-fill: -cein-green-dark; -fx-underline: true; -fx-background-color: transparent; }
+.filterCombobox { -fx-pref-height: 40; -fx-pref-width: 180; }
+.ceinTable { -fx-background-color: white; -fx-border-color: transparent; -fx-background-radius: 0; -fx-border-radius: 0; }
+.ceinTable .column-header-background { -fx-background-radius: 0; }
+.ceinTable .table-row-cell { -fx-cell-size: 48; -fx-border-color: -cein-line-soft transparent transparent transparent; -fx-border-width: 1 0 0 0; }
+.ceinTable .table-cell { -fx-alignment: center-left; -fx-padding: 0 8 0 8; -fx-text-fill: -cein-ink; -fx-font-size: 14px; }
+.ceinMonoColumn .table-cell, .ceinMonoColumn { -fx-font-family: 'Monospaced'; -fx-font-size: 13px; }
+.ceinListFooter { -fx-background-color: #FAFBFB; -fx-padding: 14 16 14 16; -fx-border-color: -cein-line-soft transparent transparent transparent; -fx-border-width: 1 0 0 0; -fx-background-radius: 0 0 12 12; }
+.ceinListSelection { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 14px; -fx-text-fill: -cein-ink; }
+.ceinListAction { -fx-min-height: 44; -fx-pref-height: 44; -fx-font-size: 15px; -fx-padding: 0 20 0 18; }
+.ceinTableBusy { -fx-background-color: rgba(255,255,255,0.7); }
+.ceinApprovalPreview { -fx-pref-width: 400; }
+.ceinApprovalPreviewHeader { -fx-padding: 16 20 12 20; -fx-border-color: transparent transparent -cein-line-soft transparent; -fx-border-width: 0 0 1 0; }
+.ceinIconGreen { -fx-stroke: -cein-green; }
+.checkbox .box, .uploadCheckBox .box { -fx-background-radius: 4; -fx-border-radius: 4; -fx-border-color: -cein-border; -fx-background-color: white; }
+.checkbox:selected .box { -fx-background-color: -cein-green; -fx-border-color: -cein-green; }
+.checkbox:selected .mark { -fx-background-color: white; }
+.tableId { -fx-font-family: 'Inter'; -fx-font-size: 14px; }
+.ceinMonoColumn .table-cell { -fx-font-family: 'Monospaced'; -fx-font-size: 13px; }
+#saveToDevice, #formValidationButton { -fx-background-color: white; }
+#saveToDevice:hover { -fx-background-color: -cein-green-light; }
+#uploadBtn { -fx-background-color: -cein-green; }
+#uploadBtn:hover { -fx-background-color: -cein-green-hover; }
+#uploadBtn:disabled { -fx-background-color: -cein-line; }
+.table-cell.ceinMonoColumn { -fx-font-family: 'Monospaced'; -fx-font-size: 13px; }
+.table-cell.ceinDecisionApproved { -fx-text-fill: -cein-green-dark; -fx-font-family: 'Inter SemiBold'; }
+.table-cell.ceinDecisionRejected { -fx-text-fill: -cein-error; -fx-font-family: 'Inter SemiBold'; }
+.table-cell.ceinBlockedWords { -fx-text-fill: -cein-warning; -fx-font-size: 12px; -fx-font-family: 'Inter SemiBold'; }

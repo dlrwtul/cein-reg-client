@@ -70,6 +70,23 @@ final class PreviewDemo {
 				((Label) find(root, "versionValueLabel")).setText("1.2.0.2-cein");
 				return root;
 			}
+			case "PacketUpload":
+				table(root, new String[] { "checkBoxColumn", "slno", "fileNameColumn", "regDate", "regType", "clientStatus", "serverStatus", "operatorId" },
+						new String[][] { { "", "1", "10001100010002 20261127101512", "27/11/2026", "Nouvel enregistrement", "Approuvé", "—", "operateur.dk01" },
+								{ "", "2", "10001100010002 20261127095108", "27/11/2026", "Nouvel enregistrement", "Rejeté", "—", "operateur.dk02" },
+								{ "", "3", "10001100010002 20261126160344", "26/11/2026", "Mise à jour UIN", "Approuvé", "Échec : réessayer", "operateur.dk01" },
+								{ "", "4", "10001100010002 20261126151021", "26/11/2026", "Carte perdue", "Envoyé", "Reçu", "operateur.dk02" } });
+				setText(root, "ceinSelectedCount", MessageFormat.format(b.getString("ceinPacketsSelected"), 3));
+				setText(root, "ceinPageTitle", b.getString("ceinTitlePackets"));
+				return root;
+			case "RegistrationPendingApproval":
+				table(root, new String[] { "slno", "id", "date", "operatorId", "statusComment" },
+						new String[][] { { "1", "10001100010002 20261127104230", "27/11 10:42", "operateur.dk01", "" },
+								{ "2", "10001100010002 20261127101512", "27/11 10:15", "operateur.dk01", "Approuvé" },
+								{ "3", "10001100010002 20261127095108", "27/11 09:51", "operateur.dk02", "Rejeté" },
+								{ "4", "10001100010002 20261127092033", "27/11 09:20", "operateur.dk02", "" } });
+				setText(root, "ceinPageTitle", b.getString("ceinTitleApproval"));
+				return root;
 			case "RegistrationOfficerLayout":
 				home(root, b);
 				return root;
@@ -252,5 +269,17 @@ final class PreviewDemo {
 			GridPane.setHgrow(v, Priority.ALWAYS);
 			tiles.add(tile, i, 0);
 		}
+	}
+
+	@SuppressWarnings({ "unchecked", "rawtypes" })
+	private static void table(Parent root, String[] columns, String[][] rows) {
+		javafx.scene.control.TableView table = (javafx.scene.control.TableView) find(root, "table");
+		for (int c = 0; c < columns.length; c++) {
+			javafx.scene.control.TableColumn col = (javafx.scene.control.TableColumn) ns.get(columns[c]);
+			final int index = c;
+			col.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(((String[]) ((javafx.scene.control.TableColumn.CellDataFeatures) cd).getValue())[index]));
+		}
+		table.getItems().setAll((Object[]) rows);
+		table.getSelectionModel().select(0);
 	}
 }

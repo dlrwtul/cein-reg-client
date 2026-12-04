@@ -66,6 +66,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TableColumn;
@@ -163,7 +164,13 @@ public class PacketUploadController extends BaseController implements Initializa
 
 	private ObservableList<PacketStatusVO> list;
 
-	private List<PacketStatusVO> selectedPackets = new ArrayList<>();
+	private javafx.collections.ObservableList<PacketStatusVO> selectedPackets = javafx.collections.FXCollections.observableArrayList();
+
+	// CEIN (design "EnvoiPaquets")
+	@FXML
+	private Label ceinSelectedCount;
+	@FXML
+	private Button ceinExportButton;
 
 	private static final Logger LOGGER = AppConfig.getLogger(PacketUploadController.class);
 
@@ -626,6 +633,15 @@ public class PacketUploadController extends BaseController implements Initializa
 	public void initialize(URL location, ResourceBundle resources) {
 		
 		setImage(exportCSVIcon, RegistrationConstants.EXPORT_ICON_IMG);
+		if (ceinExportButton != null) {
+			ceinExportButton.disableProperty().bind(exportCSVIcon.disableProperty());
+		}
+		if (ceinSelectedCount != null) {
+			ResourceBundle ceinLabels = ApplicationContext.getInstance().getApplicationLanguageLabelBundle();
+			ceinSelectedCount.textProperty().bind(javafx.beans.binding.Bindings.createStringBinding(
+					() -> java.text.MessageFormat.format(ceinLabels.getString("ceinPacketsSelected"), selectedPackets.size()),
+					selectedPackets));
+		}
 		selectedPackets.clear();
 		loadInitialPage();
 		fileNameColumn.setResizable(false);
@@ -781,4 +797,4 @@ public class PacketUploadController extends BaseController implements Initializa
 
 	}
 
-}
+}

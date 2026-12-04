@@ -256,47 +256,43 @@ public class RegistrationApprovalController extends BaseController implements In
 		operatorId.setCellValueFactory(new PropertyValueFactory<RegistrationApprovalVO, String>(
 				RegistrationConstants.OPERATOR_ID));
 		
-		statusComment.setCellFactory(param -> {
-		       //Set up the ImageView
-		       final ImageView imageview = new ImageView();
-		       imageview.setFitHeight(30);
-		       imageview.setFitWidth(30);
-
-		       //Set up the Table
-		       TableCell<RegistrationApprovalVO, Image> cell = new TableCell<RegistrationApprovalVO, Image>() {
-		           public void updateItem(Image item, boolean empty) {
-		             if (item != null) {
-		            	 imageview.setImage(item);
-		             } else {
-		            	 imageview.setImage(null);
-		             }
-		           }
-		        };
-		        // Attach the imageview to the cell
-		        cell.setGraphic(imageview);
-		        return cell;
+		// CEIN (design "Approbation"): the decision is shown as a word instead of an icon
+		statusComment.setCellFactory(param -> new TableCell<RegistrationApprovalVO, Image>() {
+			@Override
+			protected void updateItem(Image item, boolean empty) {
+				super.updateItem(item, empty);
+				getStyleClass().removeAll("ceinDecisionApproved", "ceinDecisionRejected");
+				if (empty || item == null) {
+					setText(null);
+					return;
+				}
+				boolean rejected = item.getUrl() != null && item.getUrl().endsWith(RegistrationConstants.WRONG_IMG);
+				setText(applicationContext.getApplicationLanguageLabelBundle().getString(rejected ? "ceinDecisionRejected" : "ceinDecisionApproved"));
+				getStyleClass().add(rejected ? "ceinDecisionRejected" : "ceinDecisionApproved");
+			}
 		});
-		
+
 		id.setCellFactory(param -> {
-			// Set up the Table
+			// CEIN: an application containing blocked words is flagged with a warning line (was a yellow cell)
 			TableCell<RegistrationApprovalVO, String> cell = new TableCell<RegistrationApprovalVO, String>() {
+				@Override
 				public void updateItem(String item, boolean empty) {
-					if (!empty) {
-						setText(item);
+					super.updateItem(item, empty);
+					getStyleClass().remove("ceinBlockedWords");
+					setText(empty ? null : item);
+					if (!empty && item != null) {
 						int currentIndex = indexProperty().getValue() < 0 ? 0 : indexProperty().getValue();
-						if (param.getTableView().getItems().get(currentIndex).getHasBwords()) {
-							setStyle("-fx-background-color: yellow;");
+						if (currentIndex < param.getTableView().getItems().size()
+								&& param.getTableView().getItems().get(currentIndex).getHasBwords()) {
+							setText(item + "\n" + applicationContext.getApplicationLanguageLabelBundle().getString("ceinBlockedWords"));
+							getStyleClass().add("ceinBlockedWords");
 						}
-					}
-					if (item == null) {
-						setText(null);
-						setStyle(null);
 					}
 				}
 			};
 			return cell;
 		});
-		
+
 		statusComment.setCellValueFactory(new PropertyValueFactory<RegistrationApprovalVO, Image>(RegistrationConstants.EOD_PROCESS_STATUSCOMMENT));
 
 		populateTable();
@@ -732,4 +728,4 @@ public class RegistrationApprovalController extends BaseController implements In
 		return LocalDateTime.now().format(format);
 	}
 
-}
+}
