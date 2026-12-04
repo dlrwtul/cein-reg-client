@@ -190,16 +190,48 @@ public class HtmlFxControl extends FxControl {
         return vbox;
     }
 
+    /**
+     * CEIN: the registration language is forced to French, but the server may only provide the
+     * template (consent, ...) in other languages: when it is empty in the requested language, the
+     * other languages are tried so that the applicant always sees a text.
+     */
     private String getContent(String langCode) {
+        List<String> candidates = new ArrayList<>();
+        candidates.add(langCode);
+        for (String other : new String[] { "fra", "eng", "ara" }) {
+            if (!candidates.contains(other)) {
+                candidates.add(other);
+            }
+        }
+        String first = null;
+        for (String candidate : candidates) {
+            String content = buildContent(candidate);
+            if (first == null) {
+                first = content;
+            }
+            if (content != null && !content.trim().isEmpty() && !content.contains("Template Name not set")) {
+                if (!candidate.equals(langCode)) {
+                    LOGGER.warn("Template {} is empty in {} language, showing the {} version", 
+                            this.uiFieldDTO.getTemplateName(), langCode, candidate);
+                }
+                return content;
+            }
+        }
+        return first;
+    }
+
+    private String buildContent(String langCode) {
         String templateText = DEFAULT_TEMPLATE;
         try {
             LOGGER.info("Fetching template {} to prepare webview content in {} language",
                     this.uiFieldDTO.getTemplateName(), langCode);
             templateText = templateService.getHtmlTemplate(this.uiFieldDTO.getTemplateName(), langCode);
+            if (templateText == null || templateText.trim().isEmpty()) {
+                return null;
+            }
             Writer writer = new StringWriter();
             TemplateManager templateManager = templateManagerBuilder.build();
-            InputStream inputStream = templateManager.merge(new ByteArrayInputStream(templateText == null ?
-                            DEFAULT_TEMPLATE.getBytes(StandardCharsets.UTF_8) :
+            InputStream inputStream = templateManager.merge(new ByteArrayInputStream(
                             templateText.getBytes(StandardCharsets.UTF_8)),
                     getRegistrationDTo().getMVELDataContext());
             IOUtils.copy(inputStream, writer, StandardCharsets.UTF_8);

@@ -750,27 +750,14 @@ public class PacketHandlerController extends BaseController implements Initializ
 			auditFactory.audit(AuditEvent.NAV_DASHBOARD, Components.NAVIGATION,
 					SessionContext.userContext().getUserId(), AuditReferenceIdTypes.USER_ID.getReferenceTypeId());
 
-			String dashboardTemplateText = templateService.getHtmlTemplate(
-					RegistrationConstants.DASHBOARD_TEMPLATE_CODE, ApplicationContext.applicationLanguage());
+			// CEIN: the dashboard is built natively by DashBoardController (no server template).
+			Parent root = BaseController.load(getClass().getResource(RegistrationConstants.DASHBOARD_PAGE));
 
-			ResponseDTO templateResponse = templateGenerator.generateDashboardTemplate(dashboardTemplateText,
-					templateManagerBuilder, RegistrationConstants.DASHBOARD_TEMPLATE,
-					ClientApplication.getApplicationStartTime());
+			LOGGER.info("REGISTRATION - LOAD_DASHBOARD_SCREEN - REGISTRATION_OFFICER_PACKET_CONTROLLER",
+					APPLICATION_NAME, APPLICATION_ID, "Loading dashboard screen");
 
-			if (templateResponse != null && templateResponse.getSuccessResponseDTO() != null) {
-				Writer stringWriter = (Writer) templateResponse.getSuccessResponseDTO().getOtherAttributes()
-						.get(RegistrationConstants.DASHBOARD_TEMPLATE);
-				dashBoardController.setStringWriter(stringWriter);
-				Parent root = BaseController.load(getClass().getResource(RegistrationConstants.DASHBOARD_PAGE));
-
-				LOGGER.info("REGISTRATION - LOAD_DASHBOARD_SCREEN - REGISTRATION_OFFICER_PACKET_CONTROLLER",
-						APPLICATION_NAME, APPLICATION_ID, "Loading dashboard screen");
-
-				getScene(root);
-			} else {
-				generateAlert(RegistrationConstants.ERROR, RegistrationUIConstants.getMessageLanguageSpecific(RegistrationUIConstants.UNABLE_LOAD_DASHBOARD_PAGE));
-			}
-		} catch (IOException | RegBaseCheckedException exception) {
+			getScene(root);
+		} catch (IOException | RuntimeException exception) {
 			LOGGER.error("REGISTRATION - LOAD_DASHBOARD_SCREEN - REGISTRATION_OFFICER_PACKET_CONTROLLER",
 					APPLICATION_NAME, APPLICATION_ID, exception.getMessage() + ExceptionUtils.getStackTrace(exception));
 

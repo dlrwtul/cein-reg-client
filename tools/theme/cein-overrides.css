@@ -1286,3 +1286,57 @@
 .ceinPopupClose .ceinIconStroke { -fx-stroke: -cein-muted; }
 .ceinPopupClose:hover { -fx-background-color: #FDF4F3; }
 .ceinPopupClose:hover .ceinIconStroke { -fx-stroke: -cein-error; }
+
+/* ---------- dashboard (native, DashBoardController) ---------- */
+.ceinDash { -fx-padding: 24 32 28 32; }
+.ceinDashCard { -fx-padding: 20 22 20 22; }
+.ceinDashKpi { -fx-padding: 22 24 22 24; }
+.ceinDashBadge { -fx-min-width: 52; -fx-min-height: 52; -fx-max-width: 52; -fx-max-height: 52; -fx-background-radius: 16; }
+.ceinDashBadgeGreen { -fx-background-color: #E6F2EB; }
+.ceinDashBadgeAmber { -fx-background-color: #FFF4E0; }
+.ceinDashBadgeBlue { -fx-background-color: #E8F0FA; }
+.ceinDashIconGreen { -fx-stroke: #006B33; -fx-scale-x: 1.25; -fx-scale-y: 1.25; }
+.ceinDashIconAmber { -fx-stroke: #B7791F; -fx-scale-x: 1.25; -fx-scale-y: 1.25; }
+.ceinDashIconBlue { -fx-stroke: #1F5FA8; -fx-scale-x: 1.25; -fx-scale-y: 1.25; }
+.ceinDashKpiValue { -fx-font-family: 'Space Grotesk SemiBold'; -fx-font-size: 34px; -fx-text-fill: -cein-ink; }
+.ceinDashKpiTitle { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 15px; -fx-text-fill: -cein-ink; }
+.ceinDashWarning { -fx-text-fill: -cein-error; -fx-font-size: 13px; }
+
+.ceinDashBar { -fx-background-color: -cein-line-soft; -fx-background-radius: 7; }
+.ceinDashSeg { -fx-background-radius: 0; }
+.ceinDashSegFirst { -fx-background-radius: 7 0 0 7; }
+.ceinDashSegLast { -fx-background-radius: 0 7 7 0; }
+.ceinDashSegOnly { -fx-background-radius: 7; }
+.ceinDashSeg_REGISTERED { -fx-background-color: #E8A317; }
+.ceinDashSeg_APPROVED { -fx-background-color: #00853F; }
+.ceinDashSeg_REJECTED { -fx-background-color: #E31B23; }
+.ceinDashSeg_SYNCED { -fx-background-color: #3B82C4; }
+.ceinDashSeg_PUSHED { -fx-background-color: #0B4D34; }
+.ceinDashSeg_OTHER { -fx-background-color: #9AA6B1; }
+.ceinDashDot { -fx-min-width: 10; -fx-min-height: 10; -fx-max-width: 10; -fx-max-height: 10; -fx-background-radius: 5; }
+.ceinDashLegend { -fx-font-size: 14px; -fx-text-fill: -cein-ink-2; }
+.ceinDashLegendCount { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 14px; -fx-text-fill: -cein-ink; }
+
+.ceinDashList { -fx-padding: 0; }
+.ceinDashCardHead { -fx-padding: 16 20 14 20; -fx-border-color: transparent transparent -cein-line-soft transparent; -fx-border-width: 0 0 1 0; }
+.ceinDashRow { -fx-padding: 12 20 12 20; -fx-border-color: transparent transparent -cein-line-soft transparent; -fx-border-width: 0 0 1 0; -fx-min-height: 52; }
+.ceinDashRow:hover { -fx-background-color: #F8FAF9; }
+.ceinDashEmpty { -fx-padding: 24 20 24 20; }
+.ceinDashGroup { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 12px; -fx-text-fill: -cein-muted; -fx-padding: 14 20 4 20; }
+.ceinDashPairName { -fx-font-size: 14px; -fx-text-fill: -cein-ink-2; }
+.ceinDashPairValue { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 14px; -fx-text-fill: -cein-ink; }
+
+.ceinDashAvatar { -fx-min-width: 38; -fx-min-height: 38; -fx-max-width: 38; -fx-max-height: 38; -fx-background-radius: 19; }
+.ceinDashAvatarSupervisor { -fx-background-color: #0B4D34; }
+.ceinDashAvatarOperator { -fx-background-color: #B7791F; }
+.ceinDashAvatarOther { -fx-background-color: #7A8693; }
+.ceinDashAvatarText { -fx-text-fill: white; -fx-font-family: 'Inter SemiBold'; -fx-font-size: 13px; }
+.ceinDashUserName { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 15px; -fx-text-fill: -cein-ink; }
+.ceinDashChip { -fx-background-radius: 999; -fx-padding: 3 10 3 10; -fx-font-family: 'Inter Medium'; -fx-font-size: 12px; }
+.ceinDashRoleSupervisor { -fx-background-color: #E6F2EB; -fx-text-fill: #0B4D34; }
+.ceinDashRoleOperator { -fx-background-color: #FFF4E0; -fx-text-fill: #8A5A0B; }
+.ceinDashRoleOther { -fx-background-color: -cein-line-soft; -fx-text-fill: -cein-ink-2; }
+.ceinDashStatusActive, .ceinDashStatusInactive, .ceinDashStatusNew { -fx-background-color: transparent; -fx-padding: 0; -fx-font-size: 13px; -fx-text-fill: -cein-ink-2; }
+.ceinDashStatusDotActive { -fx-background-color: #00853F; }
+.ceinDashStatusDotInactive { -fx-background-color: #9AA6B1; }
+.ceinDashStatusDotNew { -fx-background-color: #E8A317; }
