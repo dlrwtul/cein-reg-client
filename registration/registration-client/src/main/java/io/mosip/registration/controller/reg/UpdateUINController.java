@@ -161,29 +161,23 @@ public class UpdateUINController extends BaseController implements Initializable
 		fxUtils.listenOnSelectedCheckBox(checkBox);
 		checkBoxKeeper.put(groupName, checkBox);
 		
+		// CEIN (design "MiseAJour"): one bordered card per group of fields, green border when checked
 		GridPane gridPane = new GridPane();
-		gridPane.setPrefWidth(400);
-		gridPane.setPrefHeight(40);
-
-		ObservableList<ColumnConstraints> columnConstraints = gridPane.getColumnConstraints();
-		ColumnConstraints columnConstraint1 = new ColumnConstraints();
-		columnConstraint1.setPercentWidth(10);
-		ColumnConstraints columnConstraint2 = new ColumnConstraints();
-		columnConstraint2.setPercentWidth(85);
-		ColumnConstraints columnConstraint3 = new ColumnConstraints();
-		columnConstraint3.setPercentWidth(5);
-		columnConstraints.addAll(columnConstraint1, columnConstraint2, columnConstraint3);
-
-		ObservableList<RowConstraints> rowConstraints = gridPane.getRowConstraints();
-		RowConstraints rowConstraint1 = new RowConstraints();
-		columnConstraint1.setPercentWidth(20);
-		RowConstraints rowConstraint2 = new RowConstraints();
-		columnConstraint1.setPercentWidth(60);
-		RowConstraints rowConstraint3 = new RowConstraints();
-		columnConstraint1.setPercentWidth(20);
-		rowConstraints.addAll(rowConstraint1, rowConstraint2, rowConstraint3);
-
-		gridPane.add(checkBox, 1, 1);
+		gridPane.getStyleClass().add("ceinChoiceCard");
+		gridPane.setPrefWidth(260);
+		gridPane.setMinWidth(220);
+		ColumnConstraints column = new ColumnConstraints();
+		column.setHgrow(javafx.scene.layout.Priority.ALWAYS);
+		gridPane.getColumnConstraints().add(column);
+		checkBox.setMaxWidth(Double.MAX_VALUE);
+		gridPane.add(checkBox, 0, 0);
+		checkBox.selectedProperty().addListener((o, oldValue, selected) -> {
+			gridPane.getStyleClass().remove("ceinChoiceSelected");
+			if (selected) {
+				gridPane.getStyleClass().add("ceinChoiceSelected");
+			}
+		});
+		gridPane.setOnMouseClicked(event -> checkBox.fire());
 
 		return gridPane;
 	}

@@ -172,6 +172,8 @@ public class LoginController extends BaseController implements Initializable {
 	private Label ceinStationChip;
 	@FXML
 	private Label ceinCenterChip;
+	@FXML
+	private javafx.scene.layout.HBox ceinFirstUseNote;
 
 	@FXML
 	private ComboBox<GenericDto> appLanguage;
@@ -1050,8 +1052,12 @@ public class LoginController extends BaseController implements Initializable {
 			org.springframework.context.ApplicationContext context = ClientApplication.getApplicationContext();
 			String machineName = io.mosip.registration.util.healthcheck.RegistrationSystemPropertiesChecker.getMachineId();
 			ResourceBundle labels = ApplicationContext.getInstance().getApplicationLanguageLabelBundle();
+			boolean firstUse = baseService.isInitialSync();
+			if (ceinFirstUseNote != null) {
+				ceinFirstUseNote.setVisible(firstUse);
+			}
 			if (ceinStationChip != null && machineName != null && !machineName.isBlank()) {
-				ceinStationChip.setText(java.text.MessageFormat.format(labels.getString("ceinStationChip"), machineName));
+				ceinStationChip.setText(java.text.MessageFormat.format(labels.getString(firstUse ? "ceinStationUnsynced" : "ceinStationChip"), machineName));
 				ceinStationChip.setVisible(true);
 			}
 			io.mosip.registration.entity.MachineMaster machine = context

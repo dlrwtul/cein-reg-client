@@ -1,254 +1,196 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.shape.*?>
-<?import javafx.scene.text.*?>
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import java.lang.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<GridPane fx:id="onboardUser" styleClass="onboardUserParentPane" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.mosip.registration.controller.reg.UserOnboardController">
+<!-- CEIN: operator onboarding welcome (design "Onboarding"): greeting, the three steps, start button;
+     the MOSIP user guide tiles follow in a second card. Every fx:id / handler of
+     UserOnboardController is kept. -->
+<GridPane fx:id="onboardUser" styleClass="onboardUserParentPane, ceinPage" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
+  fx:controller="io.mosip.registration.controller.reg.UserOnboardController">
   <columnConstraints>
-    <ColumnConstraints hgrow="ALWAYS" percentWidth="100.0" />
+    <ColumnConstraints hgrow="ALWAYS" />
   </columnConstraints>
-  <rowConstraints>
-    <RowConstraints percentHeight="90.0" valignment="CENTER" />
-      <RowConstraints minHeight="10.0" percentHeight="10.0" prefHeight="30.0" valignment="CENTER" />
-  </rowConstraints>
-   <children>
-      <GridPane>
-         <columnConstraints>
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
-         </columnConstraints>
-         <rowConstraints>
-            <RowConstraints minHeight="10.0" percentHeight="50.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" percentHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" percentHeight="40.0" prefHeight="30.0" vgrow="SOMETIMES" />
-         </rowConstraints>
-         <children>
-            <GridPane>
+  <children>
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="ceinFormScroll">
+      <content>
+    <VBox alignment="TOP_CENTER" spacing="20.0" styleClass="ceinListPage">
+      <children>
+        <VBox maxWidth="880.0" spacing="24.0" styleClass="ceinCard, ceinOnboardCard">
+          <children>
+            <VBox spacing="6.0">
+              <children>
+                <Label fx:id="operatorName" styleClass="ceinTitle, useronBoardLinkDesc" wrapText="true" />
+                <Label minHeight="-Infinity" styleClass="ceinSubtitle" text="%ceinOnboardText" wrapText="true" />
+              </children>
+            </VBox>
+            <GridPane hgap="16.0">
               <columnConstraints>
-                  <ColumnConstraints halignment="RIGHT" hgrow="ALWAYS" percentWidth="55.0" />
-                  <ColumnConstraints halignment="LEFT" percentWidth="20.0" />
-                  <ColumnConstraints halignment="LEFT" percentWidth="25.0" />
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3" />
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3" />
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3" />
               </columnConstraints>
-              <rowConstraints>
-                <RowConstraints percentHeight="70.0" vgrow="ALWAYS" />
-                <RowConstraints percentHeight="20.0" vgrow="ALWAYS" />
-                <RowConstraints percentHeight="10.0" vgrow="ALWAYS" />
-              </rowConstraints>
-               <children>
-                  <Label fx:id="operatorName" styleClass="useronBoardLinkDesc" GridPane.rowIndex="1">
-                     <GridPane.margin>
-                        <Insets right="10.0" />
-                     </GridPane.margin>
-                  </Label>
-                  <GridPane fx:id="getOnboardedPane" onMouseClicked="#initUserOnboard" styleClass="onboardUserPaneStyle" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                    <columnConstraints>
-                      <ColumnConstraints hgrow="SOMETIMES" percentWidth="100.0" />
-                    </columnConstraints>
-                    <rowConstraints>
-                      <RowConstraints percentHeight="100.0" vgrow="SOMETIMES" />
-                    </rowConstraints>
-                     <children>
-                        <Label graphicTextGap="15.0" styleClass="useronBoardLink" text="%getOnboarded">
-                           <graphic>
-                              <ImageView fx:id="getOnboardedImageView" fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../images/GetOnboarded.png" />
-                                 </image>
-                              </ImageView>
-                           </graphic>
-                           <GridPane.margin>
-                              <Insets left="30.0" />
-                           </GridPane.margin>
-                        </Label>
-                     </children>
-                  </GridPane>
-               </children>
+              <children>
+            <VBox spacing="8.0" styleClass="ceinOnboardStep" GridPane.columnIndex="0">
+              <children>
+                <StackPane styleClass="ceinAuthBadge, ceinAuthBadgeCurrent">
+                  <children>
+                    <Label styleClass="ceinAuthBadgeText" text="1" />
+                  </children>
+                </StackPane>
+                <Label styleClass="ceinOnboardStepTitle" text="%ceinOnboardStep1" />
+                <Label minHeight="-Infinity" styleClass="ceinMuted" text="%ceinOnboardStep1Text" wrapText="true" />
+              </children>
+            </VBox>
+            <VBox spacing="8.0" styleClass="ceinOnboardStep" GridPane.columnIndex="1">
+              <children>
+                <StackPane styleClass="ceinAuthBadge">
+                  <children>
+                    <Label styleClass="ceinAuthBadgeText" text="2" />
+                  </children>
+                </StackPane>
+                <Label styleClass="ceinOnboardStepTitle" text="%ceinOnboardStep2" />
+                <Label minHeight="-Infinity" styleClass="ceinMuted" text="%ceinOnboardStep2Text" wrapText="true" />
+              </children>
+            </VBox>
+            <VBox spacing="8.0" styleClass="ceinOnboardStep" GridPane.columnIndex="2">
+              <children>
+                <StackPane styleClass="ceinAuthBadge">
+                  <children>
+                    <Label styleClass="ceinAuthBadgeText" text="3" />
+                  </children>
+                </StackPane>
+                <Label styleClass="ceinOnboardStepTitle" text="%ceinOnboardStep3" />
+                <Label minHeight="-Infinity" styleClass="ceinMuted" text="%ceinOnboardStep3Text" wrapText="true" />
+              </children>
+            </VBox>
+              </children>
             </GridPane>
-            <GridPane GridPane.rowIndex="2">
-              <columnConstraints>
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="13.0" prefWidth="100.0" />
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="35.0" prefWidth="100.0" />
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="4.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="35.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="13.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-               <children>
-                  <GridPane fx:id="onboardGridPane" onMouseClicked="#onboardingYourself" styleClass="operationalPaneDetailsSync" GridPane.columnIndex="1">
-                    <columnConstraints>
-                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="20.0" prefWidth="100.0" />
-                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="80.0" prefWidth="100.0" />
-                    </columnConstraints>
-                    <rowConstraints>
-                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                    </rowConstraints>
-                     <children>
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
-                           <children>
-                              <ImageView fx:id="onboardImageView" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../images/OnboardYourself.png" />
-                                 </image>
-                              </ImageView>
-                           </children>
-                        </VBox>
-                        <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
-                           <children>
-                              <Label styleClass="uinUpdateBtnStyle" text="%onboardingYourself" wrapText="true" />
-                           </children>
-                        </HBox>
-                     </children>
-                  </GridPane>
-                  <GridPane fx:id="registerGridPane" onMouseClicked="#registeringIndividual" styleClass="operationalPaneDetailsPreReg" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                     <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="20.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                     </columnConstraints>
-                     <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                     </rowConstraints>
-                     <children>
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
-                           <children>
-                              <ImageView fx:id="registerImageView" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../images/RegisterIndividual.png" />
-                                 </image>
-                              </ImageView>
-                           </children>
-                        </VBox>
-                        <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
-                           <children>
-                              <Label styleClass="uinUpdateBtnStyle" text="%registeringIndividual" wrapText="true" />
-                           </children>
-                        </HBox>
-                     </children>
-                  </GridPane>
-                  <GridPane fx:id="syncDataGridPane" onMouseClicked="#synchronizingData" styleClass="operationalPaneDetailsBioUpdate" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                     <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="20.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                     </columnConstraints>
-                     <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                     </rowConstraints>
-                     <children>
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
-                           <children>
-                              <ImageView fx:id="syncDataImageView" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../images/sync.png" />
-                                 </image>
-                              </ImageView>
-                           </children>
-                        </VBox>
-                        <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
-                           <children>
-                              <Label styleClass="uinUpdateBtnStyle" text="%synchronizingData" wrapText="true" />
-                           </children>
-                        </HBox>
-                     </children>
-                  </GridPane>
-                  <GridPane fx:id="mapDevicesGridPane" onMouseClicked="#mappingDevices" styleClass="operationalPaneDetailsSync" GridPane.columnIndex="3">
-                     <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="20.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                     </columnConstraints>
-                     <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                     </rowConstraints>
-                     <children>
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
-                           <children>
-                              <ImageView fx:id="mapDevicesImageView" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../images/sync.png" />
-                                 </image>
-                              </ImageView>
-                           </children>
-                        </VBox>
-                        <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
-                           <children>
-                              <Label styleClass="uinUpdateBtnStyle" text="%mappingDevices" wrapText="true" />
-                           </children>
-                        </HBox>
-                     </children>
-                  </GridPane>
-                  <GridPane fx:id="uploadDataGridPane" onMouseClicked="#uploadingData" styleClass="operationalPaneDetailsPreReg" GridPane.columnIndex="3" GridPane.rowIndex="1">
-                     <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="20.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                     </columnConstraints>
-                     <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                     </rowConstraints>
-                     <children>
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
-                           <children>
-                              <ImageView fx:id="uploadDataImageView" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../images/UpdateOperatorBiometrics.png" />
-                                 </image>
-                              </ImageView>
-                           </children>
-                        </VBox>
-                        <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
-                           <children>
-                              <Label styleClass="uinUpdateBtnStyle" text="%uploadingData" wrapText="true" />
-                           </children>
-                        </HBox>
-                     </children>
-                  </GridPane>
-                  <GridPane fx:id="updateBiometricsGridPane" onMouseClicked="#updatingBiometrics" styleClass="operationalPaneDetailsBioUpdate" GridPane.columnIndex="3" GridPane.rowIndex="2">
-                     <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="20.0" prefWidth="100.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="80.0" prefWidth="100.0" />
-                     </columnConstraints>
-                     <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                     </rowConstraints>
-                     <children>
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
-                           <children>
-                              <ImageView fx:id="updateBiometricsImageView" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../images/activeBiometricDetail.png" />
-                                 </image>
-                              </ImageView>
-                           </children>
-                        </VBox>
-                        <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
-                           <children>
-                              <Label styleClass="uinUpdateBtnStyle" text="%updatingBiometrics" wrapText="true" />
-                           </children>
-                        </HBox>
-                     </children>
-                  </GridPane>
-               </children>
-            </GridPane>
-            <GridPane GridPane.rowIndex="1">
-              <columnConstraints>
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="13.0" prefWidth="100.0" />
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-               <children>
-                  <Label styleClass="useronBoardLinkDesc" text="%userGuide" wrapText="true" GridPane.columnIndex="1" />
-               </children>
-            </GridPane>
-         </children>
-      </GridPane>
-   </children>
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="ceinOnboardActions">
+              <children>
+                <Label maxWidth="Infinity" styleClass="ceinMuted" text="%ceinOnboardNetwork" wrapText="true" HBox.hgrow="ALWAYS" />
+                <GridPane fx:id="getOnboardedPane" onMouseClicked="#initUserOnboard" styleClass="ceinOnboardStart">
+                  <children>
+                    <HBox alignment="CENTER" spacing="10.0">
+                      <children>
+                        <Label styleClass="ceinOnboardStartText" text="%ceinOnboardStart" />
+                        <SVGPath content="M9 6l6 6-6 6" styleClass="ceinIconStroke, ceinIconOnPrimary" />
+                        <ImageView fx:id="getOnboardedImageView" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+                      </children>
+                    </HBox>
+                  </children>
+                </GridPane>
+              </children>
+            </HBox>
+          </children>
+        </VBox>
+
+        <VBox maxWidth="880.0" styleClass="ceinCard, ceinHomeList">
+          <children>
+            <Label maxWidth="Infinity" styleClass="ceinOverline, ceinHomeListTitle" text="%userGuide" />
+                <GridPane fx:id="onboardGridPane" hgap="14.0" onMouseClicked="#onboardingYourself" styleClass="ceinGuideRow">
+                  <columnConstraints>
+                    <ColumnConstraints minWidth="24.0" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                  </columnConstraints>
+                  <children>
+                    <StackPane>
+                      <children>
+                        <ImageView fx:id="onboardImageView" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+                        <SVGPath content="M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M19 8v6M16 11h6" styleClass="ceinIconStroke, ceinHomeIcon" />
+                      </children>
+                    </StackPane>
+                    <Label styleClass="ceinHomeRowTitle" text="%onboardingYourself" wrapText="true" GridPane.columnIndex="1" />
+                  </children>
+                </GridPane>
+                <GridPane fx:id="registerGridPane" hgap="14.0" onMouseClicked="#registeringIndividual" styleClass="ceinGuideRow">
+                  <columnConstraints>
+                    <ColumnConstraints minWidth="24.0" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                  </columnConstraints>
+                  <children>
+                    <StackPane>
+                      <children>
+                        <ImageView fx:id="registerImageView" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+                        <SVGPath content="M3 5h18v14H3zM11 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M15 10h3M15 13h3" styleClass="ceinIconStroke, ceinHomeIcon" />
+                      </children>
+                    </StackPane>
+                    <Label styleClass="ceinHomeRowTitle" text="%registeringIndividual" wrapText="true" GridPane.columnIndex="1" />
+                  </children>
+                </GridPane>
+                <GridPane fx:id="syncDataGridPane" hgap="14.0" onMouseClicked="#synchronizingData" styleClass="ceinGuideRow">
+                  <columnConstraints>
+                    <ColumnConstraints minWidth="24.0" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                  </columnConstraints>
+                  <children>
+                    <StackPane>
+                      <children>
+                        <ImageView fx:id="syncDataImageView" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+                        <SVGPath content="M20 11a8 8 0 0 0-14.6-4.5L3 9M3 4v5h5M4 13a8 8 0 0 0 14.6 4.5L21 15M21 20v-5h-5" styleClass="ceinIconStroke, ceinHomeIcon" />
+                      </children>
+                    </StackPane>
+                    <Label styleClass="ceinHomeRowTitle" text="%synchronizingData" wrapText="true" GridPane.columnIndex="1" />
+                  </children>
+                </GridPane>
+                <GridPane fx:id="mapDevicesGridPane" hgap="14.0" onMouseClicked="#mappingDevices" styleClass="ceinGuideRow">
+                  <columnConstraints>
+                    <ColumnConstraints minWidth="24.0" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                  </columnConstraints>
+                  <children>
+                    <StackPane>
+                      <children>
+                        <ImageView fx:id="mapDevicesImageView" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+                        <SVGPath content="M12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4" styleClass="ceinIconStroke, ceinHomeIcon" />
+                      </children>
+                    </StackPane>
+                    <Label styleClass="ceinHomeRowTitle" text="%mappingDevices" wrapText="true" GridPane.columnIndex="1" />
+                  </children>
+                </GridPane>
+                <GridPane fx:id="uploadDataGridPane" hgap="14.0" onMouseClicked="#uploadingData" styleClass="ceinGuideRow">
+                  <columnConstraints>
+                    <ColumnConstraints minWidth="24.0" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                  </columnConstraints>
+                  <children>
+                    <StackPane>
+                      <children>
+                        <ImageView fx:id="uploadDataImageView" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+                        <SVGPath content="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4" styleClass="ceinIconStroke, ceinHomeIcon" />
+                      </children>
+                    </StackPane>
+                    <Label styleClass="ceinHomeRowTitle" text="%uploadingData" wrapText="true" GridPane.columnIndex="1" />
+                  </children>
+                </GridPane>
+                <GridPane fx:id="updateBiometricsGridPane" hgap="14.0" onMouseClicked="#updatingBiometrics" styleClass="ceinGuideRow">
+                  <columnConstraints>
+                    <ColumnConstraints minWidth="24.0" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                  </columnConstraints>
+                  <children>
+                    <StackPane>
+                      <children>
+                        <ImageView fx:id="updateBiometricsImageView" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+                        <SVGPath content="M12 11v2.5c0 3-1 5.5-2.5 7.5M8 5.6A7 7 0 0 1 19 11v2M5 9a7 7 0 0 0-.4 2.3v2M15.5 13c0 3-.6 5.5-1.8 7.6M8.6 11a3.5 3.5 0 0 1 6.9 0" styleClass="ceinIconStroke, ceinHomeIcon" />
+                      </children>
+                    </StackPane>
+                    <Label styleClass="ceinHomeRowTitle" text="%updatingBiometrics" wrapText="true" GridPane.columnIndex="1" />
+                  </children>
+                </GridPane>
+          </children>
+        </VBox>
+      </children>
+    </VBox>
+      </content>
+    </ScrollPane>
+  </children>
 </GridPane>

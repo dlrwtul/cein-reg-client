@@ -3797,3 +3797,55 @@ Working on new Css by taleev
 .ceinDeviceSummary { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 13px; }
 .ceinDeviceCard { -fx-padding: 20 24 22 24; }
 .ceinDeviceStatus { -fx-content-display: left; }
+
+/* ---------- language dialog (design "ChoixLangue") ---------- */
+.ceinDialogHeaderTall { -fx-alignment: center-left; -fx-padding: 20 24 20 24; -fx-min-height: 0; }
+.ceinLanguageBody { -fx-padding: 16 24 16 24; }
+.languageCheckBox {
+	-fx-pref-width: 470;
+	-fx-min-height: 52;
+	-fx-padding: 0 16 0 16;
+	-fx-background-color: white;
+	-fx-border-color: -cein-border;
+	-fx-border-radius: 8;
+	-fx-background-radius: 8;
+	-fx-font-size: 15px;
+	-fx-text-fill: -cein-ink;
+}
+.languageCheckBox:selected { -fx-border-color: -cein-green; -fx-border-width: 2; -fx-font-family: 'Inter Medium'; }
+.languageCheckBox:disabled { -fx-opacity: 0.6; }
+
+/* ---------- UIN update (design "MiseAJour") ---------- */
+.ceinUpdateCard { -fx-padding: 32; -fx-max-width: 860; }
+.ceinFieldLabelLarge { -fx-font-size: 15px; }
+.ceinUinField { -fx-pref-height: 48; -fx-font-size: 17px; -fx-border-width: 1; -fx-background-insets: 0; -fx-padding: 0 14 0 14; }
+.uinupdate-scroll-pane, .uinupdate-scroll-pane > .viewport { -fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent; }
+.ceinChoiceCard { -fx-min-height: 52; -fx-pref-height: 52; -fx-background-color: white; -fx-border-color: -cein-border; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 0 16 0 16; -fx-alignment: center-left; -fx-cursor: hand; }
+.ceinChoiceSelected { -fx-border-color: -cein-green; -fx-border-width: 2; -fx-padding: 0 15 0 15; }
+.ceinChoiceCard .check-box { -fx-text-fill: -cein-ink; -fx-font-size: 15px; }
+.ceinUpdateActions { -fx-padding: 16 0 0 0; -fx-border-color: -cein-line-soft transparent transparent transparent; -fx-border-width: 1 0 0 0; }
+
+/* ---------- operator onboarding (design "Onboarding") ---------- */
+.ceinOnboardCard { -fx-padding: 32; -fx-max-width: 880; }
+.ceinOnboardStep { -fx-padding: 18; -fx-border-color: -cein-line; -fx-border-radius: 10; -fx-background-radius: 10; }
+.ceinOnboardStepTitle { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 15px; -fx-text-fill: -cein-ink; }
+.ceinOnboardActions { -fx-padding: 16 0 0 0; -fx-border-color: -cein-line-soft transparent transparent transparent; -fx-border-width: 1 0 0 0; }
+.ceinOnboardStart { -fx-background-color: -cein-green; -fx-background-radius: 8; -fx-min-height: 48; -fx-padding: 0 24 0 24; -fx-cursor: hand; -fx-alignment: center; }
+.ceinOnboardStart:hover { -fx-background-color: -cein-green-hover; }
+.ceinOnboardStartText { -fx-text-fill: white; -fx-font-family: 'Inter SemiBold'; -fx-font-size: 16px; }
+.ceinGuideRow { -fx-padding: 12 20 12 20; -fx-border-color: transparent transparent -cein-line-soft transparent; -fx-cursor: hand; -fx-alignment: center-left; }
+.ceinGuideRow:hover { -fx-background-color: #F8FAF9; }
+.useronBoardLinkDesc { -fx-font-size: 26px; -fx-text-fill: -cein-ink; }
+.ceinNoteBox { -fx-background-color: -cein-bg; -fx-border-color: -cein-line; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 12 14 12 14; }
+.ceinNoteText { -fx-font-size: 13px; -fx-text-fill: -cein-ink-2; }
+
+/* every tab of the client: straight underline, never rounded */
+.tab-pane > .tab-header-area > .headers-region > .tab,
+.tab-pane > .tab-header-area > .headers-region > .tab:selected,
+.tab-pane > .tab-header-area > .headers-region > .tab:hover {
+	-fx-background-radius: 0;
+	-fx-border-radius: 0;
+	-fx-background-insets: 0;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected { -fx-border-width: 0 0 3 0; }
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .focus-indicator { -fx-border-radius: 0; -fx-background-radius: 0; }
