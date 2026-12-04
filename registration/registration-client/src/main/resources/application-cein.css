@@ -3768,14 +3768,7 @@ Working on new Css by taleev
 .ceinRejectionBody { -fx-padding: 24; -fx-min-height: 140; }
 .documentScanHeader { -fx-background-color: white; -fx-border-color: transparent transparent -cein-line transparent; -fx-border-width: 0 0 1 0; }
 .authenticationPageTitle { -fx-text-fill: -cein-ink; -fx-font-family: 'Space Grotesk SemiBold'; -fx-font-size: 18px; }
-.documentScanHeader { -fx-min-height: 64; -fx-padding: 0 12 0 12; }
-.documentScanHeader .ceinIconButton { -fx-min-width: 36; -fx-min-height: 36; -fx-max-width: 36; -fx-max-height: 36; }
-.documentScanHeader .ceinIconStroke { -fx-stroke: -cein-muted; }
-.documentScanHeader .ceinIconButton:hover .ceinIconStroke { -fx-stroke: -cein-error; }
-.documentScanHeader .ceinIconButton:hover { -fx-background-color: #FDF4F3; }
-#pwdLabel, #irisLabel, .ceinAuthSub { -fx-font-size: 13px; -fx-text-fill: -cein-muted; -fx-font-family: 'Inter Medium'; }
-.scanButton .ceinIconStroke { -fx-stroke: -cein-ink; }
-.scanButton:hover .ceinIconStroke { -fx-stroke: -cein-ink; }
+
 
 /* tabs: a straight underline (no rounded corners) */
 .ceinTabButton, .ceinTabButton:hover, .ceinTabButton:focused, .ceinTabButton:pressed {
@@ -4000,3 +3993,13 @@ Working on new Css by taleev
 .ceinCopyButton .ceinCopyIcon { -fx-stroke: -cein-muted; -fx-stroke-width: 1.6; -fx-scale-x: 0.78; -fx-scale-y: 0.78; }
 .ceinCopyButton:hover .ceinCopyIcon { -fx-stroke: -cein-ink; }
 .ceinCopyButton.ceinCopyDone .ceinCopyIcon, .ceinCopyButton.ceinCopyDone:hover .ceinCopyIcon { -fx-stroke: -cein-green; }
+
+/* ---- supervisor authentication popup (Authentication.fxml) ---- */
+.ceinAuthPopup { -fx-background-color: white; -fx-border-color: -cein-line; -fx-border-width: 1; }
+.ceinPopupHeader { -fx-padding: 22 18 16 24; -fx-border-color: transparent transparent -cein-line-soft transparent; -fx-border-width: 0 0 1 0; }
+.ceinPopupBadge { -fx-background-color: -cein-green-light; -fx-background-radius: 12; -fx-min-width: 44; -fx-min-height: 44; -fx-max-width: 44; -fx-max-height: 44; }
+.ceinPopupTitle { -fx-font-family: 'Space Grotesk SemiBold'; -fx-font-size: 20px; -fx-text-fill: -cein-ink; }
+.ceinPopupBody { -fx-padding: 20 24 26 24; -fx-min-height: 260; }
+.ceinPopupClose .ceinIconStroke { -fx-stroke: -cein-muted; }
+.ceinPopupClose:hover { -fx-background-color: #FDF4F3; }
+.ceinPopupClose:hover .ceinIconStroke { -fx-stroke: -cein-error; }

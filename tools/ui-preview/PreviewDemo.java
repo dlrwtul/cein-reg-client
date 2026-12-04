@@ -38,6 +38,11 @@ final class PreviewDemo {
 		switch (name) {
 			case "BiometricsCapture":
 				return biometrics(root, b);
+			case "Authentication": {
+				String mode = System.getProperty("preview.mode", "pwd");
+				((Node) find(root, mode + "BasedLogin" )).setVisible(true);
+				return root;
+			}
 			case "Scan":
 				scan(root, b);
 				return root;
