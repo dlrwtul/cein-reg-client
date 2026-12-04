@@ -62,11 +62,37 @@ public final class CeinShell {
 			shell.setCenter(screen);
 			setTitle(screen, titleFor(screen.getId()));
 			localizeTables(screen);
+			fillSettingsTabs(screen);
 			return shell;
 		} catch (RuntimeException e) {
 			LOGGER.error("CEIN shell not applied", e);
 			return screen;
 		}
+	}
+
+	/** Settings screens: tabs to move between the settings the user may open. */
+	private static void fillSettingsTabs(Node screen) {
+		Node node = screen.lookup("#ceinSettingsTabs");
+		if (!(node instanceof HBox)) {
+			return;
+		}
+		HBox bar = (HBox) node;
+		String activeFxml = screen.getId() == null ? "" : screen.getId().equals("deviceSettingsRoot") ? "DeviceSettings.fxml"
+				: screen.getId().equals("jobSettingsRoot") ? "ScheduledJobsSettings.fxml"
+						: screen.getId().equals("configSettingsRoot") ? "GlobalConfigSettings.fxml" : "";
+		for (String[] tab : CeinStatus.getSettingsTabs()) {
+			Button button = new Button(tab[1]);
+			button.getStyleClass().add("ceinTabButton");
+			if (tab[0].equals(activeFxml)) {
+				button.getStyleClass().add("ceinTabSelected");
+			} else {
+				button.setOnAction(e -> run(() -> bean(io.mosip.registration.controller.SettingsController.class).openScreen(tab[0], tab[1])));
+			}
+			bar.getChildren().add(button);
+		}
+		boolean any = !bar.getChildren().isEmpty();
+		bar.setVisible(any);
+		bar.setManaged(any);
 	}
 
 	/** Replaces the untranslated JavaFX "No content in table" of the tables of a screen. */

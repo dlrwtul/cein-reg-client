@@ -83,17 +83,20 @@ public class AlertController extends BaseController implements Initializable {
 			image = new Image(RegistrationConstants.SUCCESS_IMG_PTH);
 			header.setText(RegistrationUIConstants.getMessageLanguageSpecific(RegistrationConstants.SUCCESS.toUpperCase()));
 			alertImage.setImage(image);
+			header.getStyleClass().add("ceinAlertSuccess");
 			contextSecondMsg = gettingSecondErrorMessage(split, RegistrationConstants.SUCCESS.toUpperCase());
 		} else if (split.length > 1 && split[1].contains(RegistrationConstants.ERROR.toUpperCase())) {
 			image = new Image(RegistrationConstants.FAILURE_IMG_PTH);
 			header.setText(RegistrationUIConstants.getMessageLanguageSpecific(RegistrationUIConstants.ALERT_FAILED_LABEL));
 			alertImage.setImage(image);
+			header.getStyleClass().add("ceinAlertError");
 			contextSecondMsg = gettingSecondErrorMessage(split, RegistrationConstants.ERROR.toUpperCase());
 		} else {
 			header.setText(RegistrationUIConstants.getMessageLanguageSpecific(RegistrationUIConstants.ALERT_NOTE_LABEL));
 			alertImage.setDisable(false);
 			alertImage.setVisible(false);
 			imageVbox.setVisible(false);
+			header.getStyleClass().add("ceinAlertNote");
 			contextSecondMsg = gettingSecondErrorMessage(split, RegistrationConstants.INFO);
 		}
 		context.setText(split[0].trim() + contextSecondMsg);

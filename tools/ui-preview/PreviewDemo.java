@@ -8,6 +8,8 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.Region;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
@@ -86,6 +88,73 @@ final class PreviewDemo {
 								{ "3", "10001100010002 20261127095108", "27/11 09:51", "operateur.dk02", "Rejeté" },
 								{ "4", "10001100010002 20261127092033", "27/11 09:20", "operateur.dk02", "" } });
 				setText(root, "ceinPageTitle", b.getString("ceinTitleApproval"));
+				return root;
+			case "DeviceSettings": {
+				setText(root, "ceinPageTitle", b.getString("ceinTitleSettings"));
+				HBox tabs = (HBox) root.lookup("#ceinSettingsTabs");
+				String[] names = { "Périphériques", "Tâches planifiées", "Configuration locale" };
+				for (int i = 0; i < names.length; i++) {
+					Button t = new Button(names[i]);
+					t.getStyleClass().add("ceinTabButton");
+					if (i == 0) t.getStyleClass().add("ceinTabSelected");
+					tabs.getChildren().add(t);
+				}
+				GridPane g = new GridPane(); g.setHgap(16); g.setVgap(16);
+				for (int i = 0; i < 2; i++) { ColumnConstraints c = new ColumnConstraints(); c.setPercentWidth(50); g.getColumnConstraints().add(c); }
+				String[][] cards = { { "ceinDevFinger", "ok", "Fabricant|Mantra", "Modèle|MFS500", "N° de série|MS5-2509-00184" }, { "ceinDevFace", "ok", "Fabricant|Logitech", "Modèle|C920", "N° de série|LG-C920-77214" },
+						{ "ceinDevIris", "no" }, { "ceinDevScanner", "ok", "Nom|Canon DR-C225 II", "Modèle|TWAIN" } };
+				for (int i = 0; i < cards.length; i++) {
+					VBox card = new VBox(12); card.getStyleClass().addAll("ceinCard", "ceinDeviceCard"); card.setMaxWidth(Double.MAX_VALUE);
+					Label title = new Label(b.getString(cards[i][0])); title.getStyleClass().add("ceinDeviceTitle");
+					Label sub = new Label(b.getString(cards[i][0] + "Text")); sub.getStyleClass().add("ceinMuted");
+					Label status = new Label(b.getString(cards[i][1].equals("ok") ? "ceinDevReady" : "ceinDevNotDetected"));
+					status.getStyleClass().addAll("ceinDeviceStatus", cards[i][1].equals("ok") ? "ceinDeviceOk" : "ceinDeviceMissing");
+					Region sp = new Region(); HBox.setHgrow(sp, Priority.ALWAYS);
+					String[] icons = { "M12 11v2.5c0 3-1 5.5-2.5 7.5M8 5.6A7 7 0 0 1 19 11v2M5 9a7 7 0 0 0-.4 2.3v2M15.5 13c0 3-.6 5.5-1.8 7.6M8.6 11a3.5 3.5 0 0 1 6.9 0",
+							"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8.5 10v1M15.5 10v1M8.5 15c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5",
+							"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+							"M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16" };
+					javafx.scene.shape.SVGPath di = new javafx.scene.shape.SVGPath(); di.setContent(icons[i]);
+					di.getStyleClass().addAll("ceinIconStroke", cards[i][1].equals("ok") ? "ceinIconGreen" : "ceinIconMuted", "ceinDeviceIcon");
+					javafx.scene.shape.SVGPath si = new javafx.scene.shape.SVGPath();
+					si.setContent(cards[i][1].equals("ok") ? "M5 12l5 5 9-10" : "M12 3l10 18H2zM12 10v5M12 18h.01");
+					si.getStyleClass().addAll("ceinIconStroke", cards[i][1].equals("ok") ? "ceinIconGreen" : "ceinIconWarn");
+					status.setGraphic(si); status.setGraphicTextGap(6);
+					card.getChildren().add(new HBox(14, di, new VBox(2, title, sub), sp, status));
+					if (cards[i][1].equals("no")) {
+						Label h = new Label(b.getString("ceinDevNotDetectedHelp")); h.setWrapText(true); h.getStyleClass().add("ceinDeviceHelp"); card.getChildren().add(h);
+					} else for (int k = 2; k < cards[i].length; k++) {
+						String[] kv = cards[i][k].split("\\|");
+						Label t = new Label(kv[0]); t.getStyleClass().add("ceinDeviceTerm"); t.setMinWidth(110);
+						Label v = new Label(kv[1]); v.getStyleClass().add("ceinDeviceValue");
+						card.getChildren().add(new HBox(12, t, v));
+					}
+					g.add(card, i % 2, i / 2);
+				}
+				((javafx.scene.control.ScrollPane) ns.get("contentPane")).setContent(g);
+				Label sum = (Label) ns.get("ceinDeviceSummary");
+				sum.setText(MessageFormat.format(b.getString("ceinDevSummary"), 3, 1));
+				sum.getStyleClass().add("ceinDeviceMissing");
+				((TextField) ns.get("fromPort")).setText("4501"); ((TextField) ns.get("toPort")).setText("4600");
+				return root;
+			}
+			case "ReRegistration":
+				table(root, new String[] { "slno", "id", "date", "status" },
+						new String[][] { { "1", "10001100010002 20261120113402", "20/11/2026", "Réinscription demandée" },
+								{ "2", "10001100010002 20261118094415", "18/11/2026", "Réinscription demandée" } });
+				setText(root, "ceinPageTitle", b.getString("ceinTitleReregistration"));
+				return root;
+			case "SyncDataProcess":
+				table(root, new String[] { "syncDataJobId", "syncDataJobNameId", "syncDataStatusId", "syncDataLastUpdTimesId" },
+						new String[][] { { "MDS_J00001", "Données de référence", "Réussi", "aujourd'hui 08:12" },
+								{ "GPS_J00002", "Configuration du client", "Réussi", "aujourd'hui 08:12" },
+								{ "PDS_J00003", "Statut des paquets", "Échec", "aujourd'hui 09:00" } });
+				setText(root, "ceinPageTitle", b.getString("ceinTitleSync"));
+				return root;
+			case "Alert":
+				setText(root, "header", "Session sur le point d'expirer");
+				setText(root, "context", "Vous serez automatiquement déconnecté dans 00:58. Toutes les données non sauvegardées seront perdues. Cliquez sur OK pour continuer à travailler.");
+				((Label) find(root, "header")).getStyleClass().add("ceinAlertNote");
 				return root;
 			case "RegistrationOfficerLayout":
 				home(root, b);
@@ -273,7 +342,7 @@ final class PreviewDemo {
 
 	@SuppressWarnings({ "unchecked", "rawtypes" })
 	private static void table(Parent root, String[] columns, String[][] rows) {
-		javafx.scene.control.TableView table = (javafx.scene.control.TableView) find(root, "table");
+		javafx.scene.control.TableView table = (javafx.scene.control.TableView) (ns.containsKey("syncDataTableViewId") ? ns.get("syncDataTableViewId") : find(root, "table"));
 		for (int c = 0; c < columns.length; c++) {
 			javafx.scene.control.TableColumn col = (javafx.scene.control.TableColumn) ns.get(columns[c]);
 			final int index = c;

@@ -94,11 +94,37 @@ public class SyncDataProcessController extends BaseController implements Initial
 
 		setImage(homeImageView	, RegistrationConstants.HOME_IMG);
 
+		// CEIN (design "Synchronisation"): job status shown in colour (succeeded green, failed red)
+		syncDataStatusId.setCellFactory(column -> new javafx.scene.control.TableCell<SyncDataProccessVO, String>() {
+			@Override
+			protected void updateItem(String item, boolean empty) {
+				super.updateItem(item, empty);
+				getStyleClass().removeAll("ceinJobOk", "ceinJobFailed");
+				setText(empty ? null : item);
+				if (!empty && item != null) {
+					String status = item.toUpperCase();
+					if (status.contains("FAIL") || status.contains("ERROR") || status.contains("\u00C9CHEC") || status.contains("ECHEC")) {
+						getStyleClass().add("ceinJobFailed");
+					} else if (status.contains("SUCCESS") || status.contains("COMPLETED") || status.contains("R\u00C9USSI") || status.contains("REUSSI")) {
+						getStyleClass().add("ceinJobOk");
+					}
+				}
+			}
+		});
+	}
+
+	/** CEIN: marks the selected follow-up tab. */
+	private void selectTab(Button selected) {
+		for (Button tab : new Button[] { syncDataRunningButton, syncDataLastCompletedButton, syncDataHistoryButton }) {
+			tab.getStyleClass().remove("ceinTabSelected");
+		}
+		selected.getStyleClass().add("ceinTabSelected");
 	}
 
 	// Event Listener on Button[#syncDataRunningButton].onAction
 	@FXML
 	public void getRunningJobs(ActionEvent event) {
+		selectTab(syncDataRunningButton);
 
 		ResponseDTO responseDTO = jobConfigurationService.getCurrentRunningJobDetails();
 
@@ -133,6 +159,7 @@ public class SyncDataProcessController extends BaseController implements Initial
 	// Event Listener on Button[#syncDataLastCompletedButton].onAction
 	@FXML
 	public void getLastCompletedJobs(ActionEvent event) {
+		selectTab(syncDataLastCompletedButton);
 		ResponseDTO responseDTO = jobConfigurationService.getLastCompletedSyncJobs();
 
 		if (responseDTO.getSuccessResponseDTO() != null) {
@@ -154,6 +181,7 @@ public class SyncDataProcessController extends BaseController implements Initial
 	// Event Listener on Button[#syncDataHistoryButton].onAction
 	@FXML
 	public void getJobsHistory(ActionEvent event) {
+		selectTab(syncDataHistoryButton);
 		ResponseDTO responseDTO = jobConfigurationService.getSyncJobsTransaction();
 
 		if (responseDTO.getSuccessResponseDTO() != null) {

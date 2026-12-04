@@ -15,7 +15,7 @@ SRC = ROOT / "registration/registration-client/src/main/resources/images"
 OUT = ROOT / "registration/registration-client/src/main/resources/images_cein"
 GREEN = (0, 107, 51)
 INK = (46, 59, 71)
-HEADER_ICONS = ["User.png", "RegCentreLocation.png", "system.png", "hamburger.png", "Home-small.png"]
+HEADER_ICONS = ["User.png", "RegCentreLocation.png", "system.png", "hamburger.png", "Home-small.png", "DocumentClose.png"]
 # large single-colour icons: resized to 64 px and filled with the CEIN green
 FLAT_ICONS = ["browse.png"]
 

@@ -270,6 +270,14 @@ public class HeaderController extends BaseController {
 						.collect(Collectors.toList());
 				if (settingsByRole != null && !settingsByRole.isEmpty()) {
 					settingsIconHBox.setVisible(true);
+					// CEIN: the settings the user may open become the tabs of the settings screens
+					java.util.List<String[]> tabs = new java.util.ArrayList<>();
+					for (SettingsSchema schema : settingsByRole) {
+						String label = schema.getLabel() == null ? schema.getName()
+								: schema.getLabel().getOrDefault(ApplicationContext.applicationLanguage(), schema.getName());
+						tabs.add(new String[] { schema.getFxml(), label });
+					}
+					io.mosip.registration.cein.CeinStatus.setSettingsTabs(tabs);
 					Optional<SettingsSchema> deviceSettings = settingsByRole.stream().filter(
 							settings -> settings.getName().equalsIgnoreCase(RegistrationConstants.DEVICE_SETTINGS_NAME))
 							.findAny();

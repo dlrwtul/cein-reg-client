@@ -44,6 +44,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import java.util.ArrayList;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -64,6 +65,12 @@ public class DeviceSettingsController extends BaseController implements Settings
 
 	@FXML
 	private ScrollPane contentPane;
+
+	// CEIN: "N devices ready" line of the detection card
+	@FXML
+	private Label ceinDeviceSummary;
+	private int ceinReady;
+	private int ceinMissing;
 
 	@FXML
 	private TextField fromPort;
@@ -294,108 +301,157 @@ public class DeviceSettingsController extends BaseController implements Settings
 	}
 
 	private GridPane createGridPane(int size) {
+		// CEIN (design "Peripheriques"): device cards, two per row
 		GridPane gridPane = new GridPane();
 		gridPane.setAlignment(Pos.TOP_CENTER);
-		gridPane.setHgap(35);
-		gridPane.setVgap(35);
-
-		if (size <= 2) {
-			RowConstraints rowConstraint = new RowConstraints();
-			rowConstraint.setPercentHeight(25);
-			gridPane.getRowConstraints().add(rowConstraint);
-		} else {
-			int ceilOfSize = (size % 2 == 0) ? size : (size + (2 - size % 2));
-			for (int index = 1; index <= ceilOfSize / 2; index++) {
-				RowConstraints rowConstraint = new RowConstraints();
-				rowConstraint.setPercentHeight(25);
-				gridPane.getRowConstraints().add(rowConstraint);
-			}
+		gridPane.setHgap(16);
+		gridPane.setVgap(16);
+		for (int i = 0; i < 2; i++) {
+			ColumnConstraints column = new ColumnConstraints();
+			column.setPercentWidth(50);
+			column.setHgrow(javafx.scene.layout.Priority.ALWAYS);
+			gridPane.getColumnConstraints().add(column);
 		}
-
-		ColumnConstraints columnConstraint1 = new ColumnConstraints();
-		columnConstraint1.setPercentWidth(50);
-		ColumnConstraints columnConstraint2 = new ColumnConstraints();
-		columnConstraint2.setPercentWidth(50);
-
-		gridPane.getColumnConstraints().addAll(columnConstraint1, columnConstraint2);
-
 		return gridPane;
 	}
 
 	private void addContentToGridPane(GridPane gridPane, Map<String, List<MdmBioDevice>> biometricDevices,
 			List<DocScanDevice> scannerDevices) throws RegBaseCheckedException {
-		int rowIndex = 0;
-		int columnIndex = 0;
+		int index = 0;
+		ceinReady = 0;
+		ceinMissing = 0;
 		for (Entry<String, List<MdmBioDevice>> entry : biometricDevices.entrySet()) {
-			GridPane mainGridPane = createDevicePane("biometricDevice", entry.getKey(), entry.getValue(), null);
-			if (applicationContext.isPrimaryLanguageRightToLeft()) {
-				mainGridPane.setNodeOrientation(NodeOrientation.RIGHT_TO_LEFT);
-			}
-			gridPane.add(mainGridPane, columnIndex, rowIndex);
-			rowIndex = (columnIndex == 1) ? (rowIndex + 1) : rowIndex;
-			columnIndex = (columnIndex == 1) ? 0 : (columnIndex + 1);
+			index = addCard(gridPane, index, createDevicePane("biometricDevice", entry.getKey(), entry.getValue(), null));
 		}
-		if (!scannerDevices.isEmpty()) {
-			GridPane mainGridPane = createDevicePane("scannerDevice", "scanner", null, scannerDevices);
-			if (applicationContext.isPrimaryLanguageRightToLeft()) {
-				mainGridPane.setNodeOrientation(NodeOrientation.RIGHT_TO_LEFT);
+		// a card for each kind of device that was not detected, so that the operator sees what is missing
+		for (String kind : new String[] { SingleType.FINGER.value(), SingleType.IRIS.value(), SingleType.FACE.value() }) {
+			boolean present = biometricDevices.keySet().stream().anyMatch(k -> k.toLowerCase().contains(kind.toLowerCase()));
+			if (!present) {
+				index = addCard(gridPane, index, createDevicePane("biometricDevice", kind, new ArrayList<>(), null));
 			}
-			gridPane.add(mainGridPane, columnIndex, rowIndex);
-			rowIndex = (columnIndex == 1) ? (rowIndex + 1) : rowIndex;
-			columnIndex = (columnIndex == 1) ? 0 : (columnIndex + 1);
+		}
+		addCard(gridPane, index, createDevicePane("scannerDevice", "scanner", null, scannerDevices));
+		if (ceinDeviceSummary != null) {
+			java.util.ResourceBundle labels = applicationContext.getApplicationLanguageLabelBundle();
+			ceinDeviceSummary.setText(java.text.MessageFormat.format(labels.getString(ceinMissing == 0 ? "ceinDevSummaryAll" : "ceinDevSummary"),
+					ceinReady, ceinMissing));
+			ceinDeviceSummary.getStyleClass().removeAll("ceinDeviceOk", "ceinDeviceMissing");
+			ceinDeviceSummary.getStyleClass().add(ceinMissing == 0 ? "ceinDeviceOk" : "ceinDeviceMissing");
 		}
 	}
 
-	private GridPane createDevicePane(String type, String key, List<MdmBioDevice> bioDevices,
-			List<DocScanDevice> scannerDevices) throws RegBaseCheckedException {
-		GridPane mainGridPane = new GridPane();
-		mainGridPane.getStyleClass().add(RegistrationConstants.SYNC_JOB_STYLE);
-
-		RowConstraints rowConstraint = new RowConstraints();
-		rowConstraint.setPercentHeight(100);
-		mainGridPane.getRowConstraints().add(rowConstraint);
-
-		ColumnConstraints columnConstraint = new ColumnConstraints();
-		columnConstraint.setPercentWidth(100);
-		mainGridPane.getColumnConstraints().addAll(columnConstraint);
-
-		GridPane subGridPane = new GridPane();
-
-		subGridPane.getRowConstraints().add(rowConstraint);
-
-		ColumnConstraints columnConstraint1 = new ColumnConstraints();
-		columnConstraint1.setPercentWidth(20);
-		ColumnConstraints columnConstraint2 = new ColumnConstraints();
-		columnConstraint2.setPercentWidth(75);
-		ColumnConstraints columnConstraint3 = new ColumnConstraints();
-		columnConstraint3.setPercentWidth(5);
-		subGridPane.getColumnConstraints().addAll(columnConstraint1, columnConstraint2, columnConstraint3);
-
-		VBox imageVbox = new VBox();
-		imageVbox.setAlignment(Pos.CENTER);
-
-		ImageView imageView = new ImageView(getImage(getImageByDeviceType(key), true));
-		imageView.setFitWidth(75);
-		imageView.setFitHeight(75);
-
-		imageVbox.getChildren().add(imageView);
-
-		subGridPane.add(imageVbox, 0, 0);
-
-		VBox deviceDetailsVbox = new VBox();
-		deviceDetailsVbox.setAlignment(Pos.CENTER_LEFT);
-
-		if (type.equalsIgnoreCase("biometricDevice")) {
-			addDeviceDetails(deviceDetailsVbox, key, bioDevices);
-		} else {
-			addScannerDetails(deviceDetailsVbox, scannerDevices);
+	private static String deviceIcon(String titleKey) {
+		switch (titleKey) {
+		case "ceinDevFinger":
+			return "M12 11v2.5c0 3-1 5.5-2.5 7.5M8 5.6A7 7 0 0 1 19 11v2M5 9a7 7 0 0 0-.4 2.3v2M15.5 13c0 3-.6 5.5-1.8 7.6M8.6 11a3.5 3.5 0 0 1 6.9 0";
+		case "ceinDevIris":
+			return "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0";
+		case "ceinDevFace":
+			return "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8.5 10v1M15.5 10v1M8.5 15c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5";
+		default:
+			return "M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16";
 		}
+	}
 
-		subGridPane.add(deviceDetailsVbox, 1, 0);
+	private int addCard(GridPane gridPane, int index, VBox card) {
+		if (applicationContext.isPrimaryLanguageRightToLeft()) {
+			card.setNodeOrientation(NodeOrientation.RIGHT_TO_LEFT);
+		}
+		gridPane.add(card, index % 2, index / 2);
+		return index + 1;
+	}
 
-		mainGridPane.add(subGridPane, 0, 0);
+	private String deviceTitleKey(String key) {
+		String k = key.toLowerCase();
+		if (k.contains(SingleType.FINGER.value().toLowerCase())) {
+			return "ceinDevFinger";
+		} else if (k.contains(SingleType.IRIS.value().toLowerCase())) {
+			return "ceinDevIris";
+		} else if (k.contains(SingleType.FACE.value().toLowerCase())) {
+			return "ceinDevFace";
+		}
+		return "ceinDevScanner";
+	}
 
-		return mainGridPane;
+	private VBox createDevicePane(String type, String key, List<MdmBioDevice> bioDevices,
+			List<DocScanDevice> scannerDevices) throws RegBaseCheckedException {
+		java.util.ResourceBundle labels = applicationContext.getApplicationLanguageLabelBundle();
+		boolean biometric = type.equalsIgnoreCase("biometricDevice");
+		int detected = biometric ? (bioDevices == null ? 0 : bioDevices.size()) : (scannerDevices == null ? 0 : scannerDevices.size());
+
+		VBox card = new VBox(12);
+		card.getStyleClass().addAll("ceinCard", "ceinDeviceCard", RegistrationConstants.SYNC_JOB_STYLE);
+		card.setMaxWidth(Double.MAX_VALUE);
+
+		if (detected > 0) {
+			ceinReady++;
+		} else {
+			ceinMissing++;
+		}
+		javafx.scene.shape.SVGPath deviceIcon = new javafx.scene.shape.SVGPath();
+		deviceIcon.setContent(deviceIcon(deviceTitleKey(key)));
+		deviceIcon.getStyleClass().addAll("ceinIconStroke", detected > 0 ? "ceinIconGreen" : "ceinIconMuted", "ceinDeviceIcon");
+		Label title = new Label(labels.getString(deviceTitleKey(key)));
+		title.getStyleClass().add("ceinDeviceTitle");
+		Label subtitle = new Label(labels.getString(deviceTitleKey(key) + "Text"));
+		subtitle.getStyleClass().add("ceinMuted");
+		VBox titles = new VBox(2, title, subtitle);
+		Label status = new Label(labels.getString(detected > 0 ? "ceinDevReady" : "ceinDevNotDetected"));
+		status.getStyleClass().addAll("ceinDeviceStatus", detected > 0 ? "ceinDeviceOk" : "ceinDeviceMissing");
+		javafx.scene.shape.SVGPath statusIcon = new javafx.scene.shape.SVGPath();
+		statusIcon.setContent(detected > 0 ? "M5 12l5 5 9-10" : "M12 3l10 18H2zM12 10v5M12 18h.01");
+		statusIcon.getStyleClass().addAll("ceinIconStroke", detected > 0 ? "ceinIconGreen" : "ceinIconWarn");
+		status.setGraphic(statusIcon);
+		status.setGraphicTextGap(6);
+		javafx.scene.layout.Region spacer = new javafx.scene.layout.Region();
+		HBox.setHgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
+		HBox header = new HBox(14, deviceIcon, titles, spacer, status);
+		header.setAlignment(Pos.TOP_LEFT);
+		card.getChildren().add(header);
+
+		VBox deviceDetailsVbox = new VBox(8);
+		if (detected == 0) {
+			Label help = new Label(labels.getString("ceinDevNotDetectedHelp"));
+			help.setWrapText(true);
+			help.getStyleClass().add("ceinDeviceHelp");
+			deviceDetailsVbox.getChildren().add(help);
+		} else if (biometric) {
+			if (detected > 1) {
+				Label used = new Label(java.text.MessageFormat.format(labels.getString("ceinDevUsed"), detected));
+				used.getStyleClass().add("ceinFieldLabel");
+				deviceDetailsVbox.getChildren().add(used);
+				addDeviceDetails(deviceDetailsVbox, key, bioDevices);
+			} else {
+				BiometricDeviceInfo info = convertToBiometricDeviceInfo(key, bioDevices.get(0));
+				addDetailRow(deviceDetailsVbox, labels.getString("ceinDevMake"), info.getMake());
+				addDetailRow(deviceDetailsVbox, labels.getString("ceinDevModel"), info.getModel());
+				addDetailRow(deviceDetailsVbox, labels.getString("ceinDevSerial"), info.getSerialNumber());
+			}
+		} else {
+			if (detected > 1) {
+				Label used = new Label(java.text.MessageFormat.format(labels.getString("ceinDevUsed"), detected));
+				used.getStyleClass().add("ceinFieldLabel");
+				deviceDetailsVbox.getChildren().add(used);
+				addScannerDetails(deviceDetailsVbox, scannerDevices);
+			} else {
+				ScanDeviceInfo info = convertToScanDeviceInfo(scannerDevices.get(0));
+				addDetailRow(deviceDetailsVbox, labels.getString("ceinDevName"), info.getName());
+				addDetailRow(deviceDetailsVbox, labels.getString("ceinDevModel"), info.getModel());
+			}
+		}
+		card.getChildren().add(deviceDetailsVbox);
+		return card;
+	}
+
+	private void addDetailRow(VBox box, String term, String value) {
+		Label termLabel = new Label(term);
+		termLabel.getStyleClass().add("ceinDeviceTerm");
+		termLabel.setMinWidth(110);
+		Label valueLabel = new Label(value == null || value.isBlank() ? RegistrationConstants.HYPHEN : value);
+		valueLabel.getStyleClass().add("ceinDeviceValue");
+		valueLabel.setWrapText(true);
+		HBox row = new HBox(12, termLabel, valueLabel);
+		box.getChildren().add(row);
 	}
 
 	private void addDeviceDetails(VBox deviceDetailsVbox, String key, List<MdmBioDevice> devices) {

@@ -395,7 +395,7 @@ public class BaseController {
 			alertStage.initStyle(StageStyle.UNDECORATED);
 			alertStage.setScene(scene);
 			alertStage.initModality(Modality.WINDOW_MODAL);
-			alertController.getAlertGridPane().setPrefHeight((double)context.length() / 2 + 110);
+			// CEIN: the dialog sizes itself to its message (no fixed height)
 			if (scanPopUpViewController.getPopupStage() != null
 					&& scanPopUpViewController.getPopupStage().isShowing()) {
 				alertStage.initOwner(scanPopUpViewController.getPopupStage());
@@ -435,7 +435,7 @@ public class BaseController {
 			alertStage.setScene(scene);
 			alertStage.initModality(Modality.WINDOW_MODAL);
 
-			alertController.getAlertGridPane().setPrefHeight((double)context.length() / 2 + 110);
+			// CEIN: the dialog sizes itself to its message (no fixed height)
 			controller.setScanningMsg(RegistrationUIConstants.getMessageLanguageSpecific(RegistrationUIConstants.VALIDATION_MESSAGE));
 			alertTypeCheck(title, context, alertStage);
 			isValid = run.toRun();

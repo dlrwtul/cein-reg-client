@@ -995,3 +995,88 @@
 .table-cell.ceinDecisionApproved { -fx-text-fill: -cein-green-dark; -fx-font-family: 'Inter SemiBold'; }
 .table-cell.ceinDecisionRejected { -fx-text-fill: -cein-error; -fx-font-family: 'Inter SemiBold'; }
 .table-cell.ceinBlockedWords { -fx-text-fill: -cein-warning; -fx-font-size: 12px; -fx-font-family: 'Inter SemiBold'; }
+
+/* ---------- system dialogs (Alert.fxml, design "Dialogues") ---------- */
+.ceinAlert { -fx-background-color: white; -fx-border-color: -cein-line; -fx-border-width: 1; -fx-padding: 0; }
+.ceinAlertBody { -fx-padding: 24; }
+.ceinAlertTitle { -fx-font-family: 'Space Grotesk SemiBold'; -fx-font-size: 18px; -fx-text-fill: -cein-ink; }
+.ceinAlertTitle.ceinAlertError { -fx-text-fill: -cein-error; }
+.ceinAlertTitle.ceinAlertNote { -fx-text-fill: -cein-warning; }
+.ceinAlertTitle.ceinAlertSuccess { -fx-text-fill: -cein-green-dark; }
+.ceinAlertText { -fx-font-size: 14px; -fx-text-fill: -cein-ink-2; -fx-line-spacing: 3; }
+.ceinAlertOk { -fx-min-height: 44; -fx-padding: 0 28 0 28; }
+
+/* ---------- synchronisation (design "Synchronisation") ---------- */
+.ceinSyncCard { -fx-padding: 20 24 20 24; }
+.ceinSyncTitle { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 17px; -fx-text-fill: -cein-ink; }
+.ceinTabsBar { -fx-padding: 0 16 0 16; -fx-border-color: transparent transparent -cein-line-soft transparent; -fx-border-width: 0 0 1 0; }
+.ceinTabButton {
+	-fx-background-color: transparent;
+	-fx-background-radius: 0;
+	-fx-border-color: transparent transparent transparent transparent;
+	-fx-border-width: 0 0 2 0;
+	-fx-text-fill: -cein-ink-2;
+	-fx-font-family: 'Inter Medium';
+	-fx-font-size: 15px;
+	-fx-min-height: 46;
+	-fx-padding: 0 4 0 4;
+}
+.ceinTabButton:hover { -fx-text-fill: -cein-ink; }
+.ceinTabSelected, .ceinTabSelected:hover { -fx-border-color: transparent transparent -cein-green transparent; -fx-text-fill: -cein-green-dark; -fx-font-family: 'Inter SemiBold'; }
+.ceinListHint { -fx-padding: 12 16 12 16; -fx-font-size: 13px; }
+.table-cell.ceinJobOk { -fx-text-fill: -cein-green-dark; -fx-font-family: 'Inter SemiBold'; }
+.table-cell.ceinJobFailed { -fx-text-fill: -cein-error; -fx-font-family: 'Inter SemiBold'; }
+.ceinListActionCompact { -fx-padding: 0 14 0 14; -fx-font-size: 14px; }
+
+/* ---------- settings (design "Peripheriques") ---------- */
+.ceinSettingsTabs { -fx-background-color: white; -fx-padding: 0 32 0 32; -fx-border-color: transparent transparent -cein-line transparent; -fx-border-width: 0 0 1 0; }
+.ceinCardTitle { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 17px; -fx-text-fill: -cein-ink; }
+.ceinDeviceDetect { -fx-padding: 20 24 20 24; }
+.ceinDeviceCard { -fx-padding: 20 24 20 24; -fx-pref-height: -1; }
+.ceinDeviceTitle { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 16px; -fx-text-fill: -cein-ink; }
+.ceinDeviceStatus { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 13px; }
+.ceinDeviceOk { -fx-text-fill: -cein-green-dark; }
+.ceinDeviceMissing { -fx-text-fill: -cein-warning; }
+.ceinDeviceTerm { -fx-font-size: 13px; -fx-text-fill: -cein-muted; }
+.ceinDeviceValue { -fx-font-size: 14px; -fx-text-fill: -cein-ink; }
+.ceinDeviceHelp { -fx-font-size: 13px; -fx-text-fill: -cein-ink-2; }
+.deviceSettingsTextFieldStyle { -fx-pref-height: 44; }
+.deviceDetailsComboBox { -fx-pref-height: 44; -fx-pref-width: 320; }
+/* scheduled jobs: one card per job */
+.syncJobStyle:not(.ceinDeviceCard) { -fx-background-color: white; -fx-border-color: -cein-line; -fx-border-radius: 12; -fx-background-radius: 12; -fx-effect: null; }
+.syncJobLabel { -fx-font-size: 13px; -fx-text-fill: -cein-muted; }
+.syncJobTextField { -fx-pref-height: 40; }
+.syncJobButton { -fx-background-color: white; -fx-border-color: -cein-green; -fx-text-fill: -cein-green; -fx-background-radius: 8; -fx-border-radius: 8; -fx-font-family: 'Inter SemiBold'; -fx-min-height: 40; }
+.syncJobButton:hover { -fx-background-color: -cein-green-light; }
+.syncTableView { -fx-background-color: white; }
+.ceinDialog { -fx-background-color: white; }
+.ceinSettingsChooser { -fx-background-color: white; }
+.settingsLabel { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 14px; -fx-text-fill: -cein-ink; -fx-padding: 8 0 0 0; -fx-alignment: center; -fx-text-alignment: center; }
+.ceinRejectionBody { -fx-padding: 24; -fx-min-height: 140; }
+.documentScanHeader { -fx-background-color: white; -fx-border-color: transparent transparent -cein-line transparent; -fx-border-width: 0 0 1 0; }
+.authenticationPageTitle { -fx-text-fill: -cein-ink; -fx-font-size: 17px; }
+
+/* tabs: a straight underline (no rounded corners) */
+.ceinTabButton, .ceinTabButton:hover, .ceinTabButton:focused, .ceinTabButton:pressed {
+	-fx-background-radius: 0;
+	-fx-border-radius: 0;
+	-fx-background-insets: 0;
+	-fx-background-color: transparent;
+	-fx-focus-color: transparent;
+	-fx-faint-focus-color: transparent;
+}
+.ceinTabSelected, .ceinTabSelected:hover, .ceinTabSelected:focused {
+	-fx-border-color: transparent transparent -cein-green transparent;
+	-fx-border-width: 0 0 3 0;
+	-fx-border-radius: 0;
+	-fx-background-radius: 0;
+}
+/* device detection card */
+.ceinDetectIcon { -fx-scale-x: 1.4; -fx-scale-y: 1.4; -fx-translate-x: 4; }
+.ceinDeviceIcon { -fx-scale-x: 1.25; -fx-scale-y: 1.25; -fx-translate-y: 2; }
+.ceinIconMuted { -fx-stroke: #9AA6B1; }
+.ceinIconWarn { -fx-stroke: -cein-warning; }
+.ceinPortArrow { -fx-translate-y: -12; -fx-stroke: -cein-muted; }
+.ceinDeviceSummary { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 13px; }
+.ceinDeviceCard { -fx-padding: 20 24 22 24; }
+.ceinDeviceStatus { -fx-content-display: left; }

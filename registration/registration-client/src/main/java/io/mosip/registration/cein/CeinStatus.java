@@ -11,7 +11,19 @@ public final class CeinStatus {
 
 	private static final StringProperty LAST_SYNC = new SimpleStringProperty("");
 
+	private static final java.util.List<String[]> SETTINGS_TABS = new java.util.ArrayList<>();
+
 	private CeinStatus() {
+	}
+
+	/** Settings the logged-in user may open: {fxml, label}. */
+	public static synchronized void setSettingsTabs(java.util.List<String[]> tabs) {
+		SETTINGS_TABS.clear();
+		SETTINGS_TABS.addAll(tabs);
+	}
+
+	public static synchronized java.util.List<String[]> getSettingsTabs() {
+		return new java.util.ArrayList<>(SETTINGS_TABS);
 	}
 
 	public static StringProperty lastSyncProperty() {

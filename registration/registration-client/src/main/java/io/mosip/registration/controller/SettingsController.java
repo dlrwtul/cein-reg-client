@@ -194,10 +194,17 @@ public class SettingsController extends BaseController {
 		}
 	}
 
+	/** CEIN: opens a settings screen from the tabs of the settings screens (no pop-up involved). */
+	public void openScreen(String fxmlName, String headerLabel) {
+		loadFXML(fxmlName, headerLabel);
+	}
+
 	private void loadFXML(String fxmlName, String headerLabel) {
 		LOGGER.info("Loading {} screen started.", fxmlName);
 		try {
-			exitWindow();
+			if (popupStage != null && popupStage.isShowing()) {
+				exitWindow();
+			}
 			if (getRegistrationDTOFromSession() != null) {
 				goToSettingsFromRegistration();
 			}
@@ -227,35 +234,16 @@ public class SettingsController extends BaseController {
 	}
 
 	private GridPane createGridPane(int size) {
+		// CEIN: tiles of the settings the user may open, four per row
 		GridPane gridPane = new GridPane();
-		gridPane.setHgap(10);
-		gridPane.setVgap(10);
-
-		if (size <= 4) {
-			RowConstraints rowConstraint = new RowConstraints();
-			rowConstraint.setPercentHeight(25);
-			gridPane.getRowConstraints().add(rowConstraint);
-		} else {
-			int ceilOfSize = (size % 4 == 0) ? size : (size + (4 - size % 4));
-			for (int index = 1; index <= ceilOfSize / 4; index++) {
-				RowConstraints rowConstraint = new RowConstraints();
-				rowConstraint.setPercentHeight(25);
-				gridPane.getRowConstraints().add(rowConstraint);
-			}
+		gridPane.setHgap(16);
+		gridPane.setVgap(16);
+		gridPane.setPadding(new javafx.geometry.Insets(24));
+		for (int i = 0; i < 4; i++) {
+			ColumnConstraints column = new ColumnConstraints();
+			column.setPercentWidth(25);
+			gridPane.getColumnConstraints().add(column);
 		}
-
-		ColumnConstraints columnConstraint1 = new ColumnConstraints();
-		columnConstraint1.setPercentWidth(25);
-		ColumnConstraints columnConstraint2 = new ColumnConstraints();
-		columnConstraint2.setPercentWidth(25);
-		ColumnConstraints columnConstraint3 = new ColumnConstraints();
-		columnConstraint3.setPercentWidth(25);
-		ColumnConstraints columnConstraint4 = new ColumnConstraints();
-		columnConstraint4.setPercentWidth(25);
-
-		gridPane.getColumnConstraints().addAll(columnConstraint1, columnConstraint2, columnConstraint3,
-				columnConstraint4);
-
 		return gridPane;
 	}
 
