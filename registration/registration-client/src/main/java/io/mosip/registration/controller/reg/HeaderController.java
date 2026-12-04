@@ -275,7 +275,7 @@ public class HeaderController extends BaseController {
 					for (SettingsSchema schema : settingsByRole) {
 						String label = schema.getLabel() == null ? schema.getName()
 								: schema.getLabel().getOrDefault(ApplicationContext.applicationLanguage(), schema.getName());
-						tabs.add(new String[] { schema.getFxml(), label });
+						tabs.add(new String[] { schema.getFxml(), io.mosip.registration.cein.CeinStatus.settingLabel(schema.getFxml(), label) });
 					}
 					io.mosip.registration.cein.CeinStatus.setSettingsTabs(tabs);
 					Optional<SettingsSchema> deviceSettings = settingsByRole.stream().filter(
@@ -599,9 +599,26 @@ public class HeaderController extends BaseController {
 	}
 
 	private void executeSyncDataTask() {
+		executeSyncDataTask(homeController.getMainBox(), packetHandlerController.getProgressIndicator(), null);
+	}
+
+	/**
+	 * CEIN: starts the synchronisation of the Synchronisation page: same jobs, same follow-up as the
+	 * home page (logout when roles changed, restart, machine remap check), but the page that asked
+	 * for it is the one disabled / showing the progress.
+	 */
+	public void syncFromSyncPage(Node pageToDisable, ProgressIndicator pageProgress, Runnable afterDone) {
+		if (!proceedOnAction("MS")) {
+			return;
+		}
+		auditFactory.audit(AuditEvent.NAV_SYNC_DATA, Components.NAVIGATION, SessionContext.userContext().getUserId(),
+				AuditReferenceIdTypes.USER_ID.getReferenceTypeId());
+		executeSyncDataTask(pageToDisable, pageProgress, afterDone);
+	}
+
+	private void executeSyncDataTask(Node gridPane, ProgressIndicator progressIndicator, Runnable afterDone) {
 		progressTask();
-		progressIndicator = packetHandlerController.getProgressIndicator();
-		GridPane gridPane = homeController.getMainBox();
+		this.progressIndicator = progressIndicator;
 		gridPane.setDisable(true);
 		progressIndicator.setVisible(true);
 		Service<ResponseDTO> taskService = new Service<ResponseDTO>() {
@@ -667,6 +684,9 @@ public class HeaderController extends BaseController {
 				if (validUser(showAlert))
 					machineRemapCheck(showAlert);
 				progressIndicator.setVisible(false);
+				if (afterDone != null) {
+					afterDone.run();
+				}
 			}
 		});
 		taskService.setOnFailed(event -> {
@@ -675,6 +695,9 @@ public class HeaderController extends BaseController {
 			if (validUser(showAlert))
 				machineRemapCheck(showAlert);
 			progressIndicator.setVisible(false);
+			if (afterDone != null) {
+				afterDone.run();
+			}
 		});
 	}
 

@@ -591,6 +591,26 @@ public class PacketHandlerController extends BaseController implements Initializ
 	}
 
 	/**
+	 * CEIN (design "Synchronisation"): the Synchronisation entries of the navigation and of the home
+	 * page open the page (start button, running / last completed / history); they no longer start the
+	 * synchronisation straight away.
+	 */
+	public void openSyncPage() {
+		try {
+			if (!proceedOnAction("MS")) {
+				return;
+			}
+			clearRegistrationData();
+			Parent root = BaseController.load(getClass().getResource(RegistrationConstants.SYNC_DATA));
+			getScene(root);
+		} catch (IOException | RuntimeException exception) {
+			LOGGER.error("Unable to open the synchronisation page", exception);
+			generateAlert(RegistrationConstants.ERROR,
+					RegistrationUIConstants.getMessageLanguageSpecific(RegistrationUIConstants.UNABLE_LOAD_HOME_PAGE));
+		}
+	}
+
+	/**
 	 * This method is to trigger the Pre registration sync service
 	 */
 	@FXML

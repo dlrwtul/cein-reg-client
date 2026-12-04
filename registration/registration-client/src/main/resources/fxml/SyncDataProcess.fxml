@@ -2,6 +2,7 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.image.ImageView?>
@@ -32,12 +33,14 @@
                 <Label styleClass="ceinMuted" text="%ceinSyncText" wrapText="true" />
               </children>
             </VBox>
+            <ProgressIndicator fx:id="ceinSyncProgress" managed="${ceinSyncProgress.visible}" maxHeight="32.0" maxWidth="32.0" progress="0.0" visible="false" />
             <Button fx:id="startSyncDataButton" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" onAction="#start" styleClass="contiuneButton, ceinListAction" text="%ceinSyncStart">
               <graphic>
                 <SVGPath content="M20 11a8 8 0 0 0-14.6-4.5L3 9M3 4v5h5M4 13a8 8 0 0 0 14.6 4.5L21 15M21 20v-5h-5" styleClass="ceinIconStroke, ceinIconOnPrimary" />
               </graphic>
             </Button>
-            <Button fx:id="stopSyncDataButton" disable="true" minWidth="-Infinity" mnemonicParsing="false" onAction="#stop" styleClass="ceinSecondary, ceinListAction" text="%ceinSyncStop" />
+            <!-- MOSIP "stop the scheduler": not offered here (stopping every scheduled job from this page is not what the operator expects) -->
+            <Button fx:id="stopSyncDataButton" disable="true" managed="false" minWidth="-Infinity" mnemonicParsing="false" onAction="#stop" styleClass="ceinSecondary, ceinListAction" text="%ceinSyncStop" visible="false" />
           </children>
         </HBox>
 

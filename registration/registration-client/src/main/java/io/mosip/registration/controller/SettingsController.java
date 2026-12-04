@@ -128,33 +128,34 @@ public class SettingsController extends BaseController {
 		int rowIndex = 0;
 		int columnIndex = 0;
 		for (SettingsSchema schema : settings) {
-			VBox vbox = new VBox();
-			vbox.setAlignment(Pos.TOP_CENTER);
+			// CEIN: one card per setting the user may open, with a line icon (the server icon is not used)
+			String tileLabel = io.mosip.registration.cein.CeinStatus.settingLabel(schema.getFxml(),
+					schema.getLabel().get(ApplicationContext.applicationLanguage()));
+			VBox vbox = new VBox(12);
+			vbox.setAlignment(Pos.CENTER);
 			vbox.setId(schema.getName());
+			vbox.getStyleClass().add("ceinSettingTile");
+			vbox.setMaxWidth(Double.MAX_VALUE);
 
-			Label label = new Label(schema.getLabel().get(ApplicationContext.applicationLanguage()));
+			Label label = new Label(tileLabel);
 			label.getStyleClass().add("settingsLabel");
 			label.setWrapText(true);
 
-			HBox hBox = new HBox();
-			hBox.setAlignment(Pos.TOP_CENTER);
-			hBox.setId(schema.getName());
-
-			HBox imageHBox = new HBox();
-			ImageView imageView = new ImageView(getImage(schema.getIcon(), true));
-			imageView.setFitWidth(45);
-			imageView.setFitHeight(45);
-			imageHBox.setOnMouseClicked(event -> {
+			javafx.scene.shape.SVGPath icon = new javafx.scene.shape.SVGPath();
+			icon.setContent(io.mosip.registration.cein.CeinStatus.settingIcon(schema.getFxml()));
+			icon.getStyleClass().addAll("ceinIconStroke", "ceinSettingIcon");
+			vbox.setOnMouseClicked(event -> {
 				loadFXML(schema.getFxml(), label.getText());
 			});
-			imageHBox.getChildren().add(imageView);
-			hBox.getChildren().add(imageHBox);
 
+			HBox hBox = new HBox(icon);
+			hBox.setAlignment(Pos.CENTER);
 			if (schema.getName().equalsIgnoreCase(RegistrationConstants.DEVICE_SETTINGS_NAME)) {
 				ImageView shortCutIcon = new ImageView(getImage(RegistrationConstants.SHORTCUT_ICON, true));
-				shortCutIcon.setFitWidth(20);
-				shortCutIcon.setFitHeight(20);
+				shortCutIcon.setFitWidth(18);
+				shortCutIcon.setFitHeight(18);
 				shortCutIcon.setOnMouseClicked(event -> {
+					event.consume();
 					createShortCut(schema);
 				});
 

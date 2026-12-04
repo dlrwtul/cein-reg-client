@@ -138,6 +138,23 @@ final class PreviewDemo {
 				((TextField) ns.get("fromPort")).setText("4501"); ((TextField) ns.get("toPort")).setText("4600");
 				return root;
 			}
+			case "Settings": {
+				GridPane g = (GridPane) ns.get("parentGridPane");
+				GridPane tiles = new GridPane(); tiles.setHgap(16); tiles.setVgap(16); tiles.setPadding(new javafx.geometry.Insets(24));
+				for (int i = 0; i < 4; i++) { ColumnConstraints c = new ColumnConstraints(); c.setPercentWidth(25); tiles.getColumnConstraints().add(c); }
+				String[][] t = { { "Périphériques", "M12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2" },
+						{ "Tâches planifiées", "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0" },
+						{ "Configuration locale", "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M16 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM10 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM18 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" } };
+				for (int i = 0; i < t.length; i++) {
+					VBox v = new VBox(12); v.setAlignment(Pos.CENTER); v.getStyleClass().add("ceinSettingTile");
+					javafx.scene.shape.SVGPath ic = new javafx.scene.shape.SVGPath(); ic.setContent(t[i][1]); ic.getStyleClass().addAll("ceinIconStroke", "ceinSettingIcon");
+					Label l = new Label(t[i][0]); l.getStyleClass().add("settingsLabel"); l.setWrapText(true);
+					v.getChildren().addAll(new HBox(ic), l); ((HBox) v.getChildren().get(0)).setAlignment(Pos.CENTER);
+					tiles.add(v, i, 0);
+				}
+				g.add(tiles, 1, 1);
+				return root;
+			}
 			case "ReRegistration":
 				table(root, new String[] { "slno", "id", "date", "status" },
 						new String[][] { { "1", "10001100010002 20261120113402", "20/11/2026", "Réinscription demandée" },

@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import io.mosip.kernel.core.logger.spi.Logger;
+import io.mosip.registration.config.AppConfig;
 import org.springframework.stereotype.Controller;
 
 import io.mosip.registration.constants.RegistrationConstants;
@@ -41,6 +43,8 @@ import javafx.scene.control.TableColumn;
  */
 @Controller
 public class SyncDataProcessController extends BaseController implements Initializable {
+
+	private static final Logger LOGGER = AppConfig.getLogger(SyncDataProcessController.class);
 	@FXML
 	private Label syncDataLabelId;
 
@@ -199,20 +203,33 @@ public class SyncDataProcessController extends BaseController implements Initial
 		}
 	}
 
+	@Autowired
+	private io.mosip.registration.controller.reg.HeaderController headerController;
+
+	@FXML
+	private javafx.scene.control.ProgressIndicator ceinSyncProgress;
+
 	// Event Listener on Button[#startSyncDataButton].onAction
+	/**
+	 * CEIN (design "Synchronisation"): "Start the synchronisation" runs all the synchronisations with
+	 * the server now (it used to start the job scheduler); the list shows the result afterwards.
+	 */
 	@FXML
 	public void start(ActionEvent event) {
+		headerController.syncFromSyncPage(syncDataPaneId, ceinSyncProgress, () -> {
+			packetHandlerControllerRefresh();
+			selectTab(syncDataLastCompletedButton);
+			getLastCompletedJobs(null);
+		});
+	}
 
-		ResponseDTO responseDTO = jobConfigurationService.startScheduler();
-
-		if (responseDTO.getErrorResponseDTOs() != null) {
-			ErrorResponseDTO errorresponse = responseDTO.getErrorResponseDTOs().get(0);
-			generateAlertLanguageSpecific(errorresponse.getCode(), errorresponse.getMessage());
-		} else if (responseDTO.getSuccessResponseDTO() != null) {
-			SuccessResponseDTO successResponseDTO = responseDTO.getSuccessResponseDTO();
-			generateAlertLanguageSpecific(successResponseDTO.getCode(), successResponseDTO.getMessage());
+	private void packetHandlerControllerRefresh() {
+		try {
+			io.mosip.registration.controller.ClientApplication.getApplicationContext()
+					.getBean(io.mosip.registration.controller.reg.PacketHandlerController.class).setLastUpdateTime();
+		} catch (RuntimeException exception) {
+			LOGGER.error("Unable to refresh the last synchronisation time", exception);
 		}
-
 	}
 
 	// Event Listener on Button[#stopSyncDataButton].onAction

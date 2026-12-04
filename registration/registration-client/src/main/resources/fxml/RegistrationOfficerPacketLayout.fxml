@@ -71,7 +71,7 @@
                 <VBox maxHeight="-Infinity" styleClass="ceinCard, ceinHomeList">
                   <children>
                     <Label maxWidth="Infinity" styleClass="ceinOverline, ceinHomeListTitle" text="%ceinHomeOperational" />
-                    <GridPane fx:id="syncDataPane" hgap="14.0" onMouseClicked="#syncData" styleClass="ceinHomeRow">
+                    <GridPane fx:id="syncDataPane" hgap="14.0" onMouseClicked="#openSyncPage" styleClass="ceinHomeRow">
                       <columnConstraints>
                         <ColumnConstraints minWidth="24.0" />
                         <ColumnConstraints hgrow="ALWAYS" />

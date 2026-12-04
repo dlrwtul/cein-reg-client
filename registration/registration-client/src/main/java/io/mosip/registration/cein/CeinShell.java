@@ -194,7 +194,7 @@ public final class CeinShell {
 					active, countReRegistration(), () -> bean(PacketHandlerController.class).loadReRegistrationScreen()));
 		}
 		items.getChildren().add(item("sync", label("ceinNavSync", "Synchronisation"), ICON_SYNC, active, null,
-				() -> bean(PacketHandlerController.class).syncData()));
+				() -> bean(PacketHandlerController.class).openSyncPage()));
 		items.getChildren().add(item("settings", label("ceinNavSettings", "Paramètres"), ICON_SETTINGS, active, null,
 				() -> bean(HeaderController.class).openSettings()));
 

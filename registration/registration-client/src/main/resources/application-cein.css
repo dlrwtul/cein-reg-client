@@ -3849,3 +3849,16 @@ Working on new Css by taleev
 }
 .tab-pane > .tab-header-area > .headers-region > .tab:selected { -fx-border-width: 0 0 3 0; }
 .tab-pane > .tab-header-area > .headers-region > .tab:selected .focus-indicator { -fx-border-radius: 0; -fx-background-radius: 0; }
+
+/* ---------- settings chooser tiles, icon buttons ---------- */
+.ceinSettingTile { -fx-min-height: 130; -fx-padding: 22 16 18 16; -fx-background-color: white; -fx-border-color: -cein-line; -fx-border-radius: 12; -fx-background-radius: 12; -fx-cursor: hand; }
+.ceinSettingTile:hover { -fx-border-color: -cein-green; -fx-background-color: #F8FAF9; }
+.ceinSettingIcon { -fx-stroke: -cein-green; -fx-scale-x: 1.6; -fx-scale-y: 1.6; -fx-translate-y: 6; }
+.ceinIconButton, .ceinIconButton:focused, .ceinIconButton:hover, .ceinIconButton:pressed {
+	-fx-background-insets: 0;
+	-fx-border-color: transparent;
+	-fx-focus-color: transparent;
+	-fx-faint-focus-color: transparent;
+	-fx-background-radius: 8;
+}
+.ceinIconButton:hover { -fx-background-color: -cein-bg; }
