@@ -1050,7 +1050,15 @@
 .settingsLabel { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 14px; -fx-text-fill: -cein-ink; -fx-padding: 8 0 0 0; -fx-alignment: center; -fx-text-alignment: center; }
 .ceinRejectionBody { -fx-padding: 24; -fx-min-height: 140; }
 .documentScanHeader { -fx-background-color: white; -fx-border-color: transparent transparent -cein-line transparent; -fx-border-width: 0 0 1 0; }
-.authenticationPageTitle { -fx-text-fill: -cein-ink; -fx-font-size: 17px; }
+.authenticationPageTitle { -fx-text-fill: -cein-ink; -fx-font-family: 'Space Grotesk SemiBold'; -fx-font-size: 18px; }
+.documentScanHeader { -fx-min-height: 64; -fx-padding: 0 12 0 12; }
+.documentScanHeader .ceinIconButton { -fx-min-width: 36; -fx-min-height: 36; -fx-max-width: 36; -fx-max-height: 36; }
+.documentScanHeader .ceinIconStroke { -fx-stroke: -cein-muted; }
+.documentScanHeader .ceinIconButton:hover .ceinIconStroke { -fx-stroke: -cein-error; }
+.documentScanHeader .ceinIconButton:hover { -fx-background-color: #FDF4F3; }
+#pwdLabel, #irisLabel, .ceinAuthSub { -fx-font-size: 13px; -fx-text-fill: -cein-muted; -fx-font-family: 'Inter Medium'; }
+.scanButton .ceinIconStroke { -fx-stroke: -cein-ink; }
+.scanButton:hover .ceinIconStroke { -fx-stroke: -cein-ink; }
 
 /* tabs: a straight underline (no rounded corners) */
 .ceinTabButton, .ceinTabButton:hover, .ceinTabButton:focused, .ceinTabButton:pressed {

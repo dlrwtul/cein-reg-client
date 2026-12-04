@@ -168,7 +168,8 @@ public final class ThermalReceiptPrinter {
 	}
 
 	private static void injectThermalStyle(WebEngine engine, int printableWidthMm, int rollWidthMm) {
-		String baseFont = rollWidthMm <= 58 ? "7.5pt" : "9pt";
+		// 1 CSS px = 1 printer point while printing, so the font size in points is written in px
+		String baseFont = rollWidthMm <= 58 ? "7.5px" : "9px";
 		// WebEngine.print() lays the page out with 1 CSS px = 1 printer point, so the printable
 		// width is expressed in px. This also keeps the receipt inside the roll when the driver
 		// only exposes a wider (A4) paper.

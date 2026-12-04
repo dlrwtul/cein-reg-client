@@ -5,6 +5,7 @@
 <?import javafx.scene.text.*?>
 <?import java.lang.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
 
 <GridPane fx:id="authenticaion" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="553.0" prefWidth="761.0" styleClass="scanPage" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="io.mosip.registration.controller.eodapproval.EODAuthenticationController">
 	<columnConstraints>
@@ -32,15 +33,16 @@
 								</Label>
 								<GridPane GridPane.columnIndex="2" GridPane.rowIndex="1">
 									<children>
-										<Hyperlink onAction="#exitWindow" GridPane.columnIndex="1">
-											<graphic>
-												<ImageView fx:id="documentCloseImgPwdBasedLogin" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
-													<image>
-														<Image url="@../images/DocumentClose.png" />
-													</image>
-												</ImageView>
-											</graphic>
-										</Hyperlink>
+										<Button mnemonicParsing="false" onAction="#exitWindow" styleClass="ceinIconButton" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+<graphic>
+<StackPane>
+<children>
+<ImageView fx:id="documentCloseImgPwdBasedLogin" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+<SVGPath content="M6 6l12 12M18 6L6 18" styleClass="ceinIconStroke" />
+</children>
+</StackPane>
+</graphic>
+</Button>
 									</children>
 									<columnConstraints>
 										<ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -153,15 +155,16 @@
 								</Label>
 								<GridPane GridPane.columnIndex="2" GridPane.rowIndex="1">
 									<children>
-										<Hyperlink onAction="#exitWindow" GridPane.columnIndex="1">
-											<graphic>
-												<ImageView fx:id="documentCloseImgOtp" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
-													<image>
-														<Image url="@../images/DocumentClose.png" />
-													</image>
-												</ImageView>
-											</graphic>
-										</Hyperlink>
+										<Button mnemonicParsing="false" onAction="#exitWindow" styleClass="ceinIconButton" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+<graphic>
+<StackPane>
+<children>
+<ImageView fx:id="documentCloseImgOtp" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+<SVGPath content="M6 6l12 12M18 6L6 18" styleClass="ceinIconStroke" />
+</children>
+</StackPane>
+</graphic>
+</Button>
 									</children>
 									<columnConstraints>
 										<ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -262,15 +265,16 @@
 								</Label>
 								<GridPane GridPane.columnIndex="2" GridPane.rowIndex="1">
 									<children>
-										<Hyperlink onAction="#exitWindow" GridPane.columnIndex="1">
-											<graphic>
-												<ImageView fx:id="documentCloseImgFp" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
-													<image>
-														<Image url="@../images/DocumentClose.png" />
-													</image>
-												</ImageView>
-											</graphic>
-										</Hyperlink>
+										<Button mnemonicParsing="false" onAction="#exitWindow" styleClass="ceinIconButton" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+<graphic>
+<StackPane>
+<children>
+<ImageView fx:id="documentCloseImgFp" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+<SVGPath content="M6 6l12 12M18 6L6 18" styleClass="ceinIconStroke" />
+</children>
+</StackPane>
+</graphic>
+</Button>
 									</children>
 									<columnConstraints>
 										<ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -369,12 +373,13 @@
                                              <children>
                                                 <Button fx:id="fpScanBtn" mnemonicParsing="false" onAction="#validateFingerprint" styleClass="scanButton" text="%scan" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="TOP">
                                              		<graphic>
-														<ImageView fx:id="fpScanImageView" fitHeight="15.0" fitWidth="15.0" layoutY="25.0" pickOnBounds="true" preserveRatio="true">
-															<image>
-																<Image url="@../images/scan.png" />
-															</image>
-														</ImageView>
-													</graphic>
+<StackPane>
+<children>
+<ImageView fx:id="fpScanImageView" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+<SVGPath content="M12 11v2.5c0 3-1 5.5-2.5 7.5M8 5.6A7 7 0 0 1 19 11v2M5 9a7 7 0 0 0-.4 2.3v2M15.5 13c0 3-.6 5.5-1.8 7.6M8.6 11a3.5 3.5 0 0 1 6.9 0" styleClass="ceinIconStroke" />
+</children>
+</StackPane>
+</graphic>
 												</Button>
                                              </children>
 														</GridPane>
@@ -429,15 +434,16 @@
 								</Label>
 								<GridPane GridPane.columnIndex="2" GridPane.rowIndex="1">
 									<children>
-										<Hyperlink onAction="#exitWindow" GridPane.columnIndex="1">
-											<graphic>
-												<ImageView fx:id="documentCloseImgVwAuthpageTitle" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
-													<image>
-														<Image url="@../images/DocumentClose.png" />
-													</image>
-												</ImageView>
-											</graphic>
-										</Hyperlink>
+										<Button mnemonicParsing="false" onAction="#exitWindow" styleClass="ceinIconButton" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+<graphic>
+<StackPane>
+<children>
+<ImageView fx:id="documentCloseImgVwAuthpageTitle" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+<SVGPath content="M6 6l12 12M18 6L6 18" styleClass="ceinIconStroke" />
+</children>
+</StackPane>
+</graphic>
+</Button>
 									</children>
 									<columnConstraints>
 										<ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -521,12 +527,13 @@
                                           <TextField fx:id="irisUserId" promptText="%username" styleClass="authenticationStyle" />
                                           <Button fx:id="irisScanBtn" mnemonicParsing="false" onAction="#validateIris" styleClass="scanButton" text="%scan" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="TOP">
                                           		<graphic>
-													<ImageView fx:id="irisScanImageView" fitHeight="15.0" fitWidth="15.0" layoutY="25.0" pickOnBounds="true" preserveRatio="true">
-															<image>
-																<Image url="@../images/scan.png" />
-															</image>
-													</ImageView>
-												</graphic>
+<StackPane>
+<children>
+<ImageView fx:id="irisScanImageView" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+<SVGPath content="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" styleClass="ceinIconStroke" />
+</children>
+</StackPane>
+</graphic>
 											</Button>
                                        </children>
                                     </GridPane>
@@ -568,15 +575,16 @@
 								<Label fx:id="photoLabel" styleClass="authenticationPageTitle" text="%photoAuthentication" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
 								<GridPane GridPane.columnIndex="2" GridPane.rowIndex="1">
 									<children>
-										<Hyperlink onAction="#exitWindow" GridPane.columnIndex="1">
-											<graphic>
-												<ImageView fx:id="exitWindowImgView" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
-													<image>
-														<Image url="@../images/DocumentClose.png" />
-													</image>
-												</ImageView>
-											</graphic>
-										</Hyperlink>
+										<Button mnemonicParsing="false" onAction="#exitWindow" styleClass="ceinIconButton" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+<graphic>
+<StackPane>
+<children>
+<ImageView fx:id="exitWindowImgView" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+<SVGPath content="M6 6l12 12M18 6L6 18" styleClass="ceinIconStroke" />
+</children>
+</StackPane>
+</graphic>
+</Button>
 									</children>
 									<columnConstraints>
 										<ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -603,7 +611,7 @@
 							<children>
 								<GridPane>
 									<children>
-										<Label text="%photoAuthentication" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="1" />
+										<Label styleClass="ceinAuthSub" text="%photoAuthentication" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="1" />
 									</children>
 									<columnConstraints>
 										<ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -652,21 +660,23 @@
                                              <children>
                                                 <Button fx:id="faceStreamButton" mnemonicParsing="false" onAction="#startStream" styleClass="scanButton" text="%stream">
                                                    <graphic>
-                                                      <ImageView fx:id="faceStreamImageView" fitHeight="15.0" fitWidth="15.0" layoutY="25.0" pickOnBounds="true" preserveRatio="true">
-                                                         <image>
-                                                            <Image url="@../images/scan.png" />
-                                                         </image>
-                                                      </ImageView>
-                                                   </graphic>
+<StackPane>
+<children>
+<ImageView fx:id="faceStreamImageView" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+<SVGPath content="M3 7h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3zM17 11l4-2.5v7L17 13" styleClass="ceinIconStroke" />
+</children>
+</StackPane>
+</graphic>
                                                 </Button>
                                                 <Button fx:id="faceScanBtn" mnemonicParsing="false" onAction="#validateFace" styleClass="scanButton" text="%scan">
                                                    <graphic>
-                                                      <ImageView fx:id="faceScanImageView" fitHeight="15.0" fitWidth="15.0" layoutY="25.0" pickOnBounds="true" preserveRatio="true">
-                                                         <image>
-                                                            <Image url="@../images/scan.png" />
-                                                         </image>
-                                                      </ImageView>
-                                                   </graphic>
+<StackPane>
+<children>
+<ImageView fx:id="faceScanImageView" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+<SVGPath content="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 10v1M15 10v1M9.5 15c.7.7 1.5 1 2.5 1s1.8-.3 2.5-1" styleClass="ceinIconStroke" />
+</children>
+</StackPane>
+</graphic>
                                                 </Button>
                                              </children>
                                           </HBox>
@@ -728,15 +738,16 @@
 										<RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
 									</rowConstraints>
 									<children>
-										<Hyperlink onAction="#exitWindow" GridPane.columnIndex="1">
-											<graphic>
-												<ImageView fx:id="exitWindowImgVwAuthPageTitle" fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
-													<image>
-														<Image url="@../images/DocumentClose.png" />
-													</image>
-												</ImageView>
-											</graphic>
-										</Hyperlink>
+										<Button mnemonicParsing="false" onAction="#exitWindow" styleClass="ceinIconButton" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+<graphic>
+<StackPane>
+<children>
+<ImageView fx:id="exitWindowImgVwAuthPageTitle" fitHeight="1.0" fitWidth="1.0" managed="false" visible="false" />
+<SVGPath content="M6 6l12 12M18 6L6 18" styleClass="ceinIconStroke" />
+</children>
+</StackPane>
+</graphic>
+</Button>
 									</children>
 								</GridPane>
 							</children>
