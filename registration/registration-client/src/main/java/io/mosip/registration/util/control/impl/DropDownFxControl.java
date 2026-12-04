@@ -177,6 +177,11 @@ public class DropDownFxControl extends FxControl {
 		field.setDisable(isDisable);
 		field.getStyleClass().add(RegistrationConstants.DEMOGRAPHIC_COMBOBOX);
 		field.setConverter((StringConverter<GenericDto>) uiRenderForComboBox);
+		java.util.ResourceBundle labels = io.mosip.registration.context.ApplicationContext.getBundle(
+				getRegistrationDTo().getSelectedLanguagesByApplicant().get(0), RegistrationConstants.LABELS);
+		io.mosip.registration.cein.CeinFormLayout.placeholder(field,
+				labels.containsKey("ceinSelect") ? labels.getString("ceinSelect") : "");
+		field.setMaxWidth(Double.MAX_VALUE);
 		return field;
 	}
 

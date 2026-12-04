@@ -294,7 +294,12 @@ public class TextFieldFxControl extends FxControl {
 	private HBox createTextBox(String langCode, boolean isSimpleType) {
 		HBox textFieldHBox = new HBox();
 		TextField textField = getTextField(langCode, uiFieldDTO.getId() + langCode, false);
-		textField.setMinWidth(400);
+		// CEIN: the field follows the width given by the row (no fixed minimum width)
+		textField.setMinWidth(0);
+		textField.setMaxWidth(Double.MAX_VALUE);
+		HBox.setHgrow(textField, javafx.scene.layout.Priority.ALWAYS);
+		textFieldHBox.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+		textFieldHBox.setSpacing(8);
 		textFieldHBox.getChildren().add(textField);
 
 		if(isSimpleType) {
@@ -331,8 +336,11 @@ public class TextFieldFxControl extends FxControl {
 		/** Text Field */
 		TextField textField = new TextField();
 		textField.setId(id);
-		textField.setPromptText(io.mosip.registration.context.ApplicationContext
-				.getBundle(langCode, RegistrationConstants.LABELS).getString("language"));
+		// CEIN: the language name is only a useful hint when several languages are entered
+		if (getRegistrationDTo().getSelectedLanguagesByApplicant().size() > 1) {
+			textField.setPromptText(io.mosip.registration.context.ApplicationContext
+					.getBundle(langCode, RegistrationConstants.LABELS).getString("language"));
+		}
 		textField.getStyleClass().add(RegistrationConstants.DEMOGRAPHIC_TEXTFIELD);
 		textField.setDisable(isDisable);
 		// CEIN: digits-only fields (e.g. NIN) refuse letters / extra digits while typing

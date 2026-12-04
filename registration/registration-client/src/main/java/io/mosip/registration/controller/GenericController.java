@@ -196,14 +196,18 @@ public class GenericController extends BaseController {
 		}
 	}
 
-	private HBox getPreRegistrationFetchComponent() {
+	private FlowPane getPreRegistrationFetchComponent() {
 		String langCode = getRegistrationDTOFromSession().getSelectedLanguagesByApplicant().get(0);
 		java.util.ResourceBundle labels = ApplicationContext.getBundle(langCode, RegistrationConstants.LABELS);
 
 		// CEIN (design "Enregistrement"): label + field, outline button, hint
-		HBox hBox = new HBox();
+		// CEIN: wraps onto several lines in a narrow window
+		FlowPane hBox = new FlowPane();
 		hBox.setAlignment(Pos.BOTTOM_LEFT);
-		hBox.setSpacing(12);
+		hBox.setRowValignment(javafx.geometry.VPos.BOTTOM);
+		hBox.setHgap(12);
+		hBox.setVgap(12);
+		hBox.prefWrapLengthProperty().bind(hBox.widthProperty());
 		hBox.getStyleClass().add("ceinPreReg");
 
 		Label label = new Label();
@@ -220,7 +224,6 @@ public class GenericController extends BaseController {
 		VBox fieldBox = new VBox(6, label, textField);
 		fieldBox.setPrefWidth(420);
 		fieldBox.setMinWidth(260);
-		HBox.setHgrow(fieldBox, javafx.scene.layout.Priority.SOMETIMES);
 		hBox.getChildren().add(fieldBox);
 
 		Button button = new Button();
@@ -248,8 +251,8 @@ public class GenericController extends BaseController {
 			Label hint = new Label(labels.getString("ceinPreRegFormHint"));
 			hint.setWrapText(true);
 			hint.getStyleClass().add("ceinMuted");
-			hint.setMinWidth(160);
-			HBox.setHgrow(hint, javafx.scene.layout.Priority.ALWAYS);
+			hint.setPrefWidth(380);
+			hint.setMaxWidth(380);
 			hBox.getChildren().add(hint);
 		}
 		return hBox;

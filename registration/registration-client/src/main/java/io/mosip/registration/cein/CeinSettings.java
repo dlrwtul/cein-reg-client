@@ -128,11 +128,11 @@ public final class CeinSettings {
 	}
 
 	public static int getWindowMinWidth() {
-		return getInt(WINDOW_MIN_WIDTH, 1280);
+		return getInt(WINDOW_MIN_WIDTH, 1024);
 	}
 
 	public static int getWindowMinHeight() {
-		return getInt(WINDOW_MIN_HEIGHT, 720);
+		return getInt(WINDOW_MIN_HEIGHT, 600);
 	}
 
 	/** @return roll width in mm, or 0 when the standard A4 receipt must be printed. */

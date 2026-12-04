@@ -29,6 +29,10 @@ public final class CeinFormLayout {
 
 	public static final double H_GAP = 20;
 	public static final double V_GAP = 16;
+	/** Narrowest width a field is given before the row moves to fewer columns. */
+	public static final double MIN_FIELD_WIDTH = 240;
+	/** Node property: width below which a particular control must not be squeezed (buttons, dates). */
+	public static final String MIN_WIDTH_KEY = "ceinMinWidth";
 
 	private CeinFormLayout() {
 	}
@@ -108,9 +112,21 @@ public final class CeinFormLayout {
 		int count = fields.size();
 		int columns = count == 1 ? 2 : Math.min(count, 4);
 		double insets = row.getInsets().getLeft() + row.getInsets().getRight();
-		double width = Math.floor((row.getWidth() - insets - H_GAP * (columns - 1)) / columns) - 1;
-		if (width < 160) {
-			width = Math.max(160, row.getWidth() - insets - 1);
+		double available = row.getWidth() - insets;
+		double need = MIN_FIELD_WIDTH;
+		for (Region field : fields) {
+			Object own = field.getProperties().get(MIN_WIDTH_KEY);
+			if (own instanceof Number) {
+				need = Math.max(need, ((Number) own).doubleValue());
+			}
+		}
+		// responsive: fewer columns (down to one) as soon as a column would get narrower than needed
+		while (columns > 1 && (available - H_GAP * (columns - 1)) / columns < need) {
+			columns--;
+		}
+		double width = Math.floor((available - H_GAP * (columns - 1)) / columns) - 1;
+		if (width < 120) {
+			width = Math.max(120, available - 1);
 		}
 		for (Region field : fields) {
 			field.setPrefWidth(width);
@@ -166,6 +182,34 @@ public final class CeinFormLayout {
 		tabPane.getSelectionModel().selectedIndexProperty().addListener(update);
 		tabPane.getTabs().addListener(update);
 		update.invalidated(null);
+
+		// responsive: when the steps do not fit, only the current step keeps its name
+		InvalidationListener compact = o -> javafx.application.Platform.runLater(() -> compactSteps(tabPane));
+		tabPane.widthProperty().addListener(compact);
+		tabPane.getSelectionModel().selectedIndexProperty().addListener(compact);
+		tabPane.getTabs().addListener(compact);
+		tabPane.sceneProperty().addListener(compact);
+	}
+
+	private static void compactSteps(javafx.scene.control.TabPane tabPane) {
+		if (tabPane.getWidth() <= 0 || tabPane.getScene() == null) {
+			return;
+		}
+		double needed = 0;
+		for (Tab tab : tabPane.getTabs()) {
+			needed += 110 + (tab.getText() == null ? 0 : tab.getText().length() * 9);
+		}
+		boolean compact = needed > tabPane.getWidth() - 40;
+		int selected = tabPane.getSelectionModel().getSelectedIndex();
+		int index = 0;
+		for (Node header : tabPane.lookupAll(".tab")) {
+			Node label = header.lookup(".tab-label");
+			if (label instanceof javafx.scene.control.Labeled) {
+				((javafx.scene.control.Labeled) label).setContentDisplay(compact && index != selected
+						? javafx.scene.control.ContentDisplay.GRAPHIC_ONLY : javafx.scene.control.ContentDisplay.LEFT);
+			}
+			index++;
+		}
 	}
 
 	/** Title and caption of a screen of the process (UI spec label and caption). */
@@ -235,5 +279,25 @@ public final class CeinFormLayout {
 		label.setGraphic(star);
 		label.setContentDisplay(javafx.scene.control.ContentDisplay.RIGHT);
 		label.setGraphicTextGap(4);
+	}
+
+	/** Grey placeholder in the button cell of a combo box without value (it must not look like a value). */
+	public static <T> void placeholder(javafx.scene.control.ComboBox<T> combo, String text) {
+		combo.setPromptText(text);
+		combo.setButtonCell(new javafx.scene.control.ListCell<T>() {
+			@Override
+			protected void updateItem(T item, boolean empty) {
+				super.updateItem(item, empty);
+				getStyleClass().remove("ceinPlaceholder");
+				if (empty || item == null) {
+					setText(combo.getPromptText());
+					getStyleClass().add("ceinPlaceholder");
+				} else if (combo.getConverter() != null) {
+					setText(combo.getConverter().toString(item));
+				} else {
+					setText(String.valueOf(item));
+				}
+			}
+		});
 	}
 }

@@ -3930,3 +3930,28 @@ Working on new Css by taleev
 	-fx-text-fill: -cein-ink;
 }
 .dialog-pane .button#cancel:hover { -fx-background-color: -cein-bg; }
+
+/* ---------- menus: no generic globe icon, readable highlighted item ---------- */
+.context-menu .menu-item .label { -fx-background-image: none; -fx-padding: 0; }
+.context-menu .menu-item:focused .label { -fx-background-color: transparent; -fx-background-image: none; -fx-text-fill: -cein-green-dark; }
+.context-menu #logout .label { -fx-padding: 0 0 0 2em; }
+.context-menu #logout:focused .label { -fx-background-color: transparent; }
+
+/* ---------- responsive steps: current step named, the others as numbers ---------- */
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label { -fx-graphic-text-gap: 10; }
+
+/* ---------- choice buttons (gender, residence status, notification language) ---------- */
+.genderButton, .genderSelectedButton {
+	-fx-pref-width: -1;
+	-fx-min-height: 44;
+	-fx-padding: 0 22 0 22;
+	-fx-background-radius: 8;
+	-fx-border-radius: 8;
+	-fx-border-width: 1;
+	-fx-font-family: 'Inter Medium';
+	-fx-font-size: 14px;
+	-fx-cursor: hand;
+}
+.genderButton { -fx-background-color: white; -fx-border-color: -cein-border; -fx-text-fill: -cein-ink; }
+.genderButton:hover { -fx-border-color: -cein-green; -fx-background-color: -cein-green-light; }
+.genderSelectedButton { -fx-background-color: -cein-green; -fx-border-color: -cein-green; -fx-text-fill: white; }

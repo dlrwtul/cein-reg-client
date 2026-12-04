@@ -17,6 +17,7 @@ import io.mosip.registration.controller.Initialization;
 import io.mosip.registration.controller.reg.DateValidation;
 import io.mosip.registration.dto.schema.UiFieldDTO;
 import io.mosip.registration.util.control.FxControl;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
@@ -53,6 +54,7 @@ public class DOBFxControl extends FxControl {
 		HBox.setHgrow(appLangDateVBox, Priority.ALWAYS);
 
 		this.node = hBox;
+		hBox.getProperties().put(io.mosip.registration.cein.CeinFormLayout.MIN_WIDTH_KEY, 440d);
 		setListener(hBox);
 		return this.control;
 	}
@@ -62,6 +64,7 @@ public class DOBFxControl extends FxControl {
 		HBox dobHBox = new HBox();
 		dobHBox.setId(uiFieldDTO.getId() + RegistrationConstants.HBOX);
 		dobHBox.setSpacing(10);
+		dobHBox.setAlignment(Pos.BOTTOM_LEFT);
 
 		String mandatorySuffix = getMandatorySuffix(uiFieldDTO);
 
@@ -125,8 +128,14 @@ public class DOBFxControl extends FxControl {
 				RegistrationConstants.DEMOGRAPHIC_FIELD_LABEL, false, prefWidth));
 
 		/** DOB Text Field */
-		dateVBox.getChildren().add(getTextField(uiFieldDTO.getId() + dd + RegistrationConstants.TEXT_FIELD, text,
-				RegistrationConstants.DEMOGRAPHIC_TEXTFIELD, prefWidth, false));
+		TextField dateField = getTextField(uiFieldDTO.getId() + dd + RegistrationConstants.TEXT_FIELD, text,
+				RegistrationConstants.DEMOGRAPHIC_TEXTFIELD, prefWidth, false);
+		// CEIN: day / month / year / age share the width of the row
+		dateField.setPrefWidth(64);
+		dateField.setMinWidth(48);
+		dateField.setMaxWidth(Double.MAX_VALUE);
+		dateVBox.getChildren().add(dateField);
+		HBox.setHgrow(dateVBox, Priority.ALWAYS);
 
 		return dateVBox;
 	}

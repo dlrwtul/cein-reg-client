@@ -21,7 +21,7 @@ import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 
 public class ButtonFxControl extends FxControl {
@@ -70,7 +70,7 @@ public class ButtonFxControl extends FxControl {
 		/** Container holds title, fields and validation message elements */
 		VBox simpleTypeVBox = new VBox();
 
-		HBox hbox = new HBox();
+		FlowPane hbox = new FlowPane();
 		hbox.setId(fieldName + RegistrationConstants.HBOX);
 
 		double prefWidth = simpleTypeVBox.getPrefWidth();
@@ -84,8 +84,13 @@ public class ButtonFxControl extends FxControl {
 		});
 
 		fieldTitle.setText(String.join(RegistrationConstants.SLASH, labels)	+ getMandatorySuffix(uiFieldDTO));
-		hbox.getChildren().add(fieldTitle);
+		// CEIN: the title sits above the buttons, which wrap onto several lines when the field is narrow
+		simpleTypeVBox.setSpacing(6);
+		simpleTypeVBox.getChildren().add(fieldTitle);
+		hbox.setHgap(10);
+		hbox.setVgap(10);
 		simpleTypeVBox.getChildren().add(hbox);
+		simpleTypeVBox.getProperties().put(io.mosip.registration.cein.CeinFormLayout.MIN_WIDTH_KEY, 300d);
 		simpleTypeVBox.getChildren().add(getLabel(uiFieldDTO.getId() + RegistrationConstants.ERROR_MSG, null,
 				RegistrationConstants.DemoGraphicFieldMessageLabel, false, simpleTypeVBox.getPrefWidth()));
 		changeNodeOrientation(simpleTypeVBox, langCode);
@@ -94,7 +99,7 @@ public class ButtonFxControl extends FxControl {
 
 	@Override
 	public void setData(Object data) {
-		HBox primaryHbox = (HBox) getField(uiFieldDTO.getId() + RegistrationConstants.HBOX);
+		FlowPane primaryHbox = (FlowPane) getField(uiFieldDTO.getId() + RegistrationConstants.HBOX);
 
 		Button selectedButton = getSelectedButton(primaryHbox);
 
@@ -130,7 +135,7 @@ public class ButtonFxControl extends FxControl {
 		}
 	}
 
-	private Button getSelectedButton(HBox hBox) {
+	private Button getSelectedButton(FlowPane hBox) {
 		if (hBox != null) {
 			for (Node node : hBox.getChildren()) {
 				if (node instanceof Button) {
@@ -148,18 +153,18 @@ public class ButtonFxControl extends FxControl {
 	public void fillData(Object data) {
 		if (data != null) {
 			Map<String, List<GenericDto>> val = (Map<String, List<GenericDto>>) data;
-			setItems((HBox) getField(uiFieldDTO.getId() + RegistrationConstants.HBOX),
+			setItems((FlowPane) getField(uiFieldDTO.getId() + RegistrationConstants.HBOX),
 					val.get(getRegistrationDTo().getSelectedLanguagesByApplicant().get(0)));
 		}
 	}
 
-	private void setItems(HBox hBox, List<GenericDto> val) {
+	private void setItems(FlowPane hBox, List<GenericDto> val) {
 		if (hBox != null && val != null && !val.isEmpty()) {
 			val.forEach(genericDto -> {
 				Button button = new Button(genericDto.getName());
 				button.setId(uiFieldDTO.getId() + genericDto.getCode());
-				hBox.setSpacing(10);
-				hBox.setPadding(new Insets(10, 10, 10, 10));
+				button.setPrefWidth(javafx.scene.layout.Region.USE_COMPUTED_SIZE);
+				button.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
 				button.getStyleClass().addAll(residence, buttonStyle);
 				hBox.getChildren().add(button);
 				setListener(button);
@@ -176,7 +181,7 @@ public class ButtonFxControl extends FxControl {
 
 	@Override
 	public boolean isValid() {
-		HBox primaryHbox = (HBox) getField(uiFieldDTO.getId() + RegistrationConstants.HBOX);
+		FlowPane primaryHbox = (FlowPane) getField(uiFieldDTO.getId() + RegistrationConstants.HBOX);
 		Button selectedButton = getSelectedButton(primaryHbox);
 
 		if(selectedButton != null)
@@ -187,7 +192,7 @@ public class ButtonFxControl extends FxControl {
 
 	@Override
 	public boolean isEmpty() {
-		HBox primaryHbox = (HBox) getField(uiFieldDTO.getId() + RegistrationConstants.HBOX);
+		FlowPane primaryHbox = (FlowPane) getField(uiFieldDTO.getId() + RegistrationConstants.HBOX);
 		Button selectedButton = getSelectedButton(primaryHbox);
 		return selectedButton == null ? true : false;
 	}
@@ -222,7 +227,7 @@ public class ButtonFxControl extends FxControl {
 
 	@Override
 	public void selectAndSet(Object data) {
-		HBox hbox = (HBox) getField(uiFieldDTO.getId() + RegistrationConstants.HBOX);
+		FlowPane hbox = (FlowPane) getField(uiFieldDTO.getId() + RegistrationConstants.HBOX);
 		if (data == null) {
 			hbox.getChildrenUnmodifiable().forEach(node -> {
 				if (node instanceof Button) {
