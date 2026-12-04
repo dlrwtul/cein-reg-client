@@ -221,7 +221,6 @@ public class ScanPopUpViewController extends BaseController implements Initializ
 
 		boolean browseEnabled = CeinSettings.isDocBrowseEnabled();
 		browseBtn.setVisible(browseEnabled);
-		browseBtn.setManaged(browseEnabled);
 		initCeinDesign(browseEnabled);
 	}
 

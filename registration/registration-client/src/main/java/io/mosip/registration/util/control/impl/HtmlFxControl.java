@@ -12,9 +12,7 @@ import io.mosip.commons.packet.dto.packet.SimpleDto;
 import io.mosip.kernel.core.util.CryptoUtil;
 import io.mosip.registration.constants.RegistrationConstants;
 import io.mosip.registration.controller.ClientApplication;
-import javafx.scene.control.Accordion;
 import javafx.scene.control.Label;
-import javafx.scene.control.TitledPane;
 import javafx.scene.layout.VBox;
 import org.apache.commons.io.IOUtils;
 import org.w3c.dom.Document;
@@ -74,22 +72,29 @@ public class HtmlFxControl extends FxControl {
         });
         labels.removeAll(Collections.singletonList(null));
 
-        Label label = new Label();
-        label.setText(String.join(RegistrationConstants.SLASH, labels));
-        label.getStyleClass().add(RegistrationConstants.DEMOGRAPHIC_TEXTFIELD);
-        vBox.getChildren().add(label);
+        // CEIN: the text of the server template is shown directly in a bordered box (no accordion);
+        // the language is only named when several languages were selected
+        String title = String.join(RegistrationConstants.SLASH, labels);
+        if (!title.isBlank()) {
+            Label label = new Label(title);
+            label.getStyleClass().addAll(RegistrationConstants.DEMOGRAPHIC_FIELD_LABEL, "ceinFieldLabel");
+            vBox.getChildren().add(label);
+        }
 
-        final Accordion accordion = new Accordion();
         ResourceBundle resourceBundle = ResourceBundle.getBundle(RegistrationConstants.LABELS, Locale.getDefault());
-        getRegistrationDTo().getSelectedLanguagesByApplicant().forEach(langCode -> {
-            final TitledPane titledPane = new TitledPane(resourceBundle.getString(langCode), buildWebView(langCode));
-            accordion.getPanes().add(titledPane);
-            changeNodeOrientation(titledPane, langCode);
-            titledPane.setId(uiFieldDTO.getId()+langCode);
+        final List<String> languages = getRegistrationDTo().getSelectedLanguagesByApplicant();
+        languages.forEach(langCode -> {
+            final VBox block = new VBox(6);
+            block.setId(uiFieldDTO.getId() + langCode);
+            if (languages.size() > 1 && resourceBundle.containsKey(langCode)) {
+                Label language = new Label(resourceBundle.getString(langCode));
+                language.getStyleClass().add("ceinOverline");
+                block.getChildren().add(language);
+            }
+            block.getChildren().add(buildWebView(langCode));
+            changeNodeOrientation(block, langCode);
+            vBox.getChildren().add(block);
         });
-
-        //accordion.setExpandedPane(accordion.getPanes().get(0));
-        vBox.getChildren().add(accordion);
 
         this.node = vBox;
 
@@ -147,12 +152,35 @@ public class HtmlFxControl extends FxControl {
     }
 
     private VBox buildWebView(String langCode) {
-    	VBox vbox = new VBox();
+        VBox vbox = new VBox();
+        vbox.getStyleClass().add("ceinConsentBox");
         final WebView webView = new WebView();
-        webView.prefHeightProperty().bind(vbox.heightProperty());
         webView.setId(uiFieldDTO.getId());
+        webView.setMinHeight(140);
+        webView.setPrefHeight(260);
+        webView.setMaxHeight(420);
+        webView.setContextMenuEnabled(false);
         String content = getContent(langCode);
+        if (content == null || content.trim().isEmpty()) {
+            LOGGER.error("Template {} gave no content in {} language", this.uiFieldDTO.getTemplateName(), langCode);
+            content = "<html><body style=\"font-family:sans-serif;color:#4A5866\"><p>"
+                    + "Texte indisponible (mod\u00e8le : " + this.uiFieldDTO.getTemplateName() + ")</p></body></html>";
+        }
         contentHash.put(langCode, CryptoUtil.computeFingerPrint(content, null));
+        // the box follows the height of the text (scrolls beyond 420 px)
+        webView.getEngine().getLoadWorker().stateProperty().addListener((observable, oldState, state) -> {
+            if (state == javafx.concurrent.Worker.State.SUCCEEDED) {
+                try {
+                    Object height = webView.getEngine()
+                            .executeScript("Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)");
+                    if (height instanceof Number) {
+                        webView.setPrefHeight(Math.max(140, Math.min(420, ((Number) height).doubleValue() + 16)));
+                    }
+                } catch (Exception exception) {
+                    LOGGER.debug("Unable to measure the content of {}", uiFieldDTO.getId());
+                }
+            }
+        });
         webView.getEngine().loadContent(content);
         webView.getEngine()
                 .documentProperty()

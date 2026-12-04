@@ -580,9 +580,24 @@ public class DocumentFxControl extends FxControl {
 		//VBox vbox = new VBox();
 		field.setId(id);
 		field.setPrefWidth(prefWidth);
-		field.setPromptText(titleText);
+		// CEIN: the category already names the row; the placeholder must not look like a chosen value
+		field.setPromptText(ceinLabel("ceinDocChoose"));
 		field.setDisable(isDisable);
 		field.setConverter((StringConverter<DocumentCategoryDto>) uiRenderForComboBox);
+		final StringConverter<DocumentCategoryDto> converter = (StringConverter<DocumentCategoryDto>) uiRenderForComboBox;
+		field.setButtonCell(new javafx.scene.control.ListCell<DocumentCategoryDto>() {
+			@Override
+			protected void updateItem(DocumentCategoryDto item, boolean empty) {
+				super.updateItem(item, empty);
+				getStyleClass().remove("ceinPlaceholder");
+				if (empty || item == null) {
+					setText(field.getPromptText());
+					getStyleClass().add("ceinPlaceholder");
+				} else {
+					setText(converter.toString(item));
+				}
+			}
+		});
 		field.getStyleClass().add(styleClass);
 		field.getSelectionModel().selectedItemProperty().addListener((options, oldValue, newValue) -> {
 			getField(uiFieldDTO.getId() + RegistrationConstants.LABEL).setVisible(true);
@@ -614,6 +629,7 @@ public class DocumentFxControl extends FxControl {
 		if (data != null) {
 			List<DocumentCategoryDto> vals = (List<DocumentCategoryDto>) data;
 			comboBox.getItems().addAll(vals);
+			selectOnlyChoice(comboBox);
 		}
 
 	}
@@ -635,6 +651,13 @@ public class DocumentFxControl extends FxControl {
 		}
 
 		return true;
+	}
+
+	/** CEIN: a category offering a single document type does not ask the operator to choose it. */
+	private void selectOnlyChoice(ComboBox<DocumentCategoryDto> comboBox) {
+		if (comboBox.getValue() == null && comboBox.getItems().size() == 1) {
+			comboBox.getSelectionModel().select(0);
+		}
 	}
 
 	@Override
@@ -686,6 +709,7 @@ public class DocumentFxControl extends FxControl {
 
 			if(savedValue.isPresent())
 				comboBox.getSelectionModel().select(savedValue.get());
+			selectOnlyChoice(comboBox);
 		}
 
 

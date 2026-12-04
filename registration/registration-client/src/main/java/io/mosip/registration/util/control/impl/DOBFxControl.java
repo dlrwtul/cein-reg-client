@@ -83,14 +83,23 @@ public class DOBFxControl extends FxControl {
 				RegistrationConstants.DEMOGRAPHIC_FIELD_LABEL, true, ageVBox.getWidth()));
 
 		/** Add Date */
-		dobHBox.getChildren().add(addDateTextField(uiFieldDTO, RegistrationConstants.DD,
-				resourceBundle.getString(RegistrationConstants.DD)));
+		VBox ddBox = addDateTextField(uiFieldDTO, RegistrationConstants.DD,
+				resourceBundle.getString(RegistrationConstants.DD));
+		dobHBox.getChildren().add(ddBox);
 		/** Add Month */
-		dobHBox.getChildren().add(addDateTextField(uiFieldDTO, RegistrationConstants.MM,
-				resourceBundle.getString(RegistrationConstants.MM)));
+		VBox mmBox = addDateTextField(uiFieldDTO, RegistrationConstants.MM,
+				resourceBundle.getString(RegistrationConstants.MM));
+		dobHBox.getChildren().add(mmBox);
 		/** Add Year */
-		dobHBox.getChildren().add(addDateTextField(uiFieldDTO, RegistrationConstants.YYYY,
-				resourceBundle.getString(RegistrationConstants.YYYY)));
+		VBox yyyyBox = addDateTextField(uiFieldDTO, RegistrationConstants.YYYY,
+				resourceBundle.getString(RegistrationConstants.YYYY));
+		dobHBox.getChildren().add(yyyyBox);
+		/** CEIN: calendar button filling the three fields */
+		dobHBox.getChildren().add(io.mosip.registration.cein.CeinDatePicker.create(
+				(TextField) ddBox.getChildren().get(1), (TextField) mmBox.getChildren().get(1),
+				(TextField) yyyyBox.getChildren().get(1),
+				resourceBundle.containsKey("ceinDatePick") ? resourceBundle.getString("ceinDatePick") : null,
+				RegistrationConstants.DEMOGRAPHIC_FIELD_LABEL));
 
 		ageVBox.getChildren().add(dobHBox);
 

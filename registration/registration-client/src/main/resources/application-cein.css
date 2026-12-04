@@ -3862,3 +3862,71 @@ Working on new Css by taleev
 	-fx-background-radius: 8;
 }
 .ceinIconButton:hover { -fx-background-color: -cein-bg; }
+
+/* ---------- document type placeholder, consent text, calendar ---------- */
+.combo-box .list-cell.ceinPlaceholder { -fx-text-fill: #7A8693; }
+.ceinConsentBox {
+	-fx-background-color: white;
+	-fx-background-radius: 8;
+	-fx-border-color: -cein-border;
+	-fx-border-radius: 8;
+	-fx-padding: 6;
+}
+.ceinCalendarButton, .ceinCalendarButton:focused, .ceinCalendarButton:hover {
+	-fx-min-width: 44; -fx-pref-width: 44; -fx-max-width: 44;
+	-fx-min-height: 44; -fx-pref-height: 44; -fx-max-height: 44;
+	-fx-padding: 0;
+}
+.date-picker-popup {
+	-fx-background-color: white;
+	-fx-background-radius: 8;
+	-fx-border-color: -cein-border;
+	-fx-border-radius: 8;
+	-fx-effect: dropshadow(gaussian, rgba(14, 26, 36, 0.18), 16, 0.1, 0, 4);
+}
+.date-picker-popup .month-year-pane { -fx-background-color: -cein-green-light; -fx-background-radius: 8 8 0 0; }
+.date-picker-popup .spinner > .button, .date-picker-popup .spinner > .button:hover {
+	-fx-background-color: transparent; -fx-border-color: transparent; -fx-min-height: 28; -fx-min-width: 28; -fx-padding: 4;
+}
+.date-picker-popup .spinner > .button:hover { -fx-background-color: white; -fx-background-radius: 6; }
+.date-picker-popup > .calendar-grid .day-cell { -fx-font-family: 'Inter'; -fx-text-fill: -cein-ink; }
+.date-picker-popup > .calendar-grid .day-cell:selected { -fx-background-color: -cein-green; -fx-text-fill: white; }
+.date-picker-popup > .calendar-grid .day-cell:hover { -fx-background-color: -cein-green-light; }
+.date-picker-popup > .calendar-grid .day-cell.ceinDayDisabled { -fx-opacity: 0.35; }
+
+/* ---------- native confirmation dialogs (page navigation, update, ...) ---------- */
+.dialog-pane {
+	-fx-background-color: white;
+	-fx-background-insets: 0;
+	-fx-border-color: -cein-line;
+	-fx-border-width: 1;
+	-fx-effect: dropshadow(gaussian, rgba(14, 26, 36, 0.22), 18, 0.1, 0, 4);
+}
+.dialog-pane:header .header-panel { -fx-background-color: white; -fx-background-insets: 0; -fx-padding: 24 24 0 24; }
+.dialog-pane:header .header-panel .label {
+	-fx-font-family: 'Space Grotesk SemiBold';
+	-fx-font-size: 18px;
+	-fx-text-fill: -cein-warning;
+	-fx-padding: 0;
+}
+.dialog-pane > .content.label { -fx-font-size: 14px; -fx-text-fill: -cein-ink-2; -fx-padding: 12 24 20 24; -fx-line-spacing: 3; }
+.dialog-pane > .button-bar > .container { -fx-padding: 0 24 24 24; }
+.dialog-pane .button {
+	-fx-wrap-text: false;
+	-fx-min-width: use_pref_size;
+	-fx-min-height: 44;
+	-fx-padding: 0 24 0 24;
+	-fx-background-color: -cein-green;
+	-fx-background-radius: 8;
+	-fx-border-radius: 8;
+	-fx-text-fill: white;
+	-fx-font-family: 'Inter SemiBold';
+	-fx-font-size: 14px;
+}
+.dialog-pane .button:hover { -fx-background-color: -cein-green-hover; }
+.dialog-pane .button#cancel {
+	-fx-background-color: white;
+	-fx-border-color: -cein-border;
+	-fx-text-fill: -cein-ink;
+}
+.dialog-pane .button#cancel:hover { -fx-background-color: -cein-bg; }
