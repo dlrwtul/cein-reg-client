@@ -190,6 +190,9 @@ public class GenericBiometricsController extends BaseController {
 	private Label ceinBioAttemptsTitle;
 	@FXML
 	private javafx.scene.layout.VBox ceinBioExceptions;
+
+	@FXML
+	private Button ceinBioExceptionsBtn;
 	private int ceinMaxAttempts;
 
 	private ResourceBundle applicationLabelBundle;
@@ -257,9 +260,12 @@ public class GenericBiometricsController extends BaseController {
 		if (ceinBioExceptions != null && checkBoxPane != null) {
 			// CEIN: the exceptions block is shown only for modalities that have an exception pane
 			final javafx.scene.layout.VBox exceptionsBlock = ceinBioExceptions;
-			if (applicationLabelBundle.containsKey("ceinExceptionsHint")) {
-				javafx.scene.control.Tooltip.install(exceptionsBlock,
-						new javafx.scene.control.Tooltip(applicationLabelBundle.getString("ceinExceptionsHint")));
+			// the pane itself opens in a modal (rare operation): it leaves the page layout
+			if (exceptionsBlock.getParent() instanceof Pane) {
+				((Pane) exceptionsBlock.getParent()).getChildren().remove(exceptionsBlock);
+			}
+			if (ceinBioExceptionsBtn != null) {
+				ceinBioExceptionsBtn.visibleProperty().bind(exceptionsBlock.visibleProperty());
 			}
 			exceptionsBlock.setVisible(!checkBoxPane.getChildren().isEmpty());
 			checkBoxPane.getChildren().addListener((javafx.collections.ListChangeListener<Node>) change ->
@@ -347,9 +353,85 @@ public class GenericBiometricsController extends BaseController {
 
 		//if(capturedBiometrics != null && !capturedBiometrics.isEmpty())
 		fxControl.refreshModalityButton(modality);
+		updateExceptionsButton();
 
 		LOGGER.info("{} Biometrics captured", fxControl.getUiSchemaDTO().getId());
 	}
+
+	// ---------------------------------------------------------------- CEIN exceptions modal
+
+	/** Number of fingers / eyes currently declared as exceptions in the exception pane. */
+	private int countExceptions() {
+		int count = 0;
+		if (exceptionImgVBox != null && exceptionImgVBox.getChildren().size() > 1
+				&& exceptionImgVBox.getChildren().get(1) instanceof Pane) {
+			for (Node node : ((Pane) exceptionImgVBox.getChildren().get(1)).getChildren()) {
+				if (node instanceof ImageView && node.getId() != null && !node.getId().isEmpty()
+						&& ((ImageView) node).getOpacity() == 1) {
+					count++;
+				}
+			}
+		}
+		return count;
+	}
+
+	private void updateExceptionsButton() {
+		if (ceinBioExceptionsBtn == null) {
+			return;
+		}
+		int count = countExceptions();
+		ceinBioExceptionsBtn.getStyleClass().remove("ceinBioExceptionsActive");
+		if (count > 0) {
+			ceinBioExceptionsBtn.setText(java.text.MessageFormat.format(applicationLabelBundle.getString("ceinExceptionsButtonN"), count));
+			ceinBioExceptionsBtn.getStyleClass().add("ceinBioExceptionsActive");
+		} else {
+			ceinBioExceptionsBtn.setText(applicationLabelBundle.getString("ceinExceptionsButton"));
+		}
+	}
+
+	private Label exceptionsLegend(String text, String shapeClass) {
+		Label chip = new Label(text);
+		chip.getStyleClass().add("ceinExceptionLegend");
+		javafx.scene.shape.Rectangle swatch = new javafx.scene.shape.Rectangle(10, 16);
+		swatch.setArcWidth(8);
+		swatch.setArcHeight(8);
+		swatch.getStyleClass().add(shapeClass);
+		chip.setGraphic(swatch);
+		chip.setGraphicTextGap(8);
+		return chip;
+	}
+
+	@FXML
+	public void showExceptions() {
+		if (ceinBioExceptions == null || scanBtn.getScene() == null) {
+			return;
+		}
+		Label counter = new Label();
+		Runnable refresh = () -> {
+			String[] forms = applicationLabelBundle.getString("ceinExceptionsCount").split("\\|");
+			int count = countExceptions();
+			counter.setText(java.text.MessageFormat.format(forms[Math.min(count, forms.length - 1)], count));
+			counter.getStyleClass().remove("ceinModalCounterOn");
+			if (count > 0) {
+				counter.getStyleClass().add("ceinModalCounterOn");
+			}
+		};
+		refresh.run();
+		// every click on a finger / eye toggles its state: refresh the counter afterwards
+		ceinBioExceptions.addEventFilter(javafx.scene.input.MouseEvent.MOUSE_RELEASED,
+				e -> javafx.application.Platform.runLater(refresh));
+
+		HBox legend = new HBox(18, exceptionsLegend(applicationLabelBundle.getString("ceinExceptionLegendOk"), "ceinLegendOk"),
+				exceptionsLegend(applicationLabelBundle.getString("ceinExceptionLegendEx"), "ceinLegendEx"));
+		legend.setAlignment(Pos.CENTER);
+
+		io.mosip.registration.cein.CeinModal.showAndWait((Stage) scanBtn.getScene().getWindow(), ICON_WARNING,
+				applicationLabelBundle.getString("ceinExceptionsTitle"), applicationLabelBundle.getString("ceinExceptionsHint"),
+				ceinBioExceptions, legend, counter, applicationLabelBundle.getString("ceinExceptionsDone"), null);
+		updateExceptionsButton();
+	}
+
+	private static final String ICON_WARNING = "M12 8v5M12 16.5v.01M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20.4h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z";
 
 	// CEIN: Scan button icon follows the modality (fingerprint / eye / face)
 	private static final String ICON_FINGERPRINT = "M12 11v2.5c0 3-1 5.5-2.5 7.5M8 5.6A7 7 0 0 1 19 11v2M5 9a7 7 0 0 0-.4 2.3v2M15.5 13c0 3-.6 5.5-1.8 7.6M8.6 11a3.5 3.5 0 0 1 6.9 0";
@@ -381,6 +463,8 @@ public class GenericBiometricsController extends BaseController {
 		exceptionImgVBox.setAlignment(Pos.CENTER);
 		exceptionImgVBox.getChildren().addAll(checkBoxTitle);
 		checkBoxTitle.getStyleClass().add("demoGraphicFieldLabel");
+		checkBoxTitle.setVisible(false);
+		checkBoxTitle.setManaged(false);
 
 		Pane exceptionPane = getExceptionImagePane(currentModality, configBioAttributes, nonConfigBioAttributes,
 				fxControl.getUiSchemaDTO().getId());
@@ -1029,8 +1113,9 @@ public class GenericBiometricsController extends BaseController {
 			label.setText(attemptText(retry + 1, null));
 			label.setAlignment(Pos.CENTER);
 			label.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
-			label.setMaxWidth(Double.MAX_VALUE);
-			HBox.setHgrow(label, javafx.scene.layout.Priority.ALWAYS);
+			label.setMinWidth(72);
+			label.setPrefWidth(92);
+			label.setMaxWidth(110);
 			bioRetryBox.getChildren().add(label);
 		}
 		ceinMaxAttempts = retryCount;
@@ -1513,8 +1598,8 @@ public class GenericBiometricsController extends BaseController {
 	}
 
 	private String attemptText(int attempt, Double score) {
-		String title = java.text.MessageFormat.format(applicationLabelBundle.getString("ceinAttemptN"), attempt);
-		return title + "\n" + (score == null || score <= 0 ? "\u2014" : formatScore(Math.round(score)));
+		// compact pill: "1 · 52" (the attempts title above says "Attempts · 2 of 3")
+		return attempt + "  \u00B7  " + (score == null || score <= 0 ? "\u2014" : formatScore(Math.round(score)));
 	}
 
 	private void updateCeinAttemptsTitle(int used) {

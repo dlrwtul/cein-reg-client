@@ -382,6 +382,9 @@ public class PacketUploadController extends BaseController implements Initializa
 		
 		checkBoxColumn.setCellValueFactory(cellData -> cellData.getValue().selectedProperty());
 		fileNameColumn.setCellValueFactory(new PropertyValueFactory<>(RegistrationConstants.PACKET_UPLOAD_FILE));
+		fileNameColumn.setCellFactory(column -> new io.mosip.registration.cein.CeinCopyCell<PacketStatusDTO>(
+				applicationContext.getApplicationLanguageLabelBundle().getString("ceinCopyId"),
+				applicationContext.getApplicationLanguageLabelBundle().getString("ceinCopied")));
 		regType.setCellValueFactory(new PropertyValueFactory<>("packetStatus"));
 		regDate.setCellValueFactory(new PropertyValueFactory<>(RegistrationConstants.PACKET_UPLOAD_DATE));
 		slno.setCellValueFactory(new PropertyValueFactory<>(RegistrationConstants.PACKET_UPLOAD_SNO));
@@ -797,4 +800,4 @@ public class PacketUploadController extends BaseController implements Initializa
 
 	}
 
-}
+}

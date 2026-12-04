@@ -48,12 +48,11 @@
       </children>
     </HBox>
 
-    <!-- 3 columns: image | quality + attempts | exceptions (column empty when the modality has none) -->
+    <!-- 2 columns: image | quality, attempts, exceptions button. The exceptions pane opens in a modal. -->
     <GridPane hgap="0.0">
       <columnConstraints>
-        <ColumnConstraints hgrow="ALWAYS" minWidth="220.0" />
-        <ColumnConstraints hgrow="ALWAYS" minWidth="220.0" />
-        <ColumnConstraints hgrow="SOMETIMES" />
+        <ColumnConstraints hgrow="ALWAYS" minWidth="220.0" percentWidth="42.0" />
+        <ColumnConstraints hgrow="ALWAYS" minWidth="260.0" percentWidth="58.0" />
       </columnConstraints>
       <rowConstraints>
         <RowConstraints valignment="TOP" />
@@ -135,6 +134,11 @@
               </children>
             </GridPane>
 
+            <Button fx:id="ceinBioExceptionsBtn" graphicTextGap="8.0" managed="${ceinBioExceptionsBtn.visible}" maxWidth="Infinity" mnemonicParsing="false" onAction="#showExceptions" styleClass="ceinSecondary, ceinBioExceptionsBtn" text="%ceinExceptionsButton">
+              <graphic>
+                <SVGPath content="M12 8v5M12 16.5v.01M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20.4h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" styleClass="ceinIconStroke" />
+              </graphic>
+            </Button>
             <Label fx:id="photoAlert" maxWidth="Infinity" styleClass="photoAlert" wrapText="true" />
 
             <!-- device (MDS) and SDK scores, shown when the SDK quality check is enabled; capture time -->
@@ -157,8 +161,7 @@
         </VBox>
 
         <!-- exceptions (missing / injured fingers, eyes) -->
-            <VBox fx:id="ceinBioExceptions" managed="${ceinBioExceptions.visible}" maxWidth="300.0" prefWidth="260.0" spacing="8.0" GridPane.columnIndex="2">
-              <padding><Insets left="24.0" /></padding>
+            <VBox fx:id="ceinBioExceptions" managed="${ceinBioExceptions.visible}" spacing="8.0" GridPane.columnIndex="2">
               <children>
                 <GridPane fx:id="checkBoxPane">
                   <columnConstraints>

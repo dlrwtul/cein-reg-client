@@ -87,6 +87,7 @@ final class PreviewDemo {
 								{ "2", "10001100010002 20261127101512", "27/11 10:15", "operateur.dk01", "Approuvé" },
 								{ "3", "10001100010002 20261127095108", "27/11 09:51", "operateur.dk02", "Rejeté" },
 								{ "4", "10001100010002 20261127092033", "27/11 09:20", "operateur.dk02", "" } });
+				((javafx.scene.control.TableColumn) ns.get("id")).setCellFactory(c -> new io.mosip.registration.cein.CeinCopyCell(b.getString("ceinCopyId"), b.getString("ceinCopied")));
 				setText(root, "ceinPageTitle", b.getString("ceinTitleApproval"));
 				return root;
 			case "DeviceSettings": {
@@ -209,12 +210,13 @@ final class PreviewDemo {
 		HBox attempts = find(root, "bioRetryBox");
 		String[][] data = { { "52", "qualityLabelRed" }, { "72", "qualityLabelGreen" }, { "—", "qualityLabelGrey" } };
 		for (int i = 0; i < data.length; i++) {
-			Label l = new Label(MessageFormat.format(b.getString("ceinAttemptN"), i + 1) + "\n" + data[i][0]);
+			Label l = new Label((i + 1) + "  \u00B7  " + data[i][0]);
+			l.setMinWidth(72);
+			l.setPrefWidth(92);
+			l.setMaxWidth(110);
 			l.getStyleClass().setAll(data[i][1]);
 			if (i == 1) l.getStyleClass().add("qualityLabelBlueBorder");
-			l.setMaxWidth(Double.MAX_VALUE);
 			l.setTextAlignment(TextAlignment.CENTER);
-			HBox.setHgrow(l, Priority.ALWAYS);
 			attempts.getChildren().add(l);
 		}
 		GridPane exceptions = find(root, "checkBoxPane");

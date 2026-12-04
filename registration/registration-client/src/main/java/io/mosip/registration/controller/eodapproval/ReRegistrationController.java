@@ -204,6 +204,9 @@ public class ReRegistrationController extends BaseController implements Initiali
 
 		slno.setCellValueFactory(new PropertyValueFactory<PacketStatusVO, String>("slno"));
 		id.setCellValueFactory(new PropertyValueFactory<PacketStatusVO, String>("fileName"));
+		id.setCellFactory(column -> new io.mosip.registration.cein.CeinCopyCell<PacketStatusVO>(
+				applicationContext.getApplicationLanguageLabelBundle().getString("ceinCopyId"),
+				applicationContext.getApplicationLanguageLabelBundle().getString("ceinCopied")));
 		date.setCellValueFactory(new PropertyValueFactory<PacketStatusVO, String>("createdTime"));
 		acknowledgementFormPath.setCellValueFactory(new PropertyValueFactory<PacketStatusVO, String>("sourcePath"));
 		status.setCellValueFactory(new PropertyValueFactory<PacketStatusVO, String>("packetStatus"));

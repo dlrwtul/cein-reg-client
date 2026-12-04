@@ -730,11 +730,11 @@
 .ceinBioAttemptsBlock { -fx-padding: 10 0 0 0; }
 /* attempts: "Attempt n / score" cards, the selected one has a green border */
 .qualityLabelGrey, .qualityLabelGreen, .qualityLabelRed {
-	-fx-min-height: 56;
-	-fx-pref-height: 56;
+	-fx-min-height: 34;
+	-fx-pref-height: 34;
 	-fx-background-color: white;
-	-fx-background-radius: 8;
-	-fx-border-radius: 8;
+	-fx-background-radius: 17;
+	-fx-border-radius: 17;
 	-fx-border-width: 1;
 	-fx-border-color: -cein-border;
 	-fx-alignment: center;
@@ -1234,3 +1234,44 @@
 .genderButton { -fx-background-color: white; -fx-border-color: -cein-border; -fx-text-fill: -cein-ink; }
 .genderButton:hover { -fx-border-color: -cein-green; -fx-background-color: -cein-green-light; }
 .genderSelectedButton { -fx-background-color: -cein-green; -fx-border-color: -cein-green; -fx-text-fill: white; }
+
+/* ---- biometric exceptions: button + modal ---- */
+.ceinBioExceptionsBtn { -fx-alignment: center-left; -fx-min-height: 40; }
+.ceinBioExceptionsActive { -fx-border-color: -cein-error-border; -fx-text-fill: -cein-error; -fx-background-color: #FDF4F3; }
+.ceinBioExceptionsActive .ceinIconStroke { -fx-stroke: -cein-error; }
+.ceinModalRoot { -fx-background-color: transparent; -fx-padding: 28; }
+.ceinModalCard {
+	-fx-background-color: white;
+	-fx-background-radius: 18;
+	-fx-border-radius: 18;
+	-fx-border-color: -cein-line;
+	-fx-effect: dropshadow(gaussian, rgba(14,26,36,0.30), 44, 0.12, 0, 14);
+}
+.ceinModalHeader { -fx-padding: 22 22 14 24; -fx-alignment: top-left; }
+.ceinModalBadge { -fx-background-color: #FFF4E0; -fx-background-radius: 12; -fx-min-width: 44; -fx-min-height: 44; -fx-max-width: 44; -fx-max-height: 44; }
+.ceinModalTitle { -fx-font-family: 'Space Grotesk SemiBold'; -fx-font-size: 20px; -fx-text-fill: -cein-ink; }
+.ceinModalSubtitle { -fx-font-size: 13px; -fx-text-fill: -cein-muted; }
+.ceinModalBody { -fx-padding: 4 24 8 24; }
+.ceinModalBody .ceinBioStage { -fx-padding: 22; -fx-alignment: center; }
+.ceinModalFooter { -fx-padding: 14 24 18 24; -fx-border-color: -cein-line-soft transparent transparent transparent; -fx-border-width: 1 0 0 0; }
+.ceinModalCounter { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 14px; -fx-text-fill: -cein-muted; }
+.ceinModalCounterOn { -fx-text-fill: -cein-error; }
+.ceinExceptionLegend { -fx-font-size: 12px; -fx-text-fill: -cein-muted; }
+.ceinLegendOk { -fx-fill: #2E3B47; }
+.ceinLegendEx { -fx-fill: white; -fx-stroke: -cein-error; -fx-stroke-dash-array: 3 3; -fx-stroke-width: 1.4; }
+
+/* ---- copy icon at the end of an id cell ---- */
+.ceinCopyCell { -fx-padding: 0 6 0 8; }
+.ceinCopyText { -fx-text-fill: -cein-ink; -fx-font-size: inherit; }
+.ceinCopyButton {
+	-fx-background-color: transparent;
+	-fx-background-radius: 7;
+	-fx-border-color: transparent;
+	-fx-padding: 0;
+	-fx-min-width: 28; -fx-min-height: 28; -fx-pref-width: 28; -fx-pref-height: 28; -fx-max-width: 28; -fx-max-height: 28;
+	-fx-cursor: hand;
+}
+.ceinCopyButton:hover { -fx-background-color: white; -fx-border-color: -cein-line; -fx-border-radius: 7; }
+.ceinCopyButton .ceinCopyIcon { -fx-stroke: -cein-muted; -fx-stroke-width: 1.6; -fx-scale-x: 0.78; -fx-scale-y: 0.78; }
+.ceinCopyButton:hover .ceinCopyIcon { -fx-stroke: -cein-ink; }
+.ceinCopyButton.ceinCopyDone .ceinCopyIcon, .ceinCopyButton.ceinCopyDone:hover .ceinCopyIcon { -fx-stroke: -cein-green; }

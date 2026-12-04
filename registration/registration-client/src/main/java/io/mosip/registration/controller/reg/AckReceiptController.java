@@ -112,6 +112,11 @@ public class AckReceiptController extends BaseController implements Initializabl
 
 		WebEngine engine = webView.getEngine();
 		// loads the generated HTML template content into webview
+		engine.getLoadWorker().stateProperty().addListener((observable, oldState, newState) -> {
+			if (newState == javafx.concurrent.Worker.State.SUCCEEDED) {
+				ThermalReceiptPrinter.applyPreviewStyle(engine);
+			}
+		});
 		engine.loadContent(stringWriter.toString());
 		LOGGER.info("REGISTRATION - UI - ACK-RECEIPT_CONTROLLER", APPLICATION_NAME, APPLICATION_ID,
 				"Acknowledgement template has been loaded to webview");

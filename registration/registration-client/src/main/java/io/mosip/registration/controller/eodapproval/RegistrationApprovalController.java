@@ -243,6 +243,11 @@ public class RegistrationApprovalController extends BaseController implements In
 		imageAnchorPane.setVisible(false);
 		filterField.clear();
 
+		// CEIN: on a narrow window the operator column gives way to the others (id, date, decision)
+		if (approveRegistrationRootSubPane != null) {
+			approveRegistrationRootSubPane.widthProperty().addListener(
+					(observable, oldWidth, newWidth) -> operatorId.setVisible(newWidth.doubleValue() >= 1000));
+		}
 		slno.setCellValueFactory(
 				new PropertyValueFactory<RegistrationApprovalVO, String>(RegistrationConstants.EOD_PROCESS_SLNO));
 		id.setCellValueFactory(
@@ -273,24 +278,34 @@ public class RegistrationApprovalController extends BaseController implements In
 		});
 
 		id.setCellFactory(param -> {
-			// CEIN: an application containing blocked words is flagged with a warning line (was a yellow cell)
-			TableCell<RegistrationApprovalVO, String> cell = new TableCell<RegistrationApprovalVO, String>() {
+			// CEIN: an application containing blocked words is flagged with a warning line (was a yellow cell);
+			// a copy icon at the end of the cell copies the id
+			ResourceBundle cellLabels = applicationContext.getApplicationLanguageLabelBundle();
+			return new io.mosip.registration.cein.CeinCopyCell<RegistrationApprovalVO>(cellLabels.getString("ceinCopyId"),
+					cellLabels.getString("ceinCopied")) {
 				@Override
 				public void updateItem(String item, boolean empty) {
-					super.updateItem(item, empty);
 					getStyleClass().remove("ceinBlockedWords");
-					setText(empty ? null : item);
+					super.updateItem(item, empty);
 					if (!empty && item != null) {
 						int currentIndex = indexProperty().getValue() < 0 ? 0 : indexProperty().getValue();
 						if (currentIndex < param.getTableView().getItems().size()
 								&& param.getTableView().getItems().get(currentIndex).getHasBwords()) {
-							setText(item + "\n" + applicationContext.getApplicationLanguageLabelBundle().getString("ceinBlockedWords"));
 							getStyleClass().add("ceinBlockedWords");
 						}
 					}
 				}
+
+				@Override
+				protected String display(String item) {
+					int currentIndex = indexProperty().getValue() < 0 ? 0 : indexProperty().getValue();
+					if (currentIndex < param.getTableView().getItems().size()
+							&& param.getTableView().getItems().get(currentIndex).getHasBwords()) {
+						return item + "\n" + cellLabels.getString("ceinBlockedWords");
+					}
+					return item;
+				}
 			};
-			return cell;
 		});
 
 		statusComment.setCellValueFactory(new PropertyValueFactory<RegistrationApprovalVO, Image>(RegistrationConstants.EOD_PROCESS_STATUSCOMMENT));
@@ -728,4 +743,4 @@ public class RegistrationApprovalController extends BaseController implements In
 		return LocalDateTime.now().format(format);
 	}
 
-}
+}

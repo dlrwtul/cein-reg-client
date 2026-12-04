@@ -96,34 +96,87 @@ public final class ThermalReceiptPrinter {
 						.thenComparing(Comparator.comparingDouble(Paper::getHeight).reversed()));
 	}
 
+	/**
+	 * Narrow-roll layout of the server template. Its tables are laid out for A4 (label | value |
+	 * label in other language ...) and break letter by letter once squeezed in 48-72 mm, so every
+	 * table row becomes a block: the label (first cell) on one line in bold, the values below, with
+	 * a dotted rule between rows.
+	 */
+	static String rollCss(String body, String baseFont) {
+		return body
+				+ "body{font-family:Arial,Helvetica,sans-serif;font-size:" + baseFont + ";line-height:1.3;color:#000;}"
+				+ "*{max-width:100%!important;box-sizing:border-box;}"
+				+ ".cr-table{display:block;margin:0 0 4px 0;}"
+				+ ".cr-row{display:block;padding:3px 0;border-bottom:1px dotted #000;}"
+				+ ".cr-cell{display:block;word-break:normal;overflow-wrap:break-word;word-wrap:break-word;text-align:left;}"
+				+ ".cr-cell.cr-first:not(.cr-last){font-size:.82em;font-weight:normal;color:#222;}"
+				+ ".cr-row.cr-single .cr-cell{font-size:1em;font-weight:normal;color:#000;text-align:center;}"
+				+ ".cr-cell:not(.cr-first){font-weight:bold;font-size:1.06em;}"
+				+ ".cr-cell[dir=rtl]{text-align:right;}"
+				+ ".cr-cell img{display:block;margin:2px auto;}"
+				+ "img{max-width:100%!important;height:auto!important;}"
+				+ "h1,h2,h3{font-size:1.15em!important;margin:3px 0!important;text-align:center;}"
+				+ "hr{border:0;border-top:1px dashed #000;}";
+	}
+
+	/**
+	 * Replaces every table of the template by blocks (table > row > cell become div.cr-table >
+	 * div.cr-row > div.cr-cell, innermost tables first). Forcing {@code display:block} on cells does
+	 * not change the layout in the embedded WebKit, rebuilding the DOM does.
+	 */
+	static final String STACK_SCRIPT = "(function(){if(document.body.getAttribute('data-cr'))return;document.body.setAttribute('data-cr','1');"
+			+ "var tables=[].slice.call(document.getElementsByTagName('table')).reverse();"
+			+ "tables.forEach(function(t){var box=document.createElement('div');box.className='cr-table';"
+			+ "for(var r=0;r<t.rows.length;r++){var row=document.createElement('div');row.className='cr-row';"
+			+ "var n=0;for(var c=0;c<t.rows[r].cells.length;c++){var cell=t.rows[r].cells[c];"
+			+ "var txt=cell.textContent.replace(/\\s+/g,'');if(!txt&&!cell.getElementsByTagName('img').length)continue;"
+			+ "var d=document.createElement('div');d.className='cr-cell'+(n==0?' cr-first':'');d.innerHTML=cell.innerHTML;"
+			+ "if(cell.getAttribute('dir'))d.setAttribute('dir',cell.getAttribute('dir'));"
+			+ "row.appendChild(d);n++;}"
+			+ "if(n==1)row.className+=' cr-single';if(n>0)box.appendChild(row);}"
+			+ "t.parentNode.replaceChild(box,t);});})();";
+
+	private static void stackTables(WebEngine engine) {
+		try {
+			engine.executeScript(STACK_SCRIPT);
+		} catch (RuntimeException e) {
+			LOGGER.error("CEIN receipt: unable to stack the receipt tables", e);
+		}
+	}
+
+	private static void injectStyle(WebEngine engine, String css, String styleId) {
+		String script = "(function(){var s=document.getElementById('" + styleId + "');"
+				+ "if(!s){s=document.createElement('style');s.id='" + styleId + "';"
+				+ "(document.head||document.documentElement).appendChild(s);}"
+				+ "s.textContent=" + jsString(css) + ";})();";
+		try {
+			engine.executeScript(script);
+		} catch (RuntimeException e) {
+			LOGGER.error("CEIN receipt: unable to inject the thermal stylesheet", e);
+		}
+		stackTables(engine);
+	}
+
+	/** On-screen preview: same narrow-roll layout as the printed receipt. */
+	public static void applyPreviewStyle(WebEngine engine) {
+		int rollWidthMm = CeinSettings.getReceiptRollWidthMm();
+		if (rollWidthMm <= 0) {
+			return;
+		}
+		String baseFont = rollWidthMm <= 58 ? "10px" : "12px";
+		injectStyle(engine, rollCss("html,body{margin:0!important;}body{padding:8px 10px!important;min-width:0!important;}", baseFont), STYLE_ID + "-preview");
+	}
+
 	private static void injectThermalStyle(WebEngine engine, int printableWidthMm, int rollWidthMm) {
 		String baseFont = rollWidthMm <= 58 ? "7.5pt" : "9pt";
 		// WebEngine.print() lays the page out with 1 CSS px = 1 printer point, so the printable
 		// width is expressed in px. This also keeps the receipt inside the roll when the driver
 		// only exposes a wider (A4) paper.
 		long bodyWidthPx = Math.round(printableWidthMm * POINTS_PER_MM);
-		String css = "@media print {"
-				+ "@page{margin:0;}"
+		String body = "@page{margin:0;}"
 				+ "html{margin:0!important;padding:0!important;}"
-				+ "body{margin:0!important;padding:0!important;min-width:0!important;width:" + bodyWidthPx + "px!important;}"
-				+ "body{font-family:Arial,Helvetica,sans-serif;font-size:" + baseFont + ";line-height:1.25;color:#000;}"
-				+ "*{max-width:100%!important;box-sizing:border-box;}"
-				+ "table{width:100%!important;table-layout:fixed;border-collapse:collapse;}"
-				+ "td,th{word-wrap:break-word;overflow-wrap:break-word;padding:1px 2px!important;vertical-align:top;}"
-				+ "img{max-width:100%!important;height:auto!important;}"
-				+ "h1,h2,h3{font-size:1.15em!important;margin:2px 0!important;}"
-				+ "hr{border:0;border-top:1px dashed #000;}"
-				+ "}";
-		String script = "(function(){var s=document.getElementById('" + STYLE_ID + "');"
-				+ "if(!s){s=document.createElement('style');s.id='" + STYLE_ID + "';"
-				+ "(document.head||document.documentElement).appendChild(s);}"
-				+ "s.textContent=" + jsString(css) + ";})();";
-		try {
-			engine.executeScript(script);
-		} catch (RuntimeException e) {
-			LOGGER.error("CEIN receipt: unable to inject the thermal print stylesheet (printable width {} mm)",
-					printableWidthMm, e);
-		}
+				+ "body{margin:0!important;padding:0!important;min-width:0!important;width:" + bodyWidthPx + "px!important;}";
+		injectStyle(engine, "@media print {" + rollCss(body, baseFont) + "}", STYLE_ID);
 	}
 
 	private static String jsString(String value) {
