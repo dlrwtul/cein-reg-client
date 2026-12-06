@@ -117,7 +117,7 @@ public class AckReceiptController extends BaseController implements Initializabl
 				ThermalReceiptPrinter.applyPreviewStyle(engine);
 			}
 		});
-		engine.loadContent(stringWriter.toString());
+		engine.loadContent(receiptContent());
 		LOGGER.info("REGISTRATION - UI - ACK-RECEIPT_CONTROLLER", APPLICATION_NAME, APPLICATION_ID,
 				"Acknowledgement template has been loaded to webview");
 	}
@@ -222,6 +222,40 @@ public class AckReceiptController extends BaseController implements Initializabl
 			}
 		} catch (RuntimeException exception) {
 			LOGGER.error("Unable to fill the acknowledgement details", exception);
+		}
+	}
+
+	/**
+	 * CEIN: the receipt given to the applicant only carries the QR code, the registration id, the
+	 * name, the phone number and the centre. The full template is kept in the packet; if anything
+	 * goes wrong here it is shown instead, so that a receipt is always available.
+	 */
+	private String receiptContent() {
+		try {
+			io.mosip.registration.dto.RegistrationDTO registration = getRegistrationDTOFromSession();
+			ResourceBundle labels = applicationContext.getApplicationLanguageLabelBundle();
+			java.util.Map<String, Object> demographics = registration.getDemographics();
+			String name = applicantName(registration);
+			String phone = io.mosip.registration.cein.CeinReceipt.join(demographics,
+					io.mosip.registration.cein.CeinReceipt.phoneFields(), false);
+			String center = SessionContext.userContext().getRegistrationCenterDetailDTO().getRegistrationCenterName();
+
+			// same content as the QR code of the full receipt (the application id)
+			String qr = "";
+			try {
+				io.mosip.kernel.core.qrcodegenerator.spi.QrCodeGenerator<io.mosip.kernel.qrcode.generator.zxing.constant.QrVersion> generator = io.mosip.registration.controller.ClientApplication
+						.getApplicationContext().getBean(io.mosip.kernel.core.qrcodegenerator.spi.QrCodeGenerator.class);
+				byte[] png = generator.generateQrCode(labels.getString(RegistrationConstants.PACKET_APPLICATION_ID) + " : \n"
+						+ registration.getAppId(), io.mosip.kernel.qrcode.generator.zxing.constant.QrVersion.V4);
+				qr = RegistrationConstants.TEMPLATE_PNG_IMAGE_ENCODING + java.util.Base64.getEncoder().encodeToString(png);
+			} catch (Exception exception) {
+				LOGGER.error("Unable to generate the QR code of the receipt", exception);
+			}
+			return io.mosip.registration.cein.CeinReceipt.html(labels, applicationContext.isPrimaryLanguageRightToLeft(), qr,
+					registration.getRegistrationId(), name, phone, center);
+		} catch (RuntimeException exception) {
+			LOGGER.error("Unable to build the compact receipt, showing the full one", exception);
+			return stringWriter.toString();
 		}
 	}
 
