@@ -283,42 +283,28 @@ public class BiometricFxControl extends FxControl {
 		return button;
 	}
 
-	private static final String HAND = "M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2 M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2 "
-			+ "M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8 M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34"
-			+ "l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15";
-	private static final String THUMB = "M7 10v12 M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4"
-			+ "a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z";
-	private static final String EYE = "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0";
-	private static final String FACE = "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M8 14s1.5 2 4 2 4-2 4-2 M9 9h.01 M15 9h.01";
-	private static final String CAMERA = "M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z "
-			+ "M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0";
-
-	/** SamaID: icon of a modality (left hand, right hand = mirrored left hand, thumbs, eyes, face, photo). */
+	/** SamaID: icon of a modality (left hand, right hand, thumbprints, both eyes, face). */
 	private Node modalityIcon(Modality modality) {
-		String path;
+		int which;
 		switch (modality) {
 		case FINGERPRINT_SLAB_LEFT:
+			which = io.mosip.registration.cein.CeinBioIcons.LEFT_HAND;
+			break;
 		case FINGERPRINT_SLAB_RIGHT:
-			path = HAND;
+			which = io.mosip.registration.cein.CeinBioIcons.RIGHT_HAND;
 			break;
 		case FINGERPRINT_SLAB_THUMBS:
-			path = THUMB;
+			which = io.mosip.registration.cein.CeinBioIcons.THUMBS;
 			break;
 		case IRIS_DOUBLE:
-			path = EYE;
-			break;
-		case FACE:
-			path = FACE;
+			which = io.mosip.registration.cein.CeinBioIcons.EYES;
 			break;
 		default:
-			path = CAMERA;
+			which = io.mosip.registration.cein.CeinBioIcons.FACE;
 		}
-		javafx.scene.shape.SVGPath icon = new javafx.scene.shape.SVGPath();
-		icon.setContent(path);
-		icon.getStyleClass().add("ceinModalityIconShape");
-		if (modality == Modality.FINGERPRINT_SLAB_RIGHT) {
-			icon.setScaleX(-1);
-		}
+		Node icon = io.mosip.registration.cein.CeinBioIcons.icon(which);
+		icon.setScaleX(1.2);
+		icon.setScaleY(1.2);
 		javafx.scene.layout.StackPane badge = new javafx.scene.layout.StackPane(icon);
 		badge.getStyleClass().add("ceinModalityIcon");
 		return badge;

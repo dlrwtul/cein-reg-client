@@ -4141,6 +4141,6 @@ Working on new Css by taleev
 .ceinBioWhite { -fx-background-color: white; -fx-background-radius: 8; }
 .ceinModalBody .ceinBioStage { -fx-padding: 22; }
 .ceinModalityIcon { -fx-min-width: 40; -fx-min-height: 40; -fx-max-width: 40; -fx-max-height: 40; -fx-background-color: -cein-green-light; -fx-background-radius: 10; }
-.ceinModalityIconShape { -fx-fill: transparent; -fx-stroke: -cein-green; -fx-stroke-width: 1.7; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; -fx-scale-shape: true; }
+.ceinBioIconShape { -fx-fill: -cein-green-dark; }
 .ceinModalitySelected .ceinModalityIcon { -fx-background-color: -cein-green; }
-.ceinModalitySelected .ceinModalityIconShape { -fx-stroke: white; }
+.ceinModalitySelected .ceinBioIconShape { -fx-fill: white; }

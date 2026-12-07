@@ -858,6 +858,18 @@ public class GenericController extends BaseController {
 				groupCard.getChildren().add(groupFlowPane);
 			}
 
+			// SamaID: the cards keep their natural height one under the other; the spare height of the
+			// page goes to an empty last row instead of being spread between the cards
+			for (int i = 0; i < rowIndex; i++) {
+				RowConstraints rowConstraints = new RowConstraints();
+				rowConstraints.setVgrow(javafx.scene.layout.Priority.NEVER);
+				gridPane.getRowConstraints().add(rowConstraints);
+			}
+			RowConstraints fillerRow = new RowConstraints();
+			fillerRow.setVgrow(javafx.scene.layout.Priority.ALWAYS);
+			gridPane.getRowConstraints().add(fillerRow);
+			gridPane.setAlignment(javafx.geometry.Pos.TOP_LEFT);
+
 			screenGridPane.add(gridPane, 1, 1);
 			final ScrollPane scrollPane = new ScrollPane(screenGridPane);
 			scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);

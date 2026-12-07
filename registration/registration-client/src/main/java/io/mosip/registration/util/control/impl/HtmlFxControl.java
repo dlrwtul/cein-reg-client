@@ -165,6 +165,15 @@ public class HtmlFxControl extends FxControl {
         webView.setContextMenuEnabled(false);
         String content = getContent(langCode);
         if (content == null || content.trim().isEmpty()) {
+            // text configured for this deployment (mosip.registration.cein.consent-text[.<lang>]), if any
+            String configured = io.mosip.registration.cein.CeinSettings.getString(
+                    "mosip.registration.cein.consent-text." + langCode,
+                    io.mosip.registration.cein.CeinSettings.getString("mosip.registration.cein.consent-text", ""));
+            if (!configured.trim().isEmpty()) {
+                content = "<html><body style=\"font-family:sans-serif;color:#0E1A24\">" + configured + "</body></html>";
+            }
+        }
+        if (content == null || content.trim().isEmpty()) {
             LOGGER.error("Template {} gave no content in {} language", this.uiFieldDTO.getTemplateName(), langCode);
             content = "<html><body style=\"font-family:sans-serif;color:#4A5866\"><p>"
                     + "Texte indisponible (mod\u00e8le : " + this.uiFieldDTO.getTemplateName() + ")</p></body></html>";
@@ -287,6 +296,26 @@ public class HtmlFxControl extends FxControl {
                         && (simplify(template.getTemplateTypeCode()).startsWith(wanted)
                                 || simplify(template.getName()).equals(wanted))) {
                     matches.add(template);
+                }
+            }
+            if (matches.isEmpty() && !wanted.isEmpty()) {
+                // second pass: the wanted name is part of the code or of the name
+                for (Template template : all) {
+                    if (langCode.equalsIgnoreCase(template.getLangCode())
+                            && (simplify(template.getTemplateTypeCode()).contains(wanted)
+                                    || simplify(template.getName()).contains(wanted))) {
+                        matches.add(template);
+                    }
+                }
+            }
+            if (matches.isEmpty() && wanted.contains("consent")) {
+                // third pass: any consent template of this language
+                for (Template template : all) {
+                    if (langCode.equalsIgnoreCase(template.getLangCode())
+                            && (simplify(template.getTemplateTypeCode()).contains("consent")
+                                    || simplify(template.getName()).contains("consent"))) {
+                        matches.add(template);
+                    }
                 }
             }
             if (matches.isEmpty()) {
