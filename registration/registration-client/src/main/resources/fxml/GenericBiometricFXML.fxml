@@ -86,7 +86,7 @@
                     <RowConstraints valignment="CENTER" vgrow="ALWAYS" />
                   </rowConstraints>
                   <children>
-                    <GridPane fx:id="biometricPane" maxHeight="270.0" maxWidth="270.0" minHeight="270.0" minWidth="270.0" prefHeight="270.0" prefWidth="270.0" styleClass="biometricPaneSelected">
+                    <GridPane fx:id="biometricPane" maxHeight="Infinity" maxWidth="Infinity" minHeight="0.0" minWidth="0.0" prefHeight="0.0" prefWidth="0.0" styleClass="biometricPaneSelected, ceinBioWhite">
                       <columnConstraints>
                         <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" />
                       </columnConstraints>
@@ -94,7 +94,7 @@
                         <RowConstraints valignment="CENTER" vgrow="ALWAYS" />
                       </rowConstraints>
                       <children>
-                        <ImageView fx:id="biometricImage" fitHeight="250.0" fitWidth="250.0" pickOnBounds="true" preserveRatio="true" />
+                        <ImageView fx:id="biometricImage" fitHeight="${biometricPane.height - 12}" fitWidth="${biometricPane.width - 12}" pickOnBounds="true" preserveRatio="true" />
                       </children>
                     </GridPane>
                   </children>

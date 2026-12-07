@@ -42,6 +42,8 @@ public final class CeinFormLayout {
 		VBox card = new VBox(18);
 		card.getStyleClass().addAll("ceinCard", "ceinFormCard");
 		card.setMaxWidth(Double.MAX_VALUE);
+		// never let the content keep the page wider than the window (see row())
+		card.setMinWidth(0);
 		if (title != null && !title.isBlank()) {
 			Label label = new Label(title);
 			label.getStyleClass().add("ceinFormCardTitle");
@@ -57,6 +59,10 @@ public final class CeinFormLayout {
 		row.setVgap(V_GAP);
 		row.getStyleClass().add("ceinFormRow");
 		row.setMaxWidth(Double.MAX_VALUE);
+		// A FlowPane's minimum width is the widest preferred width of its fields, and the fields are given a
+		// preferred width equal to the row width: without this the row could never shrink back after the page
+		// got wider (side menu collapsed), which made the screen overflow and scroll horizontally.
+		row.setMinWidth(0);
 		InvalidationListener relayout = o -> relayout(row);
 		row.widthProperty().addListener(relayout);
 		row.getChildren().addListener((ListChangeListener<Node>) c -> {

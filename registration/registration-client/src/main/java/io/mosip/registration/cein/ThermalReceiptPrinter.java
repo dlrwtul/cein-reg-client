@@ -28,6 +28,7 @@ import javafx.scene.web.WebEngine;
  */
 public final class ThermalReceiptPrinter {
 
+	private static final String RECEIPT_SHIFT_MM = "mosip.registration.cein.receipt.shift-mm";
 	private static final Logger LOGGER = AppConfig.getLogger(ThermalReceiptPrinter.class);
 
 	public static final String PRINTER_NAME = "mosip.registration.cein.receipt.printer-name";
@@ -66,7 +67,7 @@ public final class ThermalReceiptPrinter {
 		job.getJobSettings().setJobName(jobName);
 		job.getJobSettings().setPageLayout(layout);
 
-		injectThermalStyle(engine, CeinSettings.getReceiptPrintableWidthMm(), rollWidthMm);
+		injectThermalStyle(engine, CeinSettings.getReceiptPrintableWidthMm(), rollWidthMm, layout.getPrintableWidth());
 
 		LOGGER.info("CEIN receipt: printing on {} - paper {} ({} x {} mm), printable width {} mm",
 				printer.getName(), paper.getName(), Math.round(paper.getWidth() / POINTS_PER_MM),
@@ -167,16 +168,23 @@ public final class ThermalReceiptPrinter {
 		injectStyle(engine, rollCss("html,body{margin:0!important;}body{padding:8px 10px!important;min-width:0!important;}", baseFont), STYLE_ID + "-preview");
 	}
 
-	private static void injectThermalStyle(WebEngine engine, int printableWidthMm, int rollWidthMm) {
+	private static void injectThermalStyle(WebEngine engine, int printableWidthMm, int rollWidthMm, double layoutPrintablePts) {
 		// 1 CSS px = 1 printer point while printing, so the font size in points is written in px
 		String baseFont = rollWidthMm <= 58 ? "7.5px" : "9px";
 		// WebEngine.print() lays the page out with 1 CSS px = 1 printer point, so the printable
 		// width is expressed in px. This also keeps the receipt inside the roll when the driver
 		// only exposes a wider (A4) paper.
 		long bodyWidthPx = Math.round(printableWidthMm * POINTS_PER_MM);
+		if (layoutPrintablePts > 0 && layoutPrintablePts < bodyWidthPx) {
+			bodyWidthPx = Math.round(layoutPrintablePts);
+		}
+		// centred on the printable width (equal left and right space), optionally shifted for printers whose
+		// roll is not fed straight: positive = to the right, negative = to the left
+		long shiftPx = Math.round(CeinSettings.getInt(RECEIPT_SHIFT_MM, 0) * POINTS_PER_MM);
 		String body = "@page{margin:0;}"
 				+ "html{margin:0!important;padding:0!important;}"
-				+ "body{margin:0!important;padding:0!important;min-width:0!important;width:" + bodyWidthPx + "px!important;}";
+				+ "body{margin:0 auto!important;padding:0 " + (shiftPx < 0 ? -shiftPx : 0) + "px 0 " + (shiftPx > 0 ? shiftPx : 0) + "px!important;"
+				+ "min-width:0!important;width:" + bodyWidthPx + "px!important;text-align:center;}";
 		injectStyle(engine, "@media print {" + rollCss(body, baseFont) + "}", STYLE_ID);
 	}
 

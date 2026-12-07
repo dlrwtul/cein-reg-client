@@ -302,7 +302,7 @@ public class TextFieldFxControl extends FxControl {
 		textFieldHBox.setSpacing(8);
 		textFieldHBox.getChildren().add(textField);
 
-		if(isSimpleType) {
+		if(isSimpleType && io.mosip.registration.cein.CeinSettings.isVirtualKeyboardEnabled()) {
 			HBox imagesHBox = new HBox();
 			imagesHBox.getStyleClass().add(RegistrationConstants.ICONS_HBOX);
 			imagesHBox.setPrefWidth(10);

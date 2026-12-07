@@ -380,8 +380,15 @@ public class RegistrationApprovalController extends BaseController implements In
 		CeinModal.showLarge((Stage) table.getScene().getWindow(), "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
 				bundle.getString("ceinApprovalPreviewTitle"), id, big, java.util.Arrays.<Node>asList(reject, approve, close),
 				() -> {
-					if (decision[0] != null) {
-						decision[0].fire();
+					if (decision[0] != null && !decision[0].isDisabled()) {
+						// same path as a click on the page button: updateStatus reads the event source
+						try {
+							decision[0].setSelected(true);
+							updateStatus(new javafx.event.ActionEvent(decision[0], decision[0]));
+						} catch (RegBaseCheckedException exception) {
+							LOGGER.error(LOG_REG_PENDING_APPROVAL, APPLICATION_NAME, APPLICATION_ID,
+									"Decision from the enlarged preview failed: " + exception.getMessage());
+						}
 					}
 				});
 	}

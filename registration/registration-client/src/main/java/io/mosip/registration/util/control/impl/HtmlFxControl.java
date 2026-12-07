@@ -1,5 +1,7 @@
 package io.mosip.registration.util.control.impl;
 
+import io.mosip.registration.entity.Template;
+import io.mosip.registration.repositories.TemplateRepository;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -72,28 +74,29 @@ public class HtmlFxControl extends FxControl {
         });
         labels.removeAll(Collections.singletonList(null));
 
-        // CEIN: the text of the server template is shown directly in a bordered box (no accordion);
-        // the language is only named when several languages were selected
+        // CEIN: the consent text is long, so it sits in an accordion that is folded by default; the
+        // applicant opens it to read. The language is only named when several were selected.
         String title = String.join(RegistrationConstants.SLASH, labels);
-        if (!title.isBlank()) {
-            Label label = new Label(title);
-            label.getStyleClass().addAll(RegistrationConstants.DEMOGRAPHIC_FIELD_LABEL, "ceinFieldLabel");
-            vBox.getChildren().add(label);
-        }
 
         ResourceBundle resourceBundle = ResourceBundle.getBundle(RegistrationConstants.LABELS, Locale.getDefault());
         final List<String> languages = getRegistrationDTo().getSelectedLanguagesByApplicant();
         languages.forEach(langCode -> {
             final VBox block = new VBox(6);
             block.setId(uiFieldDTO.getId() + langCode);
-            if (languages.size() > 1 && resourceBundle.containsKey(langCode)) {
-                Label language = new Label(resourceBundle.getString(langCode));
-                language.getStyleClass().add("ceinOverline");
-                block.getChildren().add(language);
-            }
             block.getChildren().add(buildWebView(langCode));
             changeNodeOrientation(block, langCode);
-            vBox.getChildren().add(block);
+
+            String header = title;
+            if (languages.size() > 1 && resourceBundle.containsKey(langCode)) {
+                header = (title.isBlank() ? "" : title + " \u00B7 ") + resourceBundle.getString(langCode);
+            }
+            javafx.scene.control.TitledPane pane = new javafx.scene.control.TitledPane(header.isBlank() ? uiFieldDTO.getId() : header, block);
+            pane.getStyleClass().add("ceinAccordion");
+            pane.setExpanded(false);
+            pane.setAnimated(true);
+            pane.setMaxWidth(Double.MAX_VALUE);
+            changeNodeOrientation(pane, langCode);
+            vBox.getChildren().add(pane);
         });
 
         this.node = vBox;
@@ -167,18 +170,32 @@ public class HtmlFxControl extends FxControl {
                     + "Texte indisponible (mod\u00e8le : " + this.uiFieldDTO.getTemplateName() + ")</p></body></html>";
         }
         contentHash.put(langCode, CryptoUtil.computeFingerPrint(content, null));
-        // the box follows the height of the text (scrolls beyond 420 px)
+        // the box follows the height of the text (scrolls beyond 420 px); measured again when the
+        // accordion is opened, as a folded WebView has no layout
+        final Runnable measure = () -> {
+            try {
+                Object height = webView.getEngine()
+                        .executeScript("Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)");
+                if (height instanceof Number && ((Number) height).doubleValue() > 0) {
+                    webView.setPrefHeight(Math.max(140, Math.min(420, ((Number) height).doubleValue() + 16)));
+                }
+            } catch (Exception exception) {
+                LOGGER.debug("Unable to measure the content of {}", uiFieldDTO.getId());
+            }
+        };
         webView.getEngine().getLoadWorker().stateProperty().addListener((observable, oldState, state) -> {
             if (state == javafx.concurrent.Worker.State.SUCCEEDED) {
-                try {
-                    Object height = webView.getEngine()
-                            .executeScript("Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)");
-                    if (height instanceof Number) {
-                        webView.setPrefHeight(Math.max(140, Math.min(420, ((Number) height).doubleValue() + 16)));
-                    }
-                } catch (Exception exception) {
-                    LOGGER.debug("Unable to measure the content of {}", uiFieldDTO.getId());
-                }
+                measure.run();
+            }
+        });
+        webView.sceneProperty().addListener((observable, oldScene, scene) -> {
+            if (scene != null) {
+                javafx.application.Platform.runLater(measure);
+            }
+        });
+        webView.visibleProperty().addListener((observable, was, visible) -> {
+            if (visible) {
+                javafx.application.Platform.runLater(measure);
             }
         });
         webView.getEngine().loadContent(content);
@@ -225,10 +242,21 @@ public class HtmlFxControl extends FxControl {
         try {
             LOGGER.info("Fetching template {} to prepare webview content in {} language",
                     this.uiFieldDTO.getTemplateName(), langCode);
-            templateText = templateService.getHtmlTemplate(this.uiFieldDTO.getTemplateName(), langCode);
-            if (templateText == null || templateText.trim().isEmpty()) {
+            String found = null;
+            try {
+                found = templateService.getHtmlTemplate(this.uiFieldDTO.getTemplateName(), langCode);
+            } catch (RegBaseCheckedException e) {
+                LOGGER.error("Template {} not found in {} language", this.uiFieldDTO.getTemplateName(), langCode);
+            }
+            if (found == null || found.trim().isEmpty()) {
+                // the UI spec names the template, the service searches the template type code: look at
+                // the name and the code, whatever their case or separators
+                found = looseTemplate(langCode);
+            }
+            if (found == null || found.trim().isEmpty()) {
                 return null;
             }
+            templateText = found;
             Writer writer = new StringWriter();
             TemplateManager templateManager = templateManagerBuilder.build();
             InputStream inputStream = templateManager.merge(new ByteArrayInputStream(
@@ -236,10 +264,54 @@ public class HtmlFxControl extends FxControl {
                     getRegistrationDTo().getMVELDataContext());
             IOUtils.copy(inputStream, writer, StandardCharsets.UTF_8);
             return writer.toString();
-        } catch (RegBaseCheckedException | IOException e) {
+        } catch (IOException | RuntimeException e) {
             LOGGER.error("Failed to build HTMLFxControl", e);
         }
         return templateText;
+    }
+
+    private static String simplify(String text) {
+        return text == null ? "" : text.toLowerCase().replaceAll("[^a-z0-9]", "");
+    }
+
+    /** Active or not, by template type code or name, ignoring case and separators. */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    private String looseTemplate(String langCode) {
+        try {
+            TemplateRepository repository = ClientApplication.getApplicationContext().getBean(TemplateRepository.class);
+            String wanted = simplify(this.uiFieldDTO.getTemplateName());
+            List<Template> all = repository.findAll();
+            List<Template> matches = new ArrayList<>();
+            for (Template template : all) {
+                if (langCode.equalsIgnoreCase(template.getLangCode()) && !wanted.isEmpty()
+                        && (simplify(template.getTemplateTypeCode()).startsWith(wanted)
+                                || simplify(template.getName()).equals(wanted))) {
+                    matches.add(template);
+                }
+            }
+            if (matches.isEmpty()) {
+                StringBuilder known = new StringBuilder();
+                for (Template template : all) {
+                    String code = simplify(template.getTemplateTypeCode()) + simplify(template.getName());
+                    if (code.contains("consent") || code.contains(wanted)) {
+                        known.append(template.getTemplateTypeCode()).append('/').append(template.getName()).append('/')
+                                .append(template.getLangCode()).append('/').append(template.getIsActive()).append(' ');
+                    }
+                }
+                LOGGER.warn("No template matches {} in {} language ({} templates in the database). Close ones: {}",
+                        this.uiFieldDTO.getTemplateName(), langCode, all.size(), known);
+                return null;
+            }
+            matches.sort(java.util.Comparator.comparing(Template::getId));
+            StringBuilder text = new StringBuilder();
+            matches.forEach(template -> text.append(template.getFileText()));
+            LOGGER.info("Template {} found by name/code in {} language ({} part(s))", this.uiFieldDTO.getTemplateName(),
+                    langCode, matches.size());
+            return text.toString();
+        } catch (RuntimeException e) {
+            LOGGER.error("Unable to look for the template {}", this.uiFieldDTO.getTemplateName(), e);
+            return null;
+        }
     }
 
     private void addListeners(Document document) {

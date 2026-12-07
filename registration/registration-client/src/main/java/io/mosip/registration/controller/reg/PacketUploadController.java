@@ -421,11 +421,12 @@ public class PacketUploadController extends BaseController implements Initializa
 	                super.updateItem(item, empty);
 
 	                TableRow<PacketStatusVO> currentRow = getTableRow();
-	                if (currentRow.getItem() != null && !empty) {
-	                    if (uploadedPackets.contains(currentRow.getItem())) {
-	                        this.setDisable(true);
-	                    }
-	                }
+	                // CEIN: cells are recycled, so the disabled state must be reset (a cell that once showed an
+	                // uploaded packet stayed disabled and its box could no longer be ticked)
+	                boolean uploaded = currentRow != null && currentRow.getItem() != null && !empty
+	                        && uploadedPackets.contains(currentRow.getItem());
+	                this.setDisable(uploaded);
+	                this.setOpacity(uploaded ? 0.45 : 1);
 	            }
 	        };
 	    });
@@ -433,19 +434,21 @@ public class PacketUploadController extends BaseController implements Initializa
 			@Override
 			public void onChanged(Change<? extends PacketStatusVO> displayData) {
 				while (displayData.next()) {
-					boolean isAdded = false;
-					for (PacketStatusVO packet : selectedPackets) {
-						if (displayData.getFrom() < table.getItems().size() && packet.getFileName().equals(table.getItems().get(displayData.getFrom()).getFileName())) {
-							isAdded = true;
-						}
+					if (!displayData.wasUpdated()) {
+						continue;
 					}
-					if (displayData.wasUpdated()) {
-						if (!isAdded && (displayData.getFrom() < table.getItems().size()) && !uploadedPackets.contains(table.getItems().get(displayData.getFrom()))) {
-							selectedPackets.add(table.getItems().get(displayData.getFrom()));
-						} else if (displayData.getFrom() < table.getItems().size()){
-							selectedPackets.remove(table.getItems().get(displayData.getFrom()));
+					// CEIN: act on the packet that was ticked (its position in the unsorted list), not on the
+					// row at the same index of the sorted/filtered table, which is another packet
+					for (int i = displayData.getFrom(); i < displayData.getTo() && i < list.size(); i++) {
+						PacketStatusVO packet = list.get(i);
+						boolean ticked = packet.selectedProperty().get();
+						if (ticked && !uploadedPackets.contains(packet)) {
+							if (!selectedPackets.contains(packet)) {
+								selectedPackets.add(packet);
+							}
+						} else {
+							selectedPackets.remove(packet);
 						}
-						// saveToDevice.setDisable(!selectedPackets.isEmpty());
 					}
 				}
 			}

@@ -4077,3 +4077,70 @@ Working on new Css by taleev
 	-fx-background-color: -cein-green-hover; -fx-border-color: -cein-green-hover; -fx-text-fill: white;
 }
 .genderButton:hover, .genderButton:pressed { -fx-text-fill: -cein-green-dark; }
+
+/* ---------- button states: every variant keeps readable text on hover / pressed ---------- */
+.button.ceinOutline:hover, .button.ceinOutline.demoGraphicPaneContentButton:hover, .button.ceinOutline.ceinDocButton:hover {
+	-fx-background-color: -cein-green-light; -fx-border-color: -cein-green; -fx-text-fill: -cein-green-dark;
+}
+.button.ceinOutline:pressed, .button.ceinOutline.demoGraphicPaneContentButton:pressed {
+	-fx-background-color: #CFE6D9; -fx-border-color: -cein-green; -fx-text-fill: -cein-green-dark;
+}
+.button.ceinOutline:hover .text, .button.ceinOutline:pressed .text { -fx-fill: -cein-green-dark; }
+.button.ceinOutline:hover .ceinIconStroke, .button.ceinOutline:pressed .ceinIconStroke { -fx-stroke: -cein-green-dark; }
+
+.button.ceinSecondary:hover, .button.backButton:hover, .button.scanButton:hover, .button.ceinBioScan:hover,
+.button.operationalPaneDetailsSync:hover, .button.homeButton:hover, .toggle-button.ceinSecondary:hover {
+	-fx-background-color: -cein-bg; -fx-border-color: -cein-green; -fx-text-fill: -cein-ink;
+}
+.button.ceinSecondary:pressed, .button.backButton:pressed, .button.scanButton:pressed, .button.ceinBioScan:pressed,
+.button.operationalPaneDetailsSync:pressed, .button.homeButton:pressed, .toggle-button.ceinSecondary:pressed {
+	-fx-background-color: #E3E9E6; -fx-border-color: -cein-green; -fx-text-fill: -cein-ink;
+}
+.button.ceinSecondary:hover .text, .button.backButton:hover .text, .button.scanButton:hover .text, .button.ceinBioScan:hover .text,
+.button.operationalPaneDetailsSync:hover .text, .button.homeButton:hover .text,
+.button.ceinSecondary:pressed .text, .button.backButton:pressed .text, .button.scanButton:pressed .text, .button.ceinBioScan:pressed .text,
+.button.operationalPaneDetailsSync:pressed .text, .button.homeButton:pressed .text { -fx-fill: -cein-ink; }
+
+.button.ceinDanger:hover, .toggle-button.ceinDanger:hover { -fx-background-color: #FBEDEC; -fx-border-color: -cein-error; -fx-text-fill: -cein-error; }
+.button.ceinDanger:pressed, .toggle-button.ceinDanger:pressed { -fx-background-color: #F5D9D7; -fx-border-color: -cein-error; -fx-text-fill: -cein-error; }
+.button.ceinDanger:hover .text, .button.ceinDanger:pressed .text, .toggle-button.ceinDanger:hover .text, .toggle-button.ceinDanger:pressed .text { -fx-fill: -cein-error; }
+
+.button.ceinOutline:disabled, .button.ceinSecondary:disabled, .button.ceinDanger:disabled { -fx-opacity: 0.5; }
+
+.contiuneButton:pressed, .loginSubmitStyle:pressed, .ceinPrimary:pressed, .uinUpdateBtnStyle:pressed {
+	-fx-background-color: -cein-green-dark;
+}
+.toggle-button.ceinOutline:hover, .toggle-button.ceinOutline:selected { -fx-background-color: -cein-green-light; -fx-text-fill: -cein-green-dark; }
+.toggle-button.ceinOutline:hover .text, .toggle-button.ceinOutline:selected .text { -fx-fill: -cein-green-dark; }
+.toggle-button.ceinOutline:pressed { -fx-background-color: #CFE6D9; }
+
+/* user menu: "Se déconnecter" keeps readable text while highlighted */
+.context-menu #logout:focused .label, .context-menu #logout:hover .label {
+	-fx-text-fill: -cein-green-dark; -fx-background-image: none; -fx-background-color: transparent; -fx-padding: 0 0 0 2em;
+}
+.context-menu .menu-item:focused, .context-menu .menu-item:hover { -fx-background: -cein-green-light; -fx-background-color: -cein-green-light; }
+.context-menu .menu-item:disabled .label { -fx-opacity: 0.5; }
+
+/* ---------- accordion (consent text, folded by default) ---------- */
+.ceinAccordion { -fx-background-color: transparent; -fx-padding: 0; -fx-border-color: transparent; }
+.ceinAccordion > .title {
+	-fx-background-color: white; -fx-border-color: -cein-border; -fx-border-radius: 8; -fx-background-radius: 8;
+	-fx-padding: 12 16 12 16; -fx-cursor: hand;
+}
+.ceinAccordion:hover > .title { -fx-background-color: -cein-bg; -fx-border-color: -cein-green; }
+.ceinAccordion:expanded > .title { -fx-border-color: -cein-green; -fx-background-radius: 8 8 0 0; -fx-border-radius: 8 8 0 0; }
+.ceinAccordion > .title > .text { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 15px; -fx-fill: -cein-ink; }
+.ceinAccordion > .title > .arrow-button > .arrow { -fx-background-color: -cein-green; }
+.ceinAccordion > .content {
+	-fx-background-color: white; -fx-border-color: -cein-border; -fx-border-width: 0 1 1 1; -fx-border-radius: 0 0 8 8;
+	-fx-background-radius: 0 0 8 8; -fx-padding: 8;
+}
+
+/* biometric capture: the white area (captured image) fills the grey frame */
+.ceinBioStage { -fx-padding: 8; }
+.ceinBioWhite { -fx-background-color: white; -fx-background-radius: 8; }
+.ceinModalBody .ceinBioStage { -fx-padding: 22; }
+.ceinModalityIcon { -fx-min-width: 40; -fx-min-height: 40; -fx-max-width: 40; -fx-max-height: 40; -fx-background-color: -cein-green-light; -fx-background-radius: 10; }
+.ceinModalityIconShape { -fx-fill: transparent; -fx-stroke: -cein-green; -fx-stroke-width: 1.7; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; -fx-scale-shape: true; }
+.ceinModalitySelected .ceinModalityIcon { -fx-background-color: -cein-green; }
+.ceinModalitySelected .ceinModalityIconShape { -fx-stroke: white; }

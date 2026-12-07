@@ -323,7 +323,25 @@ public class BaseController {
 		fXComponents.getStage().setScene(scene);
 		scene.setNodeOrientation(applicationContext.isPrimaryLanguageRightToLeft() ?
 				NodeOrientation.RIGHT_TO_LEFT : NodeOrientation.LEFT_TO_RIGHT);
-		scene.getStylesheets().add(ClassLoader.getSystemClassLoader().getResource(getCssName()).toExternalForm());
+		String css = ClassLoader.getSystemClassLoader().getResource(getCssName()).toExternalForm();
+		if (!scene.getStylesheets().contains(css)) {
+			scene.getStylesheets().add(css);
+		}
+		// CEIN: the window never grows beyond the screen, whatever the minimum size of the page asks for
+		try {
+			double maxWidth = 0;
+			double maxHeight = 0;
+			for (javafx.stage.Screen screen : javafx.stage.Screen.getScreens()) {
+				maxWidth = Math.max(maxWidth, screen.getVisualBounds().getWidth());
+				maxHeight = Math.max(maxHeight, screen.getVisualBounds().getHeight());
+			}
+			if (maxWidth > 0 && maxHeight > 0) {
+				fXComponents.getStage().setMaxWidth(maxWidth);
+				fXComponents.getStage().setMaxHeight(maxHeight);
+			}
+		} catch (RuntimeException exception) {
+			LOGGER.error("Unable to limit the window to the screen", exception);
+		}
 		return scene;
 	}
 

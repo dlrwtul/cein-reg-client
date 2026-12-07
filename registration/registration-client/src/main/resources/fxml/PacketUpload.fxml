@@ -54,14 +54,14 @@
                 <!-- toolbar -->
                 <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="ceinListToolbar">
                   <children>
-                    <StackPane alignment="CENTER_LEFT" maxWidth="340.0" minWidth="200.0" HBox.hgrow="SOMETIMES">
+                    <StackPane alignment="CENTER_LEFT" maxWidth="340.0" minWidth="140.0" HBox.hgrow="SOMETIMES">
                       <children>
                         <TextField fx:id="filterField" promptText="%searchAppIDOpId" styleClass="searchBoxTextStyle, ceinSearchField" />
                         <SVGPath content="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0M21 21l-4.3-4.3" mouseTransparent="true" styleClass="ceinIconStroke, ceinSearchIcon" />
                       </children>
                     </StackPane>
-                    <ComboBox fx:id="clientStatusComboBox" minWidth="170.0" promptText="%clientStatus" styleClass="filterCombobox" />
-                    <ComboBox fx:id="serverStatusComboBox" minWidth="170.0" promptText="%serverStatus" styleClass="filterCombobox" />
+                    <ComboBox fx:id="clientStatusComboBox" minWidth="120.0" promptText="%clientStatus" styleClass="filterCombobox" />
+                    <ComboBox fx:id="serverStatusComboBox" minWidth="120.0" promptText="%serverStatus" styleClass="filterCombobox" />
                     <Button fx:id="clearFilters" minWidth="-Infinity" mnemonicParsing="false" styleClass="ceinGhost, ceinLinkButton" text="%clearFilters" />
                     <Region HBox.hgrow="ALWAYS" />
                     <Button fx:id="ceinExportButton" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" onMouseClicked="#exportData" styleClass="ceinSecondary, ceinToolbarButton" text="%ceinExportCsvList">

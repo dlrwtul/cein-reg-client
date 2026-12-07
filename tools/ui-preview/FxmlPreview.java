@@ -86,8 +86,9 @@ public class FxmlPreview {
 					root.layout();
 					WritableImage img = scene.snapshot(null);
 					ImageIO.write(SwingFXUtils.fromFXImage(img, null), "png", new File(out, name + ".png"));
+					if (Boolean.getBoolean("preview.minTree")) dump(root, 0);
 					stage.close();
-					System.out.println("OK   " + name);
+					System.out.println("OK   " + name + " minW=" + (int) root.minWidth(-1) + " prefW=" + (int) root.prefWidth(-1) + " minH=" + (int) root.minHeight(-1));
 				} catch (Throwable t) {
 					System.out.println("FAIL " + name + " : " + t);
 				} finally {
@@ -97,5 +98,15 @@ public class FxmlPreview {
 			done.await();
 		}
 		Platform.exit();
+	}
+
+	/** Prints the chain of nodes whose minimum width exceeds 600 (what keeps a screen from shrinking). */
+	static void dump(javafx.scene.Node n, int depth) {
+		if (!(n instanceof javafx.scene.layout.Region) && !(n instanceof javafx.scene.Parent)) return;
+		double min = n.minWidth(-1);
+		if (min < Double.parseDouble(System.getProperty("preview.minThreshold", "600")) || depth > 14) return;
+		String pad = "  ".repeat(depth);
+		System.out.println(pad + n.getClass().getSimpleName() + "#" + n.getId() + " " + n.getStyleClass() + " min=" + (int) min + " pref=" + (int) n.prefWidth(-1));
+		if (n instanceof javafx.scene.Parent) for (javafx.scene.Node c : ((javafx.scene.Parent) n).getChildrenUnmodifiable()) dump(c, depth + 1);
 	}
 }

@@ -36,6 +36,9 @@ import javafx.event.EventHandler;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.Tooltip;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
@@ -122,7 +125,24 @@ public class DocumentFxControl extends FxControl {
 		Button viewButton = ceinButton(uiFieldDTO.getId() + "CeinView", "ceinDocView", "ceinSecondary",
 				"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0");
 		viewButton.setOnAction(event -> scanDocument(true));
-		HBox capturedRow = new HBox(12, ceinFileIcon(), ceinFileInfo(), viewButton);
+		// more pages for the same document (the scan button of the empty state is replaced by the captured state)
+		Button addPageButton = ceinButton(uiFieldDTO.getId() + "CeinAddPage", null, "ceinSecondary",
+				"M12 5v14M5 12h14");
+		addPageButton.setTooltip(new Tooltip(ceinLabel("ceinDocAddPage")));
+		addPageButton.setOnAction(event -> {
+			if (!io.mosip.registration.cein.CeinSettings.isDocBrowseEnabled()) {
+				scanDocument(false);
+				return;
+			}
+			ContextMenu menu = new ContextMenu();
+			MenuItem scan = new MenuItem(ceinLabel("ceinScanCapture"));
+			scan.setOnAction(e -> scanDocument(false));
+			MenuItem browse = new MenuItem(ceinLabel("ceinDocImport"));
+			browse.setOnAction(e -> importDocument());
+			menu.getItems().addAll(scan, browse);
+			menu.show(addPageButton, javafx.geometry.Side.BOTTOM, 0, 4);
+		});
+		HBox capturedRow = new HBox(12, ceinFileIcon(), ceinFileInfo(), viewButton, addPageButton);
 		capturedRow.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
 		captured.getChildren().setAll(capturedRow);
 

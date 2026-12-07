@@ -236,8 +236,11 @@ public class AckReceiptController extends BaseController implements Initializabl
 			ResourceBundle labels = applicationContext.getApplicationLanguageLabelBundle();
 			java.util.Map<String, Object> demographics = registration.getDemographics();
 			String name = applicantName(registration);
-			String phone = io.mosip.registration.cein.CeinReceipt.join(demographics,
-					io.mosip.registration.cein.CeinReceipt.phoneFields(), false);
+			String phone = io.mosip.registration.cein.CeinReceipt.applicantPhone(demographics);
+			if (name.isEmpty() || phone.isEmpty()) {
+				LOGGER.info("CEIN receipt: name \"{}\" / phone \"{}\" not found, demographic fields: {}", name, phone,
+						demographics.keySet());
+			}
 			String center = SessionContext.userContext().getRegistrationCenterDetailDTO().getRegistrationCenterName();
 
 			// same content as the QR code of the full receipt (the application id)
@@ -260,26 +263,7 @@ public class AckReceiptController extends BaseController implements Initializabl
 	}
 
 	private String applicantName(io.mosip.registration.dto.RegistrationDTO registration) {
-		StringBuilder name = new StringBuilder();
-		for (String field : CeinSettings.getAckNameFields()) {
-			Object value = registration.getDemographics().get(field);
-			String text = null;
-			if (value instanceof String) {
-				text = (String) value;
-			} else if (value instanceof java.util.List && !((java.util.List<?>) value).isEmpty()) {
-				Object first = ((java.util.List<?>) value).get(0);
-				try {
-					Object v = first.getClass().getMethod("getValue").invoke(first);
-					text = v == null ? null : v.toString();
-				} catch (ReflectiveOperationException exception) {
-					text = null;
-				}
-			}
-			if (text != null && !text.isBlank()) {
-				name.append(name.length() > 0 ? " " : "").append(text.trim());
-			}
-		}
-		return name.toString();
+		return io.mosip.registration.cein.CeinReceipt.applicantName(registration.getDemographics(), CeinSettings.getAckNameFields());
 	}
 
 	/**

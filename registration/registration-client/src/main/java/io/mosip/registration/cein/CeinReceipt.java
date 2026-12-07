@@ -49,6 +49,58 @@ public final class CeinReceipt {
 		return "";
 	}
 
+	private static final String[] NOT_A_PERSON = { "father", "mother", "parent", "guardian", "relation", "introducer", "spouse",
+			"user", "nationality", "residence", "place", "country", "document", "proof", "biometric", "case", "blood" };
+
+	private static boolean excluded(String key) {
+		for (String word : NOT_A_PERSON) {
+			if (key.contains(word)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Value of the first demographic field whose id contains one of the {@code words} (ids lower-cased). */
+	private static String find(java.util.Map<String, Object> demographics, String... words) {
+		for (String word : words) {
+			for (java.util.Map.Entry<String, Object> entry : demographics.entrySet()) {
+				String key = entry.getKey() == null ? "" : entry.getKey().toLowerCase();
+				if (key.contains(word) && !excluded(key)) {
+					String value = text(entry.getValue());
+					if (!value.isEmpty()) {
+						return value;
+					}
+				}
+			}
+		}
+		return "";
+	}
+
+	/**
+	 * Applicant name: the configured fields, else whatever looks like a first name + last name, else a
+	 * full name field (the ids of the identity schema differ from one deployment to the other).
+	 */
+	public static String applicantName(java.util.Map<String, Object> demographics, String[] configured) {
+		String name = join(demographics, configured, true);
+		if (!name.isEmpty()) {
+			return name;
+		}
+		String first = find(demographics, "firstname", "givenname", "forename", "prenom", "first");
+		String last = find(demographics, "lastname", "surname", "familyname", "last", "nom");
+		name = (first + " " + last).trim();
+		if (!name.isEmpty() && !first.equals(last)) {
+			return name;
+		}
+		return find(demographics, "fullname", "name");
+	}
+
+	/** Phone number: the configured fields, else a field whose id says phone / mobile / tel. */
+	public static String applicantPhone(java.util.Map<String, Object> demographics) {
+		String phone = join(demographics, phoneFields(), false);
+		return phone.isEmpty() ? find(demographics, "phone", "mobile", "gsm", "tel", "cell") : phone;
+	}
+
 	public static String[] phoneFields() {
 		return CeinSettings.getString(PHONE_FIELDS, DEFAULT_PHONE_FIELDS).split("\\s*,\\s*");
 	}
@@ -62,7 +114,7 @@ public final class CeinReceipt {
 		html.append("<html><head><meta charset=\"UTF-8\"><style>")
 				.append("body{font-family:Arial,Helvetica,sans-serif;color:#000;margin:0;padding:10px 12px;text-align:center;}")
 				.append(".qr{display:block;margin:4px auto 10px auto;width:140px;height:140px;}")
-				.append(".row{padding:6px 0;border-top:1px dotted #000;text-align:").append(rtl ? "right" : "left").append(";}")
+				.append(".row{padding:6px 0;border-top:1px dotted #000;text-align:center;}")
 				.append(".label{font-size:.78em;color:#222;margin-bottom:2px;}")
 				.append(".value{font-size:1.1em;font-weight:bold;word-wrap:break-word;overflow-wrap:break-word;}")
 				.append(".rid{font-size:1.2em;letter-spacing:.5px;}")

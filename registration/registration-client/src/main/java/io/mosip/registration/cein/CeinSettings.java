@@ -20,6 +20,7 @@ public final class CeinSettings {
 	public static final String SKIP_ONBOARDING_NON_DEFAULT = "mosip.registration.cein.skip-onboarding-for-non-default-users";
 
 	/** Enables the "Parcourir" (load from disk) button of the document scan pop-up. */
+	public static final String VIRTUAL_KEYBOARD_ENABLED = "mosip.registration.cein.virtual-keyboard.enabled";
 	public static final String DOC_BROWSE_ENABLED = "mosip.registration.cein.doc-browse.enabled";
 	/** Largest file accepted by the "Parcourir" button, in kilobytes. */
 	public static final String DOC_BROWSE_MAX_SIZE_KB = "mosip.registration.cein.doc-browse.max-size-kb";
@@ -113,6 +114,11 @@ public final class CeinSettings {
 
 	public static boolean skipOnboardingForNonDefaultUsers() {
 		return getBoolean(SKIP_ONBOARDING_NON_DEFAULT, true);
+	}
+
+	/** The on-screen keyboard icon next to text fields; off by default (the operators use the keyboard). */
+	public static boolean isVirtualKeyboardEnabled() {
+		return getBoolean(VIRTUAL_KEYBOARD_ENABLED, false);
 	}
 
 	public static boolean isDocBrowseEnabled() {
