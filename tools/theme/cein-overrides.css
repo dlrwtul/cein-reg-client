@@ -667,7 +667,8 @@
 	-fx-alignment: center;
 	-fx-cursor: hand;
 }
-.ceinModality:hover { -fx-background-color: -cein-green-light; -fx-border-color: -cein-green; }
+.modalityButtons, .ceinModality { -fx-text-fill: -cein-ink; }
+.ceinModality:hover { -fx-text-fill: -cein-ink; -fx-background-color: -cein-green-light; -fx-border-color: -cein-green; }
 .ceinModality:focused { -fx-background-insets: 0; }
 .ceinModality:pressed { -fx-background-color: -cein-green-light; -fx-border-color: -cein-green-dark; }
 .ceinModalitySelected, .ceinModalitySelected:hover, .ceinModalitySelected:pressed, .ceinModalitySelected:focused {

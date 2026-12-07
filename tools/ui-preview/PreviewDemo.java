@@ -15,6 +15,7 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -254,38 +255,46 @@ final class PreviewDemo {
 		((Label) find(root, "qualityScore")).setText("72%");
 		((Label) find(root, "sdkQualityText")).setText("70%");
 
-		// modality list as built by BiometricFxControl
-		VBox list = new VBox();
-		list.getStyleClass().addAll("ceinCard", "ceinBioModalities");
-		String[][] rows = { { "FACE", "ceinBioStatusCaptured", "81", "ok" }, { "FINGERPRINT_SLAB_LEFT", "ceinBioStatusCapturedExceptions", "1", "" },
-				{ "FINGERPRINT_SLAB_RIGHT", "ceinBioStatusTodo", "", "" }, { "FINGERPRINT_SLAB_THUMBS", "ceinBioStatusTodo", "", "" },
-				{ "IRIS_DOUBLE", "ceinBioStatusTodo", "", "" }, { "EXCEPTION_PHOTO", "ceinBioStatusPhotoRequired", "", "warn" } };
+		// modality rail as built by BiometricFxControl (layout B): icon buttons with a status dot
+		VBox list = new VBox(10);
+		list.setAlignment(javafx.geometry.Pos.TOP_CENTER);
+		list.getStyleClass().add("ceinBioRail");
+		String[][] rows = { { "FINGERPRINT_SLAB_LEFT", "ok", "0" }, { "FINGERPRINT_SLAB_RIGHT", "", "1" },
+				{ "FINGERPRINT_SLAB_THUMBS", "", "2" }, { "IRIS_DOUBLE", "ok", "3" }, { "FACE", "", "4" } };
 		for (String[] row : rows) {
-			Label title = new Label(b.getString(row[0]));
-			title.getStyleClass().add("ceinModalityTitle");
-			Label status = new Label(MessageFormat.format(b.getString(row[1]), row[2].isEmpty() ? (Object) "" : (Object) Integer.valueOf(row[2])));
-			status.getStyleClass().add("ceinModalityStatus");
-			if (row[3].equals("ok")) status.getStyleClass().add("ceinModalityOk");
-			if (row[3].equals("warn")) status.getStyleClass().add("ceinModalityWarn");
 			Button button = new Button();
-			button.setGraphic(new VBox(2, title, status));
-			button.setMaxWidth(Double.MAX_VALUE);
+			button.setMinSize(56, 56);
+			button.setPrefSize(56, 56);
+			button.setMaxSize(56, 56);
+			javafx.scene.Node icon = io.mosip.registration.cein.CeinBioIcons.icon(Integer.parseInt(row[2]));
+			icon.setScaleX(1.25);
+			icon.setScaleY(1.25);
+			StackPane badge = new StackPane(icon);
+			badge.getStyleClass().add("ceinModalityIcon");
+			javafx.scene.shape.Circle dot = new javafx.scene.shape.Circle(6);
+			dot.getStyleClass().add("ceinRailDot");
+			if (row[1].equals("ok")) dot.getStyleClass().add("ceinRailDotOk");
+			StackPane content = new StackPane(badge, dot);
+			StackPane.setAlignment(dot, javafx.geometry.Pos.TOP_RIGHT);
+			StackPane.setMargin(dot, new Insets(7, 7, 0, 0));
+			button.setGraphic(content);
+			button.setContentDisplay(javafx.scene.control.ContentDisplay.GRAPHIC_ONLY);
 			button.getStyleClass().addAll("modalityButtons", "ceinModality");
 			if (row[0].equals("FINGERPRINT_SLAB_LEFT")) button.getStyleClass().add("ceinModalitySelected");
-			HBox h = new HBox(button);
-			HBox.setHgrow(button, Priority.ALWAYS);
-			list.getChildren().add(h);
+			list.getChildren().add(new HBox(button));
 		}
-		Label note = new Label(b.getString("ceinBioModalitiesNote"));
-		note.setWrapText(true);
-		note.getStyleClass().add("ceinBioModalitiesNote");
-		list.getChildren().add(note);
+		Label count = new Label("2/5");
+		count.getStyleClass().add("ceinBioRailCount");
+		list.getChildren().add(count);
+		// the exceptions pane lives in a modal (moved there by the controller)
+		javafx.scene.Node exc = find(root, "ceinBioExceptions");
+		if (exc != null && exc.getParent() instanceof Pane) ((Pane) exc.getParent()).getChildren().remove(exc);
 
 		GridPane field = new GridPane();
 		field.setHgap(20);
 		field.setPadding(new Insets(24, 32, 24, 32));
 		field.setStyle("-fx-background-color: #F4F6F5;");
-		ColumnConstraints c1 = new ColumnConstraints(220, 260, 280);
+		ColumnConstraints c1 = new ColumnConstraints(64, 64, 64);
 		ColumnConstraints c2 = new ColumnConstraints();
 		c2.setHgrow(Priority.ALWAYS);
 		field.getColumnConstraints().addAll(c1, c2);
