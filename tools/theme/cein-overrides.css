@@ -655,37 +655,37 @@
 	-fx-text-fill: -cein-ink;
 	-fx-padding: 0;
 }
-/* modality list: one row per modality with its status */
-.ceinBioModalities { -fx-padding: 0; -fx-spacing: 0; }
+/* modality rail (layout B): icon buttons with a status dot */
+.ceinBioRail { -fx-padding: 0; -fx-spacing: 10; }
 .modalityButtons, .ceinModality {
 	-fx-background-color: white;
-	-fx-background-radius: 0;
-	-fx-border-color: transparent transparent -cein-line-soft transparent;
-	-fx-border-width: 0 0 1 0;
-	-fx-border-radius: 0;
-	-fx-padding: 14 18 14 18;
-	-fx-alignment: center-left;
+	-fx-background-radius: 16;
+	-fx-border-color: -cein-border;
+	-fx-border-width: 1;
+	-fx-border-radius: 16;
+	-fx-padding: 0;
+	-fx-alignment: center;
 	-fx-cursor: hand;
-	-fx-min-height: 0;
 }
-.ceinModality:hover { -fx-background-color: #F8FAF9; }
+.ceinModality:hover { -fx-background-color: -cein-green-light; -fx-border-color: -cein-green; }
 .ceinModality:focused { -fx-background-insets: 0; }
-.ceinModalitySelected {
-	-fx-background-color: #F4F9F6;
-	-fx-border-color: transparent transparent -cein-line-soft -cein-green;
-	-fx-border-width: 0 0 1 3;
-	-fx-padding: 14 18 14 15;
+.ceinModality:pressed { -fx-background-color: -cein-green-light; -fx-border-color: -cein-green-dark; }
+.ceinModalitySelected, .ceinModalitySelected:hover, .ceinModalitySelected:pressed, .ceinModalitySelected:focused {
+	-fx-background-color: -cein-green;
+	-fx-border-color: -cein-green;
 }
-.ceinModalitySelected:hover { -fx-background-color: #F4F9F6; }
+.ceinModalitySelected:hover { -fx-background-color: -cein-green-hover; -fx-border-color: -cein-green-hover; }
 .ceinModalityTitle { -fx-font-family: 'Inter SemiBold'; -fx-font-size: 15px; -fx-text-fill: -cein-ink; }
 .ceinModalityStatus { -fx-font-size: 13px; -fx-text-fill: -cein-muted; }
 .ceinModalityOk { -fx-text-fill: -cein-green-dark; }
 .ceinModalityWarn { -fx-text-fill: -cein-warning; }
-.ceinBioModalitiesNote {
-	-fx-font-size: 12px;
-	-fx-text-fill: -cein-muted;
-	-fx-padding: 14 18 14 18;
-}
+.ceinRailDot { -fx-fill: -cein-border; -fx-stroke: white; -fx-stroke-width: 2; }
+.ceinRailDotOk { -fx-fill: -cein-green; }
+.ceinRailDotWarn { -fx-fill: -cein-warning; }
+.ceinModalitySelected .ceinRailDot { -fx-stroke: -cein-green; }
+.ceinModalitySelected:hover .ceinRailDot { -fx-stroke: -cein-green-hover; }
+.ceinModalitySelected .ceinRailDotOk { -fx-fill: white; }
+.ceinBioRailCount { -fx-font-size: 12px; -fx-text-fill: -cein-muted; -fx-padding: 2 0 0 0; }
 /* capture panel */
 .ceinBioCapture { -fx-background-color: transparent; }
 .ceinBioCard { -fx-padding: 18 22 18 22; }
@@ -1423,7 +1423,29 @@
 .ceinBioStage { -fx-padding: 8; }
 .ceinBioWhite { -fx-background-color: white; -fx-background-radius: 8; }
 .ceinModalBody .ceinBioStage { -fx-padding: 22; }
-.ceinModalityIcon { -fx-min-width: 40; -fx-min-height: 40; -fx-max-width: 40; -fx-max-height: 40; -fx-background-color: -cein-green-light; -fx-background-radius: 10; }
+.ceinModalityIcon { -fx-min-width: 30; -fx-min-height: 30; -fx-max-width: 30; -fx-max-height: 30; -fx-background-color: transparent; }
 .ceinBioIconShape { -fx-fill: -cein-green-dark; }
-.ceinModalitySelected .ceinModalityIcon { -fx-background-color: -cein-green; }
+.ceinModalitySelected .ceinModalityIcon { -fx-min-width: 30; -fx-min-height: 30; -fx-max-width: 30; -fx-max-height: 30; -fx-background-color: transparent; }
 .ceinModalitySelected .ceinBioIconShape { -fx-fill: white; }
+
+/* ---- biometric capture, layout B ---- */
+.ceinBioCaption { -fx-font-family: 'Inter Medium'; -fx-font-size: 12px; -fx-text-fill: -cein-muted; }
+.ceinBioPill {
+	-fx-background-color: rgba(255,255,255,0.94);
+	-fx-border-color: -cein-border; -fx-border-radius: 16; -fx-background-radius: 16;
+	-fx-padding: 6 14 6 14; -fx-font-size: 13px; -fx-text-fill: -cein-ink-2;
+}
+.ceinLinkBtn {
+	-fx-background-color: transparent; -fx-border-color: transparent;
+	-fx-text-fill: -cein-green-dark; -fx-font-family: 'Inter SemiBold'; -fx-font-size: 13px;
+	-fx-padding: 6 10 6 10; -fx-background-radius: 8; -fx-border-radius: 8; -fx-cursor: hand;
+}
+.ceinLinkBtn .ceinIconStroke { -fx-stroke: -cein-green-dark; }
+.ceinLinkBtn:hover, .ceinLinkBtn:pressed { -fx-background-color: -cein-green-light; -fx-text-fill: -cein-green-dark; }
+.ceinLinkBtn.ceinBioExceptionsActive { -fx-text-fill: -cein-error; -fx-background-color: #FDF4F3; -fx-border-color: -cein-error-border; }
+.ceinLinkBtn.ceinBioExceptionsActive .ceinIconStroke { -fx-stroke: -cein-error; }
+.ceinBioExceptionsBtn { -fx-min-height: 0; }
+.ceinBioStage { -fx-padding: 8; }
+.ceinBioQualityValue { -fx-font-size: 32px; }
+.ceinBioTech > .title { -fx-padding: 8 14 8 14; }
+.ceinBioTech > .title > .text { -fx-font-size: 13px; }

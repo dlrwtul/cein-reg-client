@@ -156,13 +156,13 @@ public class BiometricFxControl extends FxControl {
 			default:
 				modalityListingNode = new VBox();
 				modalityListingNode.setId(uiFieldDTO.getId()+"_listing");
-				modalityListingNode.getStyleClass().addAll("ceinCard", "ceinBioModalities");
+				modalityListingNode.getStyleClass().addAll("ceinBioRail");
+				((VBox)modalityListingNode).setAlignment(javafx.geometry.Pos.TOP_CENTER);
 				((VBox)modalityListingNode).getChildren().addAll(modalityList);
-				Label modalitiesNote = new Label(ApplicationContext.getInstance().getBundle(ApplicationContext.applicationLanguage(),
-						RegistrationConstants.LABELS).getString("ceinBioModalitiesNote"));
-				modalitiesNote.setWrapText(true);
-				modalitiesNote.getStyleClass().add("ceinBioModalitiesNote");
-				((VBox)modalityListingNode).getChildren().add(modalitiesNote);
+				railCount = new Label();
+				railCount.getStyleClass().add("ceinBioRailCount");
+				updateRailCount();
+				((VBox)modalityListingNode).getChildren().add(railCount);
 				gridPane.add(modalityListingNode,0,1);
 				GridPane.setValignment(modalityListingNode, VPos.TOP);
 				Parent captureDetails = null;
@@ -192,6 +192,13 @@ public class BiometricFxControl extends FxControl {
 		return this.uiFieldDTO.getFieldLayout() == null ? "default" : this.uiFieldDTO.getFieldLayout();
 	}
 
+	/** SamaID: width of the modality rail (icon buttons). */
+	private static final double RAIL_WIDTH = 64;
+	private static final double RAIL_BUTTON = 56;
+
+	private Label railCount;
+	private final Map<Modality, Label> railStatus = new java.util.LinkedHashMap<>();
+
 	private GridPane createGridPane() {
 		// SamaID: fixed modality column on the left, capture panel takes the remaining width
 		GridPane gridPane = new GridPane();
@@ -204,9 +211,9 @@ public class BiometricFxControl extends FxControl {
 		gridPane.getRowConstraints().addAll(topRowConstraints, midRowConstraints);
 
 		ColumnConstraints columnConstraint1 = new ColumnConstraints();
-		columnConstraint1.setMinWidth(220);
-		columnConstraint1.setPrefWidth(260);
-		columnConstraint1.setMaxWidth(280);
+		columnConstraint1.setMinWidth(RAIL_WIDTH);
+		columnConstraint1.setPrefWidth(RAIL_WIDTH);
+		columnConstraint1.setMaxWidth(RAIL_WIDTH);
 		ColumnConstraints columnConstraint2 = new ColumnConstraints();
 		columnConstraint2.setHgrow(Priority.ALWAYS);
 		ColumnConstraints columnConstraint3 = new ColumnConstraints();
@@ -217,6 +224,7 @@ public class BiometricFxControl extends FxControl {
 
 	private List<HBox> getModalityButtons() {
 		this.currentModality = null;
+		railStatus.clear();
 		List<HBox> modalityList = new ArrayList<>();
 		List<String> requiredBioAttributes = requiredFieldValidator.getRequiredBioAttributes(this.uiFieldDTO, getRegistrationDTo());
 		//if(!requiredBioAttributes.isEmpty()) {
@@ -246,6 +254,7 @@ public class BiometricFxControl extends FxControl {
 			if(!modalityList.isEmpty())
 				createExceptionPhoto(modalityList);
 		//}
+		updateRailCount();
 		return modalityList;
 	}
 
@@ -258,26 +267,34 @@ public class BiometricFxControl extends FxControl {
 	}
 
 	private Button addModalityButton(Modality modality) {
-		// SamaID (design "Biometrie"): one row per modality, its name and its capture status
+		// SamaID (design "Biometrie", layout B): icon button with a status dot; name and status in the tooltip
 		Button button = new Button();
 		button.setId(uiFieldDTO.getId()+ modality+"Button");
-		button.setMaxWidth(Double.MAX_VALUE);
 		button.setMnemonicParsing(false);
+		button.setMinSize(RAIL_BUTTON, RAIL_BUTTON);
+		button.setPrefSize(RAIL_BUTTON, RAIL_BUTTON);
+		button.setMaxSize(RAIL_BUTTON, RAIL_BUTTON);
 
 		Label title = new Label(ApplicationContext.getInstance().getBundle(ApplicationContext.applicationLanguage(),
 				RegistrationConstants.LABELS).getString(modality.name()));
-		title.getStyleClass().add("ceinModalityTitle");
 		Label status = new Label();
-		status.getStyleClass().add("ceinModalityStatus");
-		VBox texts = new VBox(2, title, status);
-		HBox content = new HBox(14, modalityIcon(modality), texts);
-		content.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+		javafx.scene.shape.Circle dot = new javafx.scene.shape.Circle(6);
+		dot.getStyleClass().add("ceinRailDot");
+		dot.setMouseTransparent(true);
+		javafx.scene.layout.StackPane content = new javafx.scene.layout.StackPane(modalityIcon(modality), dot);
+		javafx.scene.layout.StackPane.setAlignment(dot, javafx.geometry.Pos.TOP_RIGHT);
+		javafx.scene.layout.StackPane.setMargin(dot, new Insets(7, 7, 0, 0));
 		content.setMouseTransparent(true);
 		button.setGraphic(content);
+		button.setContentDisplay(javafx.scene.control.ContentDisplay.GRAPHIC_ONLY);
+		button.getProperties().put("ceinStatus", status);
+		button.getProperties().put("ceinDot", dot);
+		button.getProperties().put("ceinTitle", title.getText());
 
 		button.getStyleClass().addAll(RegistrationConstants.MODALITY_BUTTONS, "ceinModality");
 		Tooltip tooltip = new Tooltip(title.getText());
 		tooltip.getStyleClass().add(RegistrationConstants.TOOLTIP_STYLE);
+		tooltip.setShowDelay(javafx.util.Duration.millis(150));
 		button.setTooltip(tooltip);
 		button.setOnAction(getModalityActionHandler(this, modality));
 		return button;
@@ -303,10 +320,11 @@ public class BiometricFxControl extends FxControl {
 			which = io.mosip.registration.cein.CeinBioIcons.FACE;
 		}
 		Node icon = io.mosip.registration.cein.CeinBioIcons.icon(which);
-		icon.setScaleX(1.2);
-		icon.setScaleY(1.2);
+		icon.setScaleX(1.25);
+		icon.setScaleY(1.25);
 		javafx.scene.layout.StackPane badge = new javafx.scene.layout.StackPane(icon);
 		badge.getStyleClass().add("ceinModalityIcon");
+		badge.setMouseTransparent(true);
 		return badge;
 	}
 
@@ -409,6 +427,10 @@ public class BiometricFxControl extends FxControl {
 			if(listingNode instanceof VBox) {
 				((VBox)listingNode).getChildren().clear();
 				((VBox)listingNode).getChildren().addAll(modalityButtons);
+				if (railCount != null) {
+					((VBox)listingNode).getChildren().add(railCount);
+					updateRailCount();
+				}
 			}
 
 			this.node.setVisible(true);
@@ -524,11 +546,45 @@ public class BiometricFxControl extends FxControl {
 		if (pane.getChildren().size() > 1) {
 			pane.getChildren().remove(1);
 		}
-		if (pane.getChildren().isEmpty() || !(pane.getChildren().get(0) instanceof Button)
-				|| !(((Button) pane.getChildren().get(0)).getGraphic() instanceof VBox)) {
+		if (pane.getChildren().isEmpty() || !(pane.getChildren().get(0) instanceof Button)) {
 			return;
 		}
-		Label status = (Label) ((VBox) ((Button) pane.getChildren().get(0)).getGraphic()).getChildren().get(1);
+		Button button = (Button) pane.getChildren().get(0);
+		Label status = (Label) button.getProperties().get("ceinStatus");
+		if (status == null) {
+			return;
+		}
+		fillStatus(status, modality);
+		if (modality != Modality.EXCEPTION_PHOTO) {
+			railStatus.put(modality, status);
+		}
+		// dot + tooltip follow the status
+		javafx.scene.shape.Shape dot = (javafx.scene.shape.Shape) button.getProperties().get("ceinDot");
+		if (dot != null) {
+			dot.getStyleClass().removeAll("ceinRailDotOk", "ceinRailDotWarn");
+			if (status.getStyleClass().contains("ceinModalityOk")) {
+				dot.getStyleClass().add("ceinRailDotOk");
+			} else if (status.getStyleClass().contains("ceinModalityWarn")) {
+				dot.getStyleClass().add("ceinRailDotWarn");
+			}
+		}
+		if (button.getTooltip() != null) {
+			button.getTooltip().setText(button.getProperties().get("ceinTitle") + "\n" + status.getText());
+		}
+		updateRailCount();
+	}
+
+	/** SamaID: "captured / total" under the modality rail (the exception photo is not counted). */
+	private void updateRailCount() {
+		if (railCount == null) {
+			return;
+		}
+		long done = railStatus.entrySet().stream().filter(e -> e.getValue().getStyleClass().contains("ceinModalityOk")
+				|| isAllExceptions(e.getKey())).count();
+		railCount.setText(done + "/" + railStatus.size());
+	}
+
+	private void fillStatus(Label status, Modality modality) {
 		status.getStyleClass().removeAll("ceinModalityOk", "ceinModalityWarn");
 		java.util.ResourceBundle labels = ApplicationContext.getInstance().getBundle(ApplicationContext.applicationLanguage(),
 				RegistrationConstants.LABELS);
@@ -547,6 +603,9 @@ public class BiometricFxControl extends FxControl {
 		if (exceptions > 0) {
 			status.setText(java.text.MessageFormat.format(labels.getString(isCaptured ? "ceinBioStatusCapturedExceptions"
 					: "ceinBioStatusExceptions"), exceptions));
+			if (isCaptured) {
+				status.getStyleClass().add("ceinModalityOk");
+			}
 			return;
 		}
 		if (isCaptured) {

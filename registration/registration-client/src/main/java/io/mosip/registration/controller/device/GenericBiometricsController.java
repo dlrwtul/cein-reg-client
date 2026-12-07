@@ -193,6 +193,8 @@ public class GenericBiometricsController extends BaseController {
 
 	@FXML
 	private Button ceinBioExceptionsBtn;
+	@FXML
+	private javafx.scene.control.TitledPane ceinBioTech;
 	private int ceinMaxAttempts;
 
 	private ResourceBundle applicationLabelBundle;
@@ -257,6 +259,20 @@ public class GenericBiometricsController extends BaseController {
 				RegistrationConstants.LABELS);
 		setImage(scanImageView	, RegistrationConstants.SCAN_IMG);
 		setImage(closeButtonImageView	, RegistrationConstants.CLOSE_IMG);
+		if (ceinBioInstruction != null) {
+			// the instruction is a pill on the stage: no text, no pill
+			ceinBioInstruction.visibleProperty().bind(ceinBioInstruction.textProperty().isNotEmpty());
+			ceinBioInstruction.managedProperty().bind(ceinBioInstruction.textProperty().isNotEmpty());
+		}
+		if (photoAlert != null) {
+			photoAlert.visibleProperty().bind(photoAlert.textProperty().isNotEmpty());
+			photoAlert.managedProperty().bind(photoAlert.textProperty().isNotEmpty());
+		}
+		if (ceinBioTech != null && thresholdBox != null) {
+			// device / SDK scores: the disclosure exists only when the SDK quality check is enabled
+			ceinBioTech.visibleProperty().bind(thresholdBox.visibleProperty());
+			ceinBioTech.managedProperty().bind(thresholdBox.visibleProperty());
+		}
 		if (ceinBioExceptions != null && checkBoxPane != null) {
 			// SamaID: the exceptions block is shown only for modalities that have an exception pane
 			final javafx.scene.layout.VBox exceptionsBlock = ceinBioExceptions;

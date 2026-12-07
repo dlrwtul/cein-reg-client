@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
@@ -44,149 +47,161 @@
             <ColumnConstraints hgrow="ALWAYS" />
           </columnConstraints>
           <children>
-          <VBox spacing="20.0" styleClass="ceinCard, ceinBioCard">
-          <children>
-            <HBox alignment="CENTER_LEFT" spacing="16.0">
-              <children>
-                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
-                  <children>
-                    <Label fx:id="biometricType" styleClass="biometricTypeLabel, ceinBioTitle" />
-                    <Label fx:id="ceinBioInstruction" styleClass="ceinBioInstruction" wrapText="true" />
-                  </children>
-                </VBox>
-                <Button fx:id="scanBtn" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" onAction="#scan" styleClass="onboardScanBtn, ceinBioScan" text="%scan">
-                  <graphic>
-                    <StackPane>
-                      <children>
-                        <ImageView fx:id="scanImageView" fitHeight="1.0" fitWidth="1.0" managed="false" pickOnBounds="true" preserveRatio="true" visible="false" />
-                        <SVGPath content="M12 11v2.5c0 3-1 5.5-2.5 7.5M8 5.6A7 7 0 0 1 19 11v2M5 9a7 7 0 0 0-.4 2.3v2M15.5 13c0 3-.6 5.5-1.8 7.6M8.6 11a3.5 3.5 0 0 1 6.9 0" styleClass="ceinIconStroke, ceinIconOnPrimary" />
-                      </children>
-                    </StackPane>
-                  </graphic>
-                </Button>
-              </children>
-            </HBox>
+          <VBox spacing="14.0" styleClass="ceinCard, ceinBioCard">
+            <children>
+              <!-- header: modality name (once) + exceptions link -->
+              <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <children>
+                  <Label fx:id="biometricType" styleClass="biometricTypeLabel, ceinBioTitle" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                  <Button fx:id="ceinBioExceptionsBtn" graphicTextGap="8.0" managed="${ceinBioExceptionsBtn.visible}" mnemonicParsing="false" onAction="#showExceptions" styleClass="ceinLinkBtn, ceinBioExceptionsBtn" text="%ceinExceptionsButton">
+                    <graphic>
+                      <SVGPath content="M12 8v5M12 16.5v.01M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20.4h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" styleClass="ceinIconStroke" />
+                    </graphic>
+                  </Button>
+                </children>
+              </HBox>
+              <Label fx:id="photoAlert" managed="${photoAlert.visible}" maxWidth="Infinity" styleClass="photoAlert" wrapText="true" />
 
-            <GridPane hgap="24.0">
-              <columnConstraints>
-                <ColumnConstraints hgrow="ALWAYS" minWidth="280.0" percentWidth="50.0" />
-                <ColumnConstraints hgrow="ALWAYS" minWidth="280.0" percentWidth="50.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints valignment="TOP" />
-              </rowConstraints>
-              <children>
+              <!-- stage: captured image, the instruction sits on it as a pill -->
+              <StackPane>
+                <children>
+                  <GridPane fx:id="biometricBox" alignment="CENTER" minHeight="320.0" styleClass="ceinBioStage">
+                    <columnConstraints>
+                      <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints valignment="CENTER" vgrow="ALWAYS" />
+                    </rowConstraints>
+                    <children>
+                      <GridPane fx:id="biometricPane" maxHeight="Infinity" maxWidth="Infinity" minHeight="0.0" minWidth="0.0" prefHeight="0.0" prefWidth="0.0" styleClass="biometricPaneSelected, ceinBioWhite">
+                        <columnConstraints>
+                          <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" />
+                        </columnConstraints>
+                        <rowConstraints>
+                          <RowConstraints valignment="CENTER" vgrow="ALWAYS" />
+                        </rowConstraints>
+                        <children>
+                          <ImageView fx:id="biometricImage" fitHeight="${biometricPane.height - 12}" fitWidth="${biometricPane.width - 12}" pickOnBounds="true" preserveRatio="true" />
+                        </children>
+                      </GridPane>
+                    </children>
+                  </GridPane>
+                  <Label fx:id="ceinBioInstruction" maxWidth="-Infinity" mouseTransparent="true" styleClass="ceinBioInstruction, ceinBioPill" wrapText="true" StackPane.alignment="TOP_LEFT">
+                    <StackPane.margin><Insets bottom="0.0" left="22.0" right="22.0" top="22.0" /></StackPane.margin>
+                  </Label>
+                </children>
+              </StackPane>
 
-                <!-- captured image -->
-                <GridPane fx:id="biometricBox" alignment="CENTER" minHeight="320.0" styleClass="ceinBioStage">
-                  <columnConstraints>
-                    <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" />
-                  </columnConstraints>
-                  <rowConstraints>
-                    <RowConstraints valignment="CENTER" vgrow="ALWAYS" />
-                  </rowConstraints>
-                  <children>
-                    <GridPane fx:id="biometricPane" maxHeight="Infinity" maxWidth="Infinity" minHeight="0.0" minWidth="0.0" prefHeight="0.0" prefWidth="0.0" styleClass="biometricPaneSelected, ceinBioWhite">
-                      <columnConstraints>
-                        <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" />
-                      </columnConstraints>
-                      <rowConstraints>
-                        <RowConstraints valignment="CENTER" vgrow="ALWAYS" />
-                      </rowConstraints>
-                      <children>
-                        <ImageView fx:id="biometricImage" fitHeight="${biometricPane.height - 12}" fitWidth="${biometricPane.width - 12}" pickOnBounds="true" preserveRatio="true" />
-                      </children>
-                    </GridPane>
-                  </children>
-                </GridPane>
+              <!-- result bar: quality + threshold, attempts, Scan -->
+              <HBox alignment="CENTER" spacing="22.0">
+                <children>
+                  <GridPane fx:id="retryBox" hgap="22.0" managed="${retryBox.visible}" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <columnConstraints>
+                      <ColumnConstraints minWidth="200.0" />
+                      <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" />
+                      <ColumnConstraints />
+                    </columnConstraints>
+                    <children>
+                      <VBox spacing="2.0">
+                        <children>
+                          <Label fx:id="ceinBioQualityTitle" styleClass="ceinBioCaption" text="%quality" />
+                          <HBox alignment="BASELINE_LEFT" spacing="10.0">
+                            <children>
+                              <Label fx:id="qualityText" minWidth="-Infinity" styleClass="ceinBioQualityValue" />
+                              <Label fx:id="ceinBioVerdict" minWidth="-Infinity" styleClass="ceinBioVerdict" />
+                            </children>
+                          </HBox>
+                        </children>
+                      </VBox>
 
-                <VBox spacing="22.0" GridPane.columnIndex="1">
-                  <children>
-                    <!-- quality and attempts -->
-                    <GridPane fx:id="retryBox">
-                      <columnConstraints>
-                        <ColumnConstraints hgrow="ALWAYS" />
-                      </columnConstraints>
-                      <children>
-                        <GridPane fx:id="parentProgressPane" vgap="10.0">
-                          <columnConstraints>
-                            <ColumnConstraints hgrow="ALWAYS" />
-                            <ColumnConstraints halignment="RIGHT" />
-                          </columnConstraints>
-                          <children>
-                            <Label fx:id="ceinBioQualityTitle" styleClass="ceinFieldLabel" text="%quality" />
-                            <Label fx:id="qualityText" styleClass="ceinBioQualityValue" GridPane.columnIndex="1" />
+                      <GridPane fx:id="parentProgressPane" vgap="6.0" GridPane.columnIndex="1" GridPane.valignment="BOTTOM">
+                        <columnConstraints>
+                          <ColumnConstraints hgrow="ALWAYS" />
+                        </columnConstraints>
+                        <children>
+                          <StackPane>
+                            <children>
+                              <ProgressBar fx:id="bioProgress" maxWidth="Infinity" progress="0.0" styleClass="ceinBioProgress" />
+                              <GridPane mouseTransparent="true">
+                                <columnConstraints>
+                                  <ColumnConstraints fx:id="thresholdPane1" percentWidth="60.0" />
+                                  <ColumnConstraints fx:id="thresholdPane2" percentWidth="40.0" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                  <RowConstraints vgrow="ALWAYS" />
+                                </rowConstraints>
+                                <children>
+                                  <AnchorPane fx:id="thresholdBar" minHeight="18.0" />
+                                </children>
+                              </GridPane>
+                            </children>
+                          </StackPane>
+                          <Label fx:id="thresholdLabel" styleClass="ceinBioCaption" text="%threshold" GridPane.rowIndex="1" />
+                        </children>
+                      </GridPane>
 
-                            <StackPane GridPane.columnSpan="2" GridPane.rowIndex="1">
-                              <children>
-                                <ProgressBar fx:id="bioProgress" maxWidth="Infinity" progress="0.0" styleClass="ceinBioProgress" />
-                                <GridPane mouseTransparent="true">
-                                  <columnConstraints>
-                                    <ColumnConstraints fx:id="thresholdPane1" percentWidth="60.0" />
-                                    <ColumnConstraints fx:id="thresholdPane2" percentWidth="40.0" />
-                                  </columnConstraints>
-                                  <rowConstraints>
-                                    <RowConstraints vgrow="ALWAYS" />
-                                  </rowConstraints>
-                                  <children>
-                                    <AnchorPane fx:id="thresholdBar" minHeight="18.0" />
-                                  </children>
-                                </GridPane>
-                              </children>
-                            </StackPane>
+                      <VBox fx:id="ceinBioAttemptsBlock" spacing="6.0" styleClass="ceinBioAttemptsBlock" GridPane.columnIndex="2">
+                        <children>
+                          <Label fx:id="ceinBioAttemptsTitle" styleClass="attemptsLabel, ceinBioCaption" text="%attempts">
+                            <tooltip><Tooltip text="%ceinAttemptsHint" /></tooltip>
+                          </Label>
+                          <HBox fx:id="bioRetryBox" spacing="8.0" styleClass="ceinBioAttempts" />
+                        </children>
+                      </VBox>
+                    </children>
+                  </GridPane>
+                  <Button fx:id="scanBtn" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" onAction="#scan" styleClass="onboardScanBtn, ceinBioScan" text="%scan">
+                    <graphic>
+                      <StackPane>
+                        <children>
+                          <ImageView fx:id="scanImageView" fitHeight="1.0" fitWidth="1.0" managed="false" pickOnBounds="true" preserveRatio="true" visible="false" />
+                          <SVGPath content="M12 11v2.5c0 3-1 5.5-2.5 7.5M8 5.6A7 7 0 0 1 19 11v2M5 9a7 7 0 0 0-.4 2.3v2M15.5 13c0 3-.6 5.5-1.8 7.6M8.6 11a3.5 3.5 0 0 1 6.9 0" styleClass="ceinIconStroke, ceinIconOnPrimary" />
+                        </children>
+                      </StackPane>
+                    </graphic>
+                  </Button>
+                </children>
+              </HBox>
 
-                            <Label fx:id="thresholdLabel" styleClass="ceinMuted" text="%threshold" GridPane.rowIndex="2" />
-                            <Label fx:id="ceinBioVerdict" styleClass="ceinBioVerdict" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+              <!-- device (MDS) / SDK scores and capture time, behind a disclosure -->
+              <TitledPane fx:id="ceinBioTech" animated="false" expanded="false" styleClass="ceinAccordion, ceinBioTech" text="%ceinBioTech">
+                <content>
+                  <VBox spacing="8.0">
+                    <children>
+                      <GridPane fx:id="thresholdBox" hgap="12.0" managed="${thresholdBox.visible}" styleClass="ceinBioScores" vgap="6.0">
+                        <columnConstraints>
+                          <ColumnConstraints />
+                          <ColumnConstraints hgrow="ALWAYS" />
+                          <ColumnConstraints />
+                          <ColumnConstraints hgrow="ALWAYS" />
+                        </columnConstraints>
+                        <children>
+                          <Label styleClass="mdsQualityLabel, ceinBioMeasureLabel" text="%mdsQuality" />
+                          <Label fx:id="qualityScore" styleClass="ceinBioScoreValue" GridPane.columnIndex="1" />
+                          <Label styleClass="sdkQualityLabel, ceinBioMeasureLabel" text="%sdkQuality" GridPane.columnIndex="2" />
+                          <Label fx:id="sdkQualityText" styleClass="sdkQualityText, ceinBioScoreValue" GridPane.columnIndex="3" />
+                        </children>
+                      </GridPane>
+                      <Label fx:id="captureTimeValue" styleClass="qualityBoxLabel, ceinMuted" text="" />
+                    </children>
+                  </VBox>
+                </content>
+              </TitledPane>
 
-                            <VBox spacing="10.0" styleClass="ceinBioAttemptsBlock" GridPane.columnSpan="2" GridPane.rowIndex="3">
-                              <children>
-                                <Label fx:id="ceinBioAttemptsTitle" styleClass="attemptsLabel, ceinFieldLabel" text="%attempts" />
-                                <HBox fx:id="bioRetryBox" spacing="8.0" styleClass="ceinBioAttempts" />
-                                <Label styleClass="ceinBioHint" text="%ceinAttemptsHint" wrapText="true" />
-                              </children>
-                            </VBox>
-                          </children>
-                        </GridPane>
-                      </children>
-                    </GridPane>
-
-                    <!-- exceptions (missing / injured fingers, eyes) -->
-                    <VBox fx:id="ceinBioExceptions" managed="${ceinBioExceptions.visible}" spacing="8.0">
-                      <children>
-                        <GridPane fx:id="checkBoxPane">
-                          <columnConstraints>
-                            <ColumnConstraints halignment="LEFT" hgrow="ALWAYS" />
-                          </columnConstraints>
-                          <rowConstraints>
-                            <RowConstraints valignment="TOP" />
-                          </rowConstraints>
-                        </GridPane>
-                        <Label styleClass="ceinBioHint" text="%ceinExceptionsHint" wrapText="true" />
-                      </children>
-                    </VBox>
-                    <Label fx:id="photoAlert" maxWidth="Infinity" styleClass="photoAlert" wrapText="true" />
-
-                    <!-- device (MDS) and SDK scores, shown when the SDK quality check is enabled; capture time -->
-                    <GridPane fx:id="thresholdBox" hgap="12.0" managed="${thresholdBox.visible}" styleClass="ceinBioScores" vgap="6.0">
-                      <columnConstraints>
-                        <ColumnConstraints />
-                        <ColumnConstraints hgrow="ALWAYS" />
-                        <ColumnConstraints />
-                        <ColumnConstraints hgrow="ALWAYS" />
-                      </columnConstraints>
-                      <children>
-                        <Label styleClass="mdsQualityLabel, ceinBioMeasureLabel" text="%mdsQuality" />
-                        <Label fx:id="qualityScore" styleClass="ceinBioScoreValue" GridPane.columnIndex="1" />
-                        <Label styleClass="sdkQualityLabel, ceinBioMeasureLabel" text="%sdkQuality" GridPane.columnIndex="2" />
-                        <Label fx:id="sdkQualityText" styleClass="sdkQualityText, ceinBioScoreValue" GridPane.columnIndex="3" />
-                      </children>
-                    </GridPane>
-                    <Label fx:id="captureTimeValue" styleClass="qualityBoxLabel, ceinMuted" text="" />
-                  </children>
-                </VBox>
-              </children>
-            </GridPane>
-          </children>
+              <!-- exceptions pane (missing / injured fingers, eyes): moved into a modal by the controller -->
+              <VBox fx:id="ceinBioExceptions" managed="${ceinBioExceptions.visible}" spacing="8.0">
+                <children>
+                  <GridPane fx:id="checkBoxPane">
+                    <columnConstraints>
+                      <ColumnConstraints halignment="LEFT" hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints valignment="TOP" />
+                    </rowConstraints>
+                  </GridPane>
+                </children>
+              </VBox>
+            </children>
           </VBox>
           </children>
         </GridPane>
