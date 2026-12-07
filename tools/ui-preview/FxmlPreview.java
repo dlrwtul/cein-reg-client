@@ -87,6 +87,7 @@ public class FxmlPreview {
 					WritableImage img = scene.snapshot(null);
 					ImageIO.write(SwingFXUtils.fromFXImage(img, null), "png", new File(out, name + ".png"));
 					if (Boolean.getBoolean("preview.minTree")) dump(root, 0);
+					if (Boolean.getBoolean("preview.hover")) HoverAudit.audit(name, root);
 					stage.close();
 					System.out.println("OK   " + name + " minW=" + (int) root.minWidth(-1) + " prefW=" + (int) root.prefWidth(-1) + " minH=" + (int) root.minHeight(-1));
 				} catch (Throwable t) {

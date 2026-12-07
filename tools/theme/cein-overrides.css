@@ -1371,18 +1371,18 @@
 .button.ceinOutline:hover .text, .button.ceinOutline:pressed .text { -fx-fill: -cein-green-dark; }
 .button.ceinOutline:hover .ceinIconStroke, .button.ceinOutline:pressed .ceinIconStroke { -fx-stroke: -cein-green-dark; }
 
-.button.ceinSecondary:hover, .button.backButton:hover, .button.scanButton:hover, .button.ceinBioScan:hover,
-.button.operationalPaneDetailsSync:hover, .button.homeButton:hover, .toggle-button.ceinSecondary:hover {
+.button.ceinSecondary:hover, .button.backButton:hover, .button.scanButton:hover, 
+ .button.homeButton:hover, .toggle-button.ceinSecondary:hover {
 	-fx-background-color: -cein-bg; -fx-border-color: -cein-green; -fx-text-fill: -cein-ink;
 }
-.button.ceinSecondary:pressed, .button.backButton:pressed, .button.scanButton:pressed, .button.ceinBioScan:pressed,
-.button.operationalPaneDetailsSync:pressed, .button.homeButton:pressed, .toggle-button.ceinSecondary:pressed {
+.button.ceinSecondary:pressed, .button.backButton:pressed, .button.scanButton:pressed, 
+ .button.homeButton:pressed, .toggle-button.ceinSecondary:pressed {
 	-fx-background-color: #E3E9E6; -fx-border-color: -cein-green; -fx-text-fill: -cein-ink;
 }
-.button.ceinSecondary:hover .text, .button.backButton:hover .text, .button.scanButton:hover .text, .button.ceinBioScan:hover .text,
-.button.operationalPaneDetailsSync:hover .text, .button.homeButton:hover .text,
-.button.ceinSecondary:pressed .text, .button.backButton:pressed .text, .button.scanButton:pressed .text, .button.ceinBioScan:pressed .text,
-.button.operationalPaneDetailsSync:pressed .text, .button.homeButton:pressed .text { -fx-fill: -cein-ink; }
+.button.ceinSecondary:hover .text, .button.backButton:hover .text, .button.scanButton:hover .text, 
+ .button.homeButton:hover .text,
+.button.ceinSecondary:pressed .text, .button.backButton:pressed .text, .button.scanButton:pressed .text, 
+ .button.homeButton:pressed .text { -fx-fill: -cein-ink; }
 
 .button.ceinDanger:hover, .toggle-button.ceinDanger:hover { -fx-background-color: #FBEDEC; -fx-border-color: -cein-error; -fx-text-fill: -cein-error; }
 .button.ceinDanger:pressed, .toggle-button.ceinDanger:pressed { -fx-background-color: #F5D9D7; -fx-border-color: -cein-error; -fx-text-fill: -cein-error; }

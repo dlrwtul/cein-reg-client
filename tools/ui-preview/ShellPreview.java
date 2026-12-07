@@ -56,6 +56,7 @@ public class ShellPreview {
 					root.layout();
 				}
 				ImageIO.write(SwingFXUtils.fromFXImage(scene.snapshot(null), null), "png", new File(a[1]));
+				if (Boolean.getBoolean("preview.hover")) HoverAudit.audit(a[2] + "+shell", root);
 				System.out.println("OK " + a[2]);
 			} catch (Throwable t) {
 				t.printStackTrace();
