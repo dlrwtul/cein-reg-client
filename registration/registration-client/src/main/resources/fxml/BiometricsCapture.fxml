@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: biometric capture panel (design "Biometrie"), next to the modality list of
+<!-- SamaID: biometric capture panel (design "Biometrie"), next to the modality list of
      BiometricFxControl. Header: modality, instruction, Scan. Left: captured image. Right: quality
      against the threshold, selectable attempts, exceptions, device / SDK scores. The controller
      (GenericBiometricsController) is given by the caller; every fx:id it uses is kept. -->

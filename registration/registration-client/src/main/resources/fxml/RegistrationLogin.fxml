@@ -18,7 +18,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: login screen. Every fx:id / handler expected by LoginController is kept;
+<!-- SamaID: login screen. Every fx:id / handler expected by LoginController is kept;
      the authentication panes are stacked in the card and shown by the controller. -->
 <BorderPane id="loginScreen" styleClass="ceinLoginRoot" xmlns:fx="http://javafx.com/fxml/1"
   xmlns="http://javafx.com/javafx/11" fx:controller="io.mosip.registration.controller.auth.LoginController">

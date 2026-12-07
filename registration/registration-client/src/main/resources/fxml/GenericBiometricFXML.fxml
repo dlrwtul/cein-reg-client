@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: biometric capture window, used when the UI spec field has fieldLayout "compact"
+<!-- SamaID: biometric capture window, used when the UI spec field has fieldLayout "compact"
      (GenericBiometricsController.init). Same capture panel as BiometricsCapture.fxml (design
      "Biometrie") with a window header and a close button. -->
 <VBox styleClass="scanPage, ceinBioWindow" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"

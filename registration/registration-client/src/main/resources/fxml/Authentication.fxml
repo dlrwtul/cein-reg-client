@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: supervisor authentication popup (approval of the registrations), same design as the
+<!-- SamaID: supervisor authentication popup (approval of the registrations), same design as the
      card "Superviseur" of OperatorAuthentication.fxml. The mode (password, OTP, fingerprint, iris,
      face) follows the server configuration: EODAuthenticationController shows one of the panes.
      Every fx:id / handler of the controller is kept (the bitmap close images are hidden). -->

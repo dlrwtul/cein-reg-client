@@ -15,7 +15,7 @@
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.web.WebView?>
 
-<!-- CEIN: registration complete (design "Confirmation"). Left: confirmation, registration number,
+<!-- SamaID: registration complete (design "Confirmation"). Left: confirmation, registration number,
      applicant, next steps, Print / New registration / Back to home. Right: preview of the receipt
      (server Velocity template) at the width of the configured roll. Every fx:id / handler of
      AckReceiptController is kept. -->

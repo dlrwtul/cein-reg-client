@@ -1,6 +1,6 @@
-# CEIN Registration Client
+# SamaID Registration Client
 
-Client d'enregistrement MOSIP customisé pour la CEIN (Sénégal).
+Client d'enregistrement MOSIP customisé pour la SamaID (Sénégal).
 
 ## Base
 
@@ -106,7 +106,7 @@ d'autres langues obligatoires (par exemple `eng`), le client ne saisit que le fr
 comme c'était déjà le cas avec le JAR livré : vérifiez que le registration-processor
 accepte ces paquets.
 
-## Configuration CEIN
+## Configuration SamaID
 
 Toutes les clés se règlent dans `registration-default.properties` sur le config server.
 Elles sont synchronisées vers le poste et peuvent être surchargées localement. La valeur par
@@ -148,7 +148,7 @@ dossier `lib/` :
 
 | JAR | Contenu |
 |---|---|
-| `registration-client-1.2.0.2.jar` | Compilé depuis ce dépôt : toute la customisation CEIN |
+| `registration-client-1.2.0.2.jar` | Compilé depuis ce dépôt : toute la customisation SamaID |
 | `registration-services-1.2.0.2.jar` | JAR officiel MOSIP 1.2.0.2, classes inchangées, avec la configuration de l'environnement : `props/mosip-application.properties` et les clés de `spring.properties` |
 
 ### Configuration par environnement
@@ -161,7 +161,7 @@ config/
 ```
 
 `mosip-application.properties` porte l'hôte du serveur (`mosip.hostname`), l'URL de mise à jour
-et les réglages CEIN par défaut du poste. Ces deux fichiers sont chargés au démarrage
+et les réglages SamaID par défaut du poste. Ces deux fichiers sont chargés au démarrage
 comme valeurs par défaut ; les paramètres synchronisés depuis le serveur passent par-dessus.
 
 `environment=LOCAL` est nécessaire tant que des JAR sont remplacés à la main : en dehors de

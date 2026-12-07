@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Generate the two JARs to drop into the lib/ folder of a registration client
 # downloaded from a MOSIP 1.2.0.2 server:
-#   - registration-client-1.2.0.2.jar   : built from this repository (CEIN customisation)
+#   - registration-client-1.2.0.2.jar   : built from this repository (SamaID customisation)
 #   - registration-services-1.2.0.2.jar : official MOSIP 1.2.0.2 JAR (classes unchanged) with
 #       props/mosip-application.properties <- config/environments/<env>/mosip-application.properties
 #       spring.properties                  <- keys of config/common/spring.properties.overrides

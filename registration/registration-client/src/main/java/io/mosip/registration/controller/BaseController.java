@@ -312,7 +312,7 @@ public class BaseController {
 	 * @return the scene
 	 */
 	protected Scene getScene(Parent borderPane) {
-		// CEIN: screens shown after login are placed in the CEIN shell (collapsible side navigation)
+		// SamaID: screens shown after login are placed in the SamaID shell (collapsible side navigation)
 		Parent root = io.mosip.registration.cein.CeinShell.wrap(borderPane);
 		scene = fXComponents.getScene();
 		if (scene == null) {
@@ -327,7 +327,7 @@ public class BaseController {
 		if (!scene.getStylesheets().contains(css)) {
 			scene.getStylesheets().add(css);
 		}
-		// CEIN: the window never grows beyond the screen, whatever the minimum size of the page asks for
+		// SamaID: the window never grows beyond the screen, whatever the minimum size of the page asks for
 		try {
 			double maxWidth = 0;
 			double maxHeight = 0;
@@ -413,7 +413,7 @@ public class BaseController {
 			alertStage.initStyle(StageStyle.UNDECORATED);
 			alertStage.setScene(scene);
 			alertStage.initModality(Modality.WINDOW_MODAL);
-			// CEIN: the dialog sizes itself to its message (no fixed height)
+			// SamaID: the dialog sizes itself to its message (no fixed height)
 			if (scanPopUpViewController.getPopupStage() != null
 					&& scanPopUpViewController.getPopupStage().isShowing()) {
 				alertStage.initOwner(scanPopUpViewController.getPopupStage());
@@ -453,7 +453,7 @@ public class BaseController {
 			alertStage.setScene(scene);
 			alertStage.initModality(Modality.WINDOW_MODAL);
 
-			// CEIN: the dialog sizes itself to its message (no fixed height)
+			// SamaID: the dialog sizes itself to its message (no fixed height)
 			controller.setScanningMsg(RegistrationUIConstants.getMessageLanguageSpecific(RegistrationUIConstants.VALIDATION_MESSAGE));
 			alertTypeCheck(title, context, alertStage);
 			isValid = run.toRun();
@@ -1435,7 +1435,7 @@ public class BaseController {
 	}
 
 	public String getCssName() {
-		// CEIN: the CEIN theme is the default; mosip.registration.css.theme can still select another one
+		// SamaID: the SamaID theme is the default; mosip.registration.css.theme can still select another one
 		return cssTheme == null || cssTheme.isBlank() ? "application-cein.css" : String.format("application-%s.css", cssTheme);
 	}
 
@@ -1570,7 +1570,7 @@ public class BaseController {
 		if (imageView != null) {
 			Image image;
 			try {
-				// CEIN: fall back to images/ when the image theme does not override the icon
+				// SamaID: fall back to images/ when the image theme does not override the icon
 				image = getImage(imageName, true);
 				if (image != null) {
 
@@ -1607,7 +1607,7 @@ public class BaseController {
 
 	private Image getImage(String uri) throws RegBaseCheckedException {
 		if (getClass().getResource(uri) == null) {
-			// CEIN: missing in the image theme folder, the caller falls back to images/
+			// SamaID: missing in the image theme folder, the caller falls back to images/
 			throw new RegBaseCheckedException();
 		}
         try {
@@ -1619,7 +1619,7 @@ public class BaseController {
 	}
 
 	private String getConfiguredFolder() {
-		// CEIN: images_cein (recoloured icons) is the default image theme
+		// SamaID: images_cein (recoloured icons) is the default image theme
 		return RegistrationConstants.IMAGES.concat(imagesTheme !=null && !imagesTheme.isBlank() ? "_"+imagesTheme : "_cein");
 	}
 

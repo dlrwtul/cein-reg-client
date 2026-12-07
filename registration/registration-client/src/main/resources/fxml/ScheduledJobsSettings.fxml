@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- CEIN: scheduled jobs (design "Peripheriques", tab 2). Top bar, then the settings tabs (filled by CeinShell from the settings the
+<!-- SamaID: scheduled jobs (design "Peripheriques", tab 2). Top bar, then the settings tabs (filled by CeinShell from the settings the
      user may open: devices, scheduled jobs, local configuration), then the content. Every fx:id /
      handler of the controller is kept. -->
 <GridPane fx:id="jobSettingsRoot" styleClass="parentPane, ceinPage" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"

@@ -17,7 +17,7 @@
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Text?>
 
-<!-- CEIN: document scan window (design "Scan"): header with the document title and page count,
+<!-- SamaID: document scan window (design "Scan"): header with the document title and page count,
      preview with page thumbnails and zoom, side panel (source, add a page, selected page),
      footer Cancel / Save the document. Every fx:id and handler used by ScanPopUpViewController
      is kept; MOSIP buttons without a place in the design (stream, preview, page arrows) stay in
@@ -142,7 +142,7 @@
                     </StackPane>
                   </graphic>
                 </Button>
-                <!-- CEIN: load a document from disk (PDF / image) -->
+                <!-- SamaID: load a document from disk (PDF / image) -->
                 <Button fx:id="browseBtn" graphicTextGap="8.0" managed="${browseBtn.visible}" maxWidth="Infinity" mnemonicParsing="false" onAction="#browseFile" styleClass="ceinSecondary, ceinScanFull" text="%ceinScanBrowse">
                   <graphic>
                     <StackPane>

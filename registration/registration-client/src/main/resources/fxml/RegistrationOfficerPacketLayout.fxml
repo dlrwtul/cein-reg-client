@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: operator home (design "Accueil"). Every fx:id / handler used by PacketHandlerController is
+<!-- SamaID: operator home (design "Accueil"). Every fx:id / handler used by PacketHandlerController is
      kept. Registration process tiles are added by the controller in registrationGridPane. -->
 <GridPane fx:id="homeContent" styleClass="homeContent, ceinPage" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
   fx:controller="io.mosip.registration.controller.reg.PacketHandlerController">
@@ -183,7 +183,7 @@
                       </children>
                     </GridPane>
 
-                    <!-- kept for MOSIP compatibility; hidden in the CEIN configuration
+                    <!-- kept for MOSIP compatibility; hidden in the SamaID configuration
                          (operator onboarding skipped, centre remap handled by the admin) -->
                     <GridPane fx:id="updateOperatorBiometricsPane" managed="false" onMouseClicked="#onBoardUser" styleClass="ceinHomeRow" visible="false">
                       <children>

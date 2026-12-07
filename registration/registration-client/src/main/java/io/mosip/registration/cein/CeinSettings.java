@@ -3,12 +3,12 @@ package io.mosip.registration.cein;
 import io.mosip.registration.context.ApplicationContext;
 
 /**
- * Single entry point for every CEIN-specific setting of the registration client.
+ * Single entry point for every SamaID-specific setting of the registration client.
  *
  * <p>Values are read from the MOSIP application map (global parameters synced from the
  * config server, overridden by local preferences), so each key can be set in
  * {@code registration-default.properties} on the config server. When a key is absent the
- * default below applies; the defaults reproduce the behaviour of the CEIN build.</p>
+ * default below applies; the defaults reproduce the behaviour of the SamaID build.</p>
  */
 public final class CeinSettings {
 

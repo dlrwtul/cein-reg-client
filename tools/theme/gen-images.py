@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate registration-client/src/main/resources/images_cein/ (CEIN image theme).
+"""Generate registration-client/src/main/resources/images_cein/ (SamaID image theme).
 
 The client looks for an image in images_<theme>/ first and falls back to images/.
 Only recoloured icons are written here:
-  - MOSIP magenta / pink icons -> CEIN green (white and grey details are kept)
-  - white header icons (shown on the white CEIN top bar) -> ink
+  - MOSIP magenta / pink icons -> SamaID green (white and grey details are kept)
+  - white header icons (shown on the white SamaID top bar) -> ink
 Run: python3 tools/theme/gen-images.py   (requires Pillow)
 """
 import pathlib
@@ -16,7 +16,7 @@ OUT = ROOT / "registration/registration-client/src/main/resources/images_cein"
 GREEN = (0, 107, 51)
 INK = (46, 59, 71)
 HEADER_ICONS = ["User.png", "RegCentreLocation.png", "system.png", "hamburger.png", "Home-small.png", "DocumentClose.png"]
-# large single-colour icons: resized to 64 px and filled with the CEIN green
+# large single-colour icons: resized to 64 px and filled with the SamaID green
 FLAT_ICONS = ["browse.png"]
 
 

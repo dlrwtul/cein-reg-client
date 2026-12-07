@@ -30,7 +30,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
 
 /**
- * CEIN application shell: every screen shown after login is placed next to a collapsible side
+ * SamaID application shell: every screen shown after login is placed next to a collapsible side
  * navigation (see BaseController.getScene). The navigation only calls the existing MOSIP actions.
  */
 public final class CeinShell {
@@ -65,7 +65,7 @@ public final class CeinShell {
 			fillSettingsTabs(screen);
 			return shell;
 		} catch (RuntimeException e) {
-			LOGGER.error("CEIN shell not applied", e);
+			LOGGER.error("SamaID shell not applied", e);
 			return screen;
 		}
 	}
@@ -171,7 +171,7 @@ public final class CeinShell {
 		HBox flagBar = new HBox(band("#00853F"), band("#FDEF42"), band("#E31B23"));
 		flagBar.getStyleClass().add("ceinNavFlagBar");
 
-		Label brand = new Label("CEIN");
+		Label brand = new Label("SamaID");
 		brand.getStyleClass().add("ceinNavBrand");
 		Label brandSub = new Label(label("ceinNavSubtitle", "Enregistrement"));
 		brandSub.getStyleClass().add("ceinMuted");
@@ -278,7 +278,7 @@ public final class CeinShell {
 		try {
 			action.run();
 		} catch (RuntimeException e) {
-			LOGGER.error("CEIN navigation action failed", e);
+			LOGGER.error("SamaID navigation action failed", e);
 		}
 	}
 

@@ -128,7 +128,7 @@ public class SettingsController extends BaseController {
 		int rowIndex = 0;
 		int columnIndex = 0;
 		for (SettingsSchema schema : settings) {
-			// CEIN: one card per setting the user may open, with a line icon (the server icon is not used)
+			// SamaID: one card per setting the user may open, with a line icon (the server icon is not used)
 			String tileLabel = io.mosip.registration.cein.CeinStatus.settingLabel(schema.getFxml(),
 					schema.getLabel().get(ApplicationContext.applicationLanguage()));
 			VBox vbox = new VBox(12);
@@ -195,7 +195,7 @@ public class SettingsController extends BaseController {
 		}
 	}
 
-	/** CEIN: opens a settings screen from the tabs of the settings screens (no pop-up involved). */
+	/** SamaID: opens a settings screen from the tabs of the settings screens (no pop-up involved). */
 	public void openScreen(String fxmlName, String headerLabel) {
 		loadFXML(fxmlName, headerLabel);
 	}
@@ -235,7 +235,7 @@ public class SettingsController extends BaseController {
 	}
 
 	private GridPane createGridPane(int size) {
-		// CEIN: tiles of the settings the user may open, four per row
+		// SamaID: tiles of the settings the user may open, four per row
 		GridPane gridPane = new GridPane();
 		gridPane.setHgap(16);
 		gridPane.setVgap(16);

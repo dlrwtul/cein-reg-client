@@ -167,7 +167,7 @@ public class LoginController extends BaseController implements Initializable {
 	@FXML
 	private Label versionValueLabel;
 
-	// CEIN login footer (design "Main"): workstation and centre
+	// SamaID login footer (design "Main"): workstation and centre
 	@FXML
 	private Label ceinStationChip;
 	@FXML
@@ -259,7 +259,7 @@ public class LoginController extends BaseController implements Initializable {
 
 		try {
 			List<GenericDto> languages = getConfiguredLanguagesForLogin();
-			// CEIN: only the forced language (French by default) is offered; with a single
+			// SamaID: only the forced language (French by default) is offered; with a single
 			// language the combobox below is hidden by the standard logic.
 			String forcedLang = CeinSettings.getUsableForcedLanguage(RegistrationConstants.LABELS);
 			if (forcedLang != null) {
@@ -365,7 +365,7 @@ public class LoginController extends BaseController implements Initializable {
 		primaryStage.setY(bounds.getMinY());
 		primaryStage.setWidth(bounds.getWidth());
 		primaryStage.setHeight(bounds.getHeight());
-		// CEIN: the window opens maximized but can be resized / restored by the operator
+		// SamaID: the window opens maximized but can be resized / restored by the operator
 		primaryStage.setResizable(true);
 		primaryStage.setMinWidth(Math.min(CeinSettings.getWindowMinWidth(), bounds.getWidth()));
 		primaryStage.setMinHeight(Math.min(CeinSettings.getWindowMinHeight(), bounds.getHeight()));
@@ -1046,7 +1046,7 @@ public class LoginController extends BaseController implements Initializable {
 
 	}
 
-	/** CEIN: workstation and registration centre of this machine, shown under the login card. */
+	/** SamaID: workstation and registration centre of this machine, shown under the login card. */
 	private void fillCeinFooter() {
 		try {
 			org.springframework.context.ApplicationContext context = ClientApplication.getApplicationContext();

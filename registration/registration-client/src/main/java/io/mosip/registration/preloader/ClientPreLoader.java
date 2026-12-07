@@ -36,7 +36,7 @@ public class ClientPreLoader extends Preloader {
     private Button stopClient = new Button("Arrêter le client");
     private Button hidePreLoader = new Button("Fermer");
 
-    // CEIN: readable start-up steps (the raw technical log stays available below)
+    // SamaID: readable start-up steps (the raw technical log stays available below)
     private final VBox steps = new VBox(8);
 
     @Override
@@ -49,7 +49,7 @@ public class ClientPreLoader extends Preloader {
         title.getStyleClass().add("ceinPreloaderTitle");
         String implementationVersion = ClientPreLoader.class.getPackage() == null ? null
                 : ClientPreLoader.class.getPackage().getImplementationVersion();
-        Label version = new Label("CEIN · version " + (implementationVersion == null ? "1.2.0.2" : implementationVersion));
+        Label version = new Label("SamaID · version " + (implementationVersion == null ? "1.2.0.2" : implementationVersion));
         version.getStyleClass().add("ceinMuted");
         VBox titles = new VBox(2, title, version);
         HBox header = new HBox(14, flag(), titles);
@@ -142,7 +142,7 @@ public class ClientPreLoader extends Preloader {
         try {
             scene.getStylesheets().add(getClass().getResource("/application-cein.css").toExternalForm());
         } catch (Exception e) {
-            logger.warn("CEIN stylesheet not found for the preloader");
+            logger.warn("SamaID stylesheet not found for the preloader");
         }
         primaryStage.initStyle(StageStyle.UNDECORATED);
         primaryStage.setWidth(820);

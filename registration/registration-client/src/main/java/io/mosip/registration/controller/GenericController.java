@@ -130,7 +130,7 @@ public class GenericController extends BaseController {
 	@FXML
 	private Button authenticate;
 
-	// CEIN: "Previous" button of the flow footer
+	// SamaID: "Previous" button of the flow footer
 	@FXML
 	private Button ceinBack;
 
@@ -200,8 +200,8 @@ public class GenericController extends BaseController {
 		String langCode = getRegistrationDTOFromSession().getSelectedLanguagesByApplicant().get(0);
 		java.util.ResourceBundle labels = ApplicationContext.getBundle(langCode, RegistrationConstants.LABELS);
 
-		// CEIN (design "Enregistrement"): label + field, outline button, hint
-		// CEIN: wraps onto several lines in a narrow window
+		// SamaID (design "Enregistrement"): label + field, outline button, hint
+		// SamaID: wraps onto several lines in a narrow window
 		FlowPane hBox = new FlowPane();
 		hBox.setAlignment(Pos.BOTTOM_LEFT);
 		hBox.setRowValignment(javafx.geometry.VPos.BOTTOM);
@@ -456,7 +456,7 @@ public class GenericController extends BaseController {
 	private GridPane getScreenGridPane(String screenName) {
 		GridPane gridPane = new GridPane();
 		gridPane.setId(screenName);
-		// CEIN: full width content, spacing handled by the ceinFormScreen style class
+		// SamaID: full width content, spacing handled by the ceinFormScreen style class
 		gridPane.getStyleClass().add("ceinFormScreen");
 		RowConstraints topRowConstraints = new RowConstraints();
 		RowConstraints midRowConstraints = new RowConstraints();
@@ -476,7 +476,7 @@ public class GenericController extends BaseController {
 		return gridPane;
 	}
 
-	/** CEIN: title of a field group card (groupLabel in the application language, else the first one). */
+	/** SamaID: title of a field group card (groupLabel in the application language, else the first one). */
 	private String getGroupTitle(UiFieldDTO field) {
 		if (field.getGroupLabel() == null || field.getGroupLabel().isEmpty()) {
 			return null;
@@ -514,7 +514,7 @@ public class GenericController extends BaseController {
 		next.setOnAction(getNextActionHandler());
 		authenticate.setOnAction(getRegistrationAuthActionHandler());
 
-		// CEIN (design): the process name is the page title of the top bar
+		// SamaID (design): the process name is the page title of the top bar
 		navigationAnchorPane.setVisible(false);
 		navigationAnchorPane.setManaged(false);
 		final String processLabel = navigationLabel.getText();
@@ -525,7 +525,7 @@ public class GenericController extends BaseController {
 		});
 	}
 
-	/** CEIN: previous visible step (the MOSIP tab handler allows going back without validation). */
+	/** SamaID: previous visible step (the MOSIP tab handler allows going back without validation). */
 	private void goToPreviousStep(TabPane tabPane) {
 		int index = tabPane.getSelectionModel().getSelectedIndex() - 1;
 		while (index >= 0 && tabPane.getTabs().get(index).isDisabled()) {
@@ -803,7 +803,7 @@ public class GenericController extends BaseController {
 			int rowIndex = 0;
 			GridPane gridPane = getScreenGroupGridPane(screenGridPane.getId()+"_col_1", screenGridPane);
 
-			// CEIN (design): title and caption of the screen (UI spec label / caption)
+			// SamaID (design): title and caption of the screen (UI spec label / caption)
 			String screenLang = getRegistrationDTOFromSession().getSelectedLanguagesByApplicant().get(0);
 			String screenCaption = screenDTO.getCaption() == null ? null : screenDTO.getCaption().get(screenLang);
 			gridPane.add(io.mosip.registration.cein.CeinFormLayout.screenHeader(screenTab.getText(), screenCaption), 0, rowIndex++);
@@ -820,7 +820,7 @@ public class GenericController extends BaseController {
 				gridPane.add(additionalInfoCard, 0, rowIndex++);
 			}
 
-			// CEIN: one card per UI spec group (title = groupLabel), one row per alignment group
+			// SamaID: one card per UI spec group (title = groupLabel), one row per alignment group
 			VBox groupCard = null;
 			String currentGroup = null;
 			for(Entry<String, List<UiFieldDTO>> groupEntry : screenFieldGroups.entrySet()) {
@@ -835,7 +835,7 @@ public class GenericController extends BaseController {
 
 				FlowPane groupFlowPane = io.mosip.registration.cein.CeinFormLayout.row(new FlowPane());
 				groupFlowPane.prefWidthProperty().bind(groupCard.widthProperty().subtract(48));
-				// CEIN (design "Documents"): column headers above the first document row of a card
+				// SamaID (design "Documents"): column headers above the first document row of a card
 				boolean hasDocument = groupEntry.getValue().stream().anyMatch(f -> "fileupload".equalsIgnoreCase(f.getControlType()));
 				if (hasDocument && !groupCard.getProperties().containsKey("ceinDocHeader")) {
 					groupCard.getProperties().put("ceinDocHeader", true);

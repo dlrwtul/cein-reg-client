@@ -18,7 +18,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: packet upload (design "EnvoiPaquets"): search and filters, export, table, selection
+<!-- SamaID: packet upload (design "EnvoiPaquets"): search and filters, export, table, selection
      summary, save to device / upload. Every fx:id / handler of PacketUploadController is kept. -->
 <GridPane fx:id="uploadPacketRoot" styleClass="uploadPacketparentPane, ceinPage" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
   fx:controller="io.mosip.registration.controller.reg.PacketUploadController">

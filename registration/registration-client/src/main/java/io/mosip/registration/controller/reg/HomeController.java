@@ -57,13 +57,13 @@ public class HomeController extends BaseController implements Initializable {
 			LOGGER.info("REGISTRATION - REGSITRATION_HOME_PAGE_LAYOUT", APPLICATION_NAME, APPLICATION_ID,
 					"Constructing Registration Home Page");
 
-			// CEIN: operators (non DEFAULT users) are not sent to the onboarding screen when
+			// SamaID: operators (non DEFAULT users) are not sent to the onboarding screen when
 			// mosip.registration.cein.skip-onboarding-for-non-default-users is true (default).
 			// Their biometrics are then not captured/mapped on this machine at first login.
 			List<String> userRoles = SessionContext.userContext().getRoles();
 			if (CeinSettings.skipOnboardingForNonDefaultUsers() && !Role.isDefaultUser(userRoles)
 					&& Boolean.TRUE.equals(SessionContext.map().get(RegistrationConstants.ONBOARD_USER))) {
-				LOGGER.warn("CEIN: onboarding skipped for user {} (roles {})",
+				LOGGER.warn("SamaID: onboarding skipped for user {} (roles {})",
 						SessionContext.userContext().getUserId(), userRoles);
 				SessionContext.map().put(RegistrationConstants.ONBOARD_USER, false);
 				SessionContext.map().put(RegistrationConstants.ONBOARD_USER_UPDATE, false);

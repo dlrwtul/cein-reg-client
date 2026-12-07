@@ -153,7 +153,7 @@ public class HeaderController extends BaseController {
 	@FXML
 	private HBox settingsIconHBox;
 
-	// CEIN top bar
+	// SamaID top bar
 	@FXML
 	private Label ceinPageTitle;
 	@FXML
@@ -270,7 +270,7 @@ public class HeaderController extends BaseController {
 						.collect(Collectors.toList());
 				if (settingsByRole != null && !settingsByRole.isEmpty()) {
 					settingsIconHBox.setVisible(true);
-					// CEIN: the settings the user may open become the tabs of the settings screens
+					// SamaID: the settings the user may open become the tabs of the settings screens
 					java.util.List<String[]> tabs = new java.util.ArrayList<>();
 					for (SettingsSchema schema : settingsByRole) {
 						String label = schema.getLabel() == null ? schema.getName()
@@ -603,7 +603,7 @@ public class HeaderController extends BaseController {
 	}
 
 	/**
-	 * CEIN: starts the synchronisation of the Synchronisation page: same jobs, same follow-up as the
+	 * SamaID: starts the synchronisation of the Synchronisation page: same jobs, same follow-up as the
 	 * home page (logout when roles changed, restart, machine remap check), but the page that asked
 	 * for it is the one disabled / showing the progress.
 	 */

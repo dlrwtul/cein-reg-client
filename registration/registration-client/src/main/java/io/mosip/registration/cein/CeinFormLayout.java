@@ -15,7 +15,7 @@ import javafx.scene.layout.VBox;
 
 /**
  * Layout rules of the dynamic registration screens (GenericController), as validated in the
- * CEIN design:
+ * SamaID design:
  * <ul>
  * <li>one card per UI spec "group", titled with its groupLabel; a card without any visible field
  * is hidden;</li>

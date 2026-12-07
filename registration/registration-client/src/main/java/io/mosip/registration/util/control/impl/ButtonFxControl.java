@@ -84,7 +84,7 @@ public class ButtonFxControl extends FxControl {
 		});
 
 		fieldTitle.setText(String.join(RegistrationConstants.SLASH, labels)	+ getMandatorySuffix(uiFieldDTO));
-		// CEIN: the title sits above the buttons, which wrap onto several lines when the field is narrow
+		// SamaID: the title sits above the buttons, which wrap onto several lines when the field is narrow
 		simpleTypeVBox.setSpacing(6);
 		simpleTypeVBox.getChildren().add(fieldTitle);
 		hbox.setHgap(10);

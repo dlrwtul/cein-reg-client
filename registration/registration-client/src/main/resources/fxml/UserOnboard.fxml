@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: operator onboarding welcome (design "Onboarding"): greeting, the three steps, start button;
+<!-- SamaID: operator onboarding welcome (design "Onboarding"): greeting, the three steps, start button;
      the MOSIP user guide tiles follow in a second card. Every fx:id / handler of
      UserOnboardController is kept. -->
 <GridPane fx:id="onboardUser" styleClass="onboardUserParentPane, ceinPage" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"

@@ -72,7 +72,7 @@ public class AckReceiptController extends BaseController implements Initializabl
 	@Autowired
 	private SendNotificationController sendNotificationController;
 
-	// CEIN (design "Confirmation")
+	// SamaID (design "Confirmation")
 	@FXML
 	private javafx.scene.control.Label ceinAckRid;
 	@FXML
@@ -147,7 +147,7 @@ public class AckReceiptController extends BaseController implements Initializabl
 
 		String jobName = getRegistrationDTOFromSession().getRegistrationId() + "_Ack";
 		if (CeinSettings.getReceiptRollWidthMm() > 0) {
-			// CEIN: thermal roll printer (58/80 mm), see mosip.registration.cein.receipt.*
+			// SamaID: thermal roll printer (58/80 mm), see mosip.registration.cein.receipt.*
 			if (!ThermalReceiptPrinter.print(webView.getEngine(), jobName)) {
 				generateAlert(RegistrationConstants.ERROR, RegistrationUIConstants.getMessageLanguageSpecific(RegistrationUIConstants.PRINT_INITIATION_FAIL));
 				return;
@@ -177,7 +177,7 @@ public class AckReceiptController extends BaseController implements Initializabl
 		LOGGER.info("REGISTRATION - UI - ACK_RECEIPT_CONTROLLER", RegistrationConstants.APPLICATION_NAME,
 				RegistrationConstants.APPLICATION_ID, "Going to New Registration Page after packet creation");
 
-		// CEIN: a new registration of the same process starts right away (MOSIP went back home)
+		// SamaID: a new registration of the same process starts right away (MOSIP went back home)
 		String processId = getRegistrationDTOFromSession() != null ? getRegistrationDTOFromSession().getProcessId() : null;
 		clearRegistrationData();
 		goToHomePageFromRegistration();
@@ -186,14 +186,14 @@ public class AckReceiptController extends BaseController implements Initializabl
 		}
 	}
 
-	/** CEIN: "Back to home" link of the confirmation screen. */
+	/** SamaID: "Back to home" link of the confirmation screen. */
 	@FXML
 	public void goToHome(ActionEvent event) {
 		clearRegistrationData();
 		goToHomePageFromRegistration();
 	}
 
-	/** CEIN: registration number, applicant name, printer note and receipt preview width. */
+	/** SamaID: registration number, applicant name, printer note and receipt preview width. */
 	private void fillCeinDetails() {
 		try {
 			ResourceBundle labels = applicationContext.getApplicationLanguageLabelBundle();
@@ -226,7 +226,7 @@ public class AckReceiptController extends BaseController implements Initializabl
 	}
 
 	/**
-	 * CEIN: the receipt given to the applicant only carries the QR code, the registration id, the
+	 * SamaID: the receipt given to the applicant only carries the QR code, the registration id, the
 	 * name, the phone number and the centre. The full template is kept in the packet; if anything
 	 * goes wrong here it is shown instead, so that a receipt is always available.
 	 */
@@ -238,7 +238,7 @@ public class AckReceiptController extends BaseController implements Initializabl
 			String name = applicantName(registration);
 			String phone = io.mosip.registration.cein.CeinReceipt.applicantPhone(demographics);
 			if (name.isEmpty() || phone.isEmpty()) {
-				LOGGER.info("CEIN receipt: name \"{}\" / phone \"{}\" not found, demographic fields: {}", name, phone,
+				LOGGER.info("SamaID receipt: name \"{}\" / phone \"{}\" not found, demographic fields: {}", name, phone,
 						demographics.keySet());
 			}
 			String center = SessionContext.userContext().getRegistrationCenterDetailDTO().getRegistrationCenterName();

@@ -129,7 +129,7 @@ public class ScanPopUpViewController extends BaseController implements Initializ
 	@Autowired
 	private DocScannerFacade docScannerFacade;
 
-	// CEIN: "Parcourir" button - load a document image from disk
+	// SamaID: "Parcourir" button - load a document image from disk
 	@FXML
 	private Button browseBtn;
 	@FXML
@@ -137,7 +137,7 @@ public class ScanPopUpViewController extends BaseController implements Initializ
 	@FXML
 	private Text scanningMsg;
 
-	// CEIN: design "Scan" - header, thumbnails, zoom and source list
+	// SamaID: design "Scan" - header, thumbnails, zoom and source list
 	@FXML
 	private Label ceinScanTitle;
 	@FXML
@@ -224,12 +224,12 @@ public class ScanPopUpViewController extends BaseController implements Initializ
 		initCeinDesign(browseEnabled);
 	}
 
-	/** CEIN: opens the file chooser as soon as the window is shown ("Importer" in the document row). */
+	/** SamaID: opens the file chooser as soon as the window is shown ("Importer" in the document row). */
 	public void browseNow() {
 		Platform.runLater(this::browseFile);
 	}
 
-	/** CEIN: wires the controls of the "Scan" design to the MOSIP behaviour of this window. */
+	/** SamaID: wires the controls of the "Scan" design to the MOSIP behaviour of this window. */
 	private void initCeinDesign(boolean browseEnabled) {
 		ResourceBundle labels = applicationContext.getApplicationLanguageLabelBundle();
 		if (ceinScanHint != null) {
@@ -263,7 +263,7 @@ public class ScanPopUpViewController extends BaseController implements Initializ
 		totalScannedPages.textProperty().addListener(pagesChanged);
 	}
 
-	/** CEIN: page count in the header and one thumbnail per page (click = select the page). */
+	/** SamaID: page count in the header and one thumbnail per page (click = select the page). */
 	private void refreshCeinPages() {
 		if (ceinThumbs == null) {
 			return;
@@ -375,7 +375,7 @@ public class ScanPopUpViewController extends BaseController implements Initializ
 				popupStage.setMinHeight(docScanDevice.getHeight());
 				popupStage.setMinWidth(docScanDevice.getWidth());
 			} else {
-				// CEIN: no scanner (view / import only)
+				// SamaID: no scanner (view / import only)
 				popupStage.setMinHeight(560);
 				popupStage.setMinWidth(900);
 				captureBtn.setDisable(true);
@@ -847,7 +847,7 @@ public class ScanPopUpViewController extends BaseController implements Initializ
 	}
 
 	// ------------------------------------------------------------------
-	// CEIN: load a document (PDF or image) from the file system
+	// SamaID: load a document (PDF or image) from the file system
 	// ------------------------------------------------------------------
 
 	private static final int PDF_RENDER_DPI = 200;

@@ -193,7 +193,7 @@ public class BiometricFxControl extends FxControl {
 	}
 
 	private GridPane createGridPane() {
-		// CEIN: fixed modality column on the left, capture panel takes the remaining width
+		// SamaID: fixed modality column on the left, capture panel takes the remaining width
 		GridPane gridPane = new GridPane();
 		gridPane.getStyleClass().add("ceinBioField");
 		gridPane.setPadding(new Insets(4, 0, 0, 0));
@@ -258,7 +258,7 @@ public class BiometricFxControl extends FxControl {
 	}
 
 	private Button addModalityButton(Modality modality) {
-		// CEIN (design "Biometrie"): one row per modality, its name and its capture status
+		// SamaID (design "Biometrie"): one row per modality, its name and its capture status
 		Button button = new Button();
 		button.setId(uiFieldDTO.getId()+ modality+"Button");
 		button.setMaxWidth(Double.MAX_VALUE);
@@ -293,7 +293,7 @@ public class BiometricFxControl extends FxControl {
 	private static final String CAMERA = "M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z "
 			+ "M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0";
 
-	/** CEIN: icon of a modality (left hand, right hand = mirrored left hand, thumbs, eyes, face, photo). */
+	/** SamaID: icon of a modality (left hand, right hand = mirrored left hand, thumbs, eyes, face, photo). */
 	private Node modalityIcon(Modality modality) {
 		String path;
 		switch (modality) {
@@ -324,7 +324,7 @@ public class BiometricFxControl extends FxControl {
 		return badge;
 	}
 
-	/** CEIN: highlights the modality shown in the capture panel. */
+	/** SamaID: highlights the modality shown in the capture panel. */
 	private void markSelectedModality(Modality modality) {
 		if (this.node == null) {
 			return;

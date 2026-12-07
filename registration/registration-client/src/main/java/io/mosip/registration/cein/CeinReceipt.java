@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 /**
- * CEIN: compact acknowledgement receipt shown and printed after a registration. Only five items:
+ * SamaID: compact acknowledgement receipt shown and printed after a registration. Only five items:
  * the QR code, the registration id, the applicant's first and last name, the phone number and the
  * registration centre. The full server template stays in the packet (approval, upload); this page is
  * what the applicant takes away, sized for a 58/80 mm roll.

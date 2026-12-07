@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: settings chooser pop-up (the settings the user may open, as tiles; SettingsController
+<!-- SamaID: settings chooser pop-up (the settings the user may open, as tiles; SettingsController
      fills parentGridPane at column 1, row 1). Every fx:id / handler of SettingsController is kept. -->
 <VBox minWidth="620.0" prefWidth="660.0" styleClass="scanPage, ceinDialog" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
   fx:controller="io.mosip.registration.controller.SettingsController">

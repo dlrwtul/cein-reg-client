@@ -2702,7 +2702,7 @@ Working on new Css by taleev
     -fx-text-fill: #B3261E;
     -fx-font-weight: bold;
 }
-/* CEIN */
+/* SamaID */
 .ceinCountryTitle {
 	-fx-font-size: 20px;
 	-fx-font-weight: bold;
@@ -2716,7 +2716,7 @@ Working on new Css by taleev
 
 
 /* =====================================================================
-   CEIN theme - overrides appended after the colour-mapped MOSIP base
+   SamaID theme - overrides appended after the colour-mapped MOSIP base
    (application.css). Generated into application-cein.css by
    tools/theme/gen-theme.py. Edit this file, then regenerate.
    ===================================================================== */

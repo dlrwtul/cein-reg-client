@@ -57,7 +57,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
 
 /**
- * CEIN dashboard. Same information as the MOSIP dashboard page (counters, users, synchronisation
+ * SamaID dashboard. Same information as the MOSIP dashboard page (counters, users, synchronisation
  * jobs, versions) but drawn with native controls, built from the services the template generator
  * used. Data is read off the UI thread; a failing block never prevents the others from showing.
  */

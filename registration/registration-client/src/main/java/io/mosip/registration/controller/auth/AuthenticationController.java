@@ -161,7 +161,7 @@ public class AuthenticationController extends BaseController implements Initiali
 	@FXML
 	private ProgressIndicator progressIndicator;
 
-	// CEIN (design "AuthOperateur"): officer card, supervisor card
+	// SamaID (design "AuthOperateur"): officer card, supervisor card
 	@FXML
 	private javafx.scene.layout.VBox ceinAuthOperatorCard;
 	@FXML
@@ -875,7 +875,7 @@ public class AuthenticationController extends BaseController implements Initiali
 	}
 
 	/**
-	 * CEIN: shows which person is being authenticated. The officer card holds the authentication
+	 * SamaID: shows which person is being authenticated. The officer card holds the authentication
 	 * panes until the officer is authenticated; when the supervisor (reviewer) has to authenticate
 	 * because of a biometric exception, the panes move to the supervisor card.
 	 */

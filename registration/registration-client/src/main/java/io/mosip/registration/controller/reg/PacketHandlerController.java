@@ -99,7 +99,7 @@ public class PacketHandlerController extends BaseController implements Initializ
 	@FXML
 	private Label reRegistrationCountLbl;
 
-	// CEIN home (design "Accueil")
+	// SamaID home (design "Accueil")
 	@FXML
 	private Label ceinGreeting;
 	@FXML
@@ -294,7 +294,7 @@ public class PacketHandlerController extends BaseController implements Initializ
 		versionValueLabel.setText(softwareUpdateHandler.getCurrentVersion());
 
 		try {
-			// CEIN: tiles keep their icon on hover (light hover background)
+			// SamaID: tiles keep their icon on hover (light hover background)
 
 			setImage(syncDataImageView, RegistrationConstants.SYNC_IMG);	
 			setImage(downloadPreRegDataImageView, RegistrationConstants.DWLD_PRE_REG_DATA_IMG);
@@ -320,7 +320,7 @@ public class PacketHandlerController extends BaseController implements Initializ
 
 			List<PacketStatusDTO> reRegisterRegistrations = reRegistrationService.getAllReRegistrationPackets();
 
-			// CEIN: greeting and counters
+			// SamaID: greeting and counters
 			if (ceinGreeting != null && SessionContext.userContext() != null) {
 				String firstName = io.mosip.registration.cein.CeinStatus.firstName(SessionContext.userContext().getName());
 				if (!firstName.isEmpty()) {
@@ -591,7 +591,7 @@ public class PacketHandlerController extends BaseController implements Initializ
 	}
 
 	/**
-	 * CEIN (design "Synchronisation"): the Synchronisation entries of the navigation and of the home
+	 * SamaID (design "Synchronisation"): the Synchronisation entries of the navigation and of the home
 	 * page open the page (start button, running / last completed / history); they no longer start the
 	 * synchronisation straight away.
 	 */
@@ -750,7 +750,7 @@ public class PacketHandlerController extends BaseController implements Initializ
 			auditFactory.audit(AuditEvent.NAV_DASHBOARD, Components.NAVIGATION,
 					SessionContext.userContext().getUserId(), AuditReferenceIdTypes.USER_ID.getReferenceTypeId());
 
-			// CEIN: the dashboard is built natively by DashBoardController (no server template).
+			// SamaID: the dashboard is built natively by DashBoardController (no server template).
 			Parent root = BaseController.load(getClass().getResource(RegistrationConstants.DASHBOARD_PAGE));
 
 			LOGGER.info("REGISTRATION - LOAD_DASHBOARD_SCREEN - REGISTRATION_OFFICER_PACKET_CONTROLLER",
@@ -857,7 +857,7 @@ public class PacketHandlerController extends BaseController implements Initializ
 		}
 	}
 
-	// CEIN: process tiles are laid out in a grid of PROCESS_TILE_COLUMNS columns
+	// SamaID: process tiles are laid out in a grid of PROCESS_TILE_COLUMNS columns
 	private static final int PROCESS_TILE_COLUMNS = 4;
 
 	private void addParentRowConstraints(int size) {
@@ -876,7 +876,7 @@ public class PacketHandlerController extends BaseController implements Initializ
 	}
 
 	private GridPane buildRegistrationProcessPane(ProcessSpecDto processSpecDto) {
-		// CEIN (design "Accueil"): icon, process label and caption; the first tile is the main action
+		// SamaID (design "Accueil"): icon, process label and caption; the first tile is the main action
 		GridPane gridPane = new GridPane();
 		gridPane.getStyleClass().addAll("operationalPaneDetailsSync", "ceinProcessTile");
 		if (registrationGridPane.getChildren().isEmpty()) {
@@ -950,7 +950,7 @@ public class PacketHandlerController extends BaseController implements Initializ
 	}
 
 	/**
-	 * CEIN: starts a registration of the given process (same checks and language handling as a
+	 * SamaID: starts a registration of the given process (same checks and language handling as a
 	 * click on the process tile); used by the tiles and by "New registration" on the
 	 * acknowledgement screen.
 	 */
@@ -974,7 +974,7 @@ public class PacketHandlerController extends BaseController implements Initializ
 				languageSelectionController.setProcessId(processId);
 				String forcedLang = CeinSettings.getUsableForcedLanguage(RegistrationConstants.LABELS);
 				if (forcedLang != null) {
-					// CEIN: registrations are captured in the forced language only, no selection pop-up
+					// SamaID: registrations are captured in the forced language only, no selection pop-up
 					languageSelectionController.submitLanguagesAndProceed(List.of(forcedLang));
 				}
 				else if(isLanguageSelectionRequired()) {

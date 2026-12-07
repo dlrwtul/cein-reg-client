@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: validation of the registration (design "AuthOperateur"). Card 1: registration officer,
+<!-- SamaID: validation of the registration (design "AuthOperateur"). Card 1: registration officer,
      card 2: supervisor (shown when a biometric exception requires the reviewer authentication).
      The mode (password, OTP, fingerprint, iris, face) follows the server configuration per role;
      AuthenticationController shows one of the panes below and moves them into the card being

@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: synchronisation (design "Synchronisation"): start / stop card, then the follow-up tabs
+<!-- SamaID: synchronisation (design "Synchronisation"): start / stop card, then the follow-up tabs
      (running, last completed, history) with the jobs table. Every fx:id / handler of
      SyncDataProcessController is kept. -->
 <AnchorPane fx:id="syncDataPaneId" styleClass="ceinPage" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"

@@ -4,7 +4,7 @@ import javafx.scene.control.TableCell;
 import javafx.scene.text.Text;
 
 /**
- * CEIN: plain text cell that widens its column to the full text (dates, statuses, operator ids are
+ * SamaID: plain text cell that widens its column to the full text (dates, statuses, operator ids are
  * never cut with an ellipsis). The column keeps the largest width seen so far.
  */
 public class CeinFitCell<S, T> extends TableCell<S, T> {

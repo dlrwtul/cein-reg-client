@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: reason of a rejection (dialog). Every fx:id / handler of RejectionController is kept. -->
+<!-- SamaID: reason of a rejection (dialog). Every fx:id / handler of RejectionController is kept. -->
 <AnchorPane fx:id="rejectionPane" prefWidth="440.0" styleClass="rejectionParentPane, ceinDialog" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
   fx:controller="io.mosip.registration.controller.eodapproval.RejectionController">
   <children>

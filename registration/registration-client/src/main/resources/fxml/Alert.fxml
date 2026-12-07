@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- CEIN: system dialog (design "Dialogues"): coloured title by type (error red, note / warning
+<!-- SamaID: system dialog (design "Dialogues"): coloured title by type (error red, note / warning
      amber, success green), message, OK. Every fx:id / handler of AlertController is kept. -->
 <GridPane fx:id="alertGridPane" maxWidth="460.0" minWidth="420.0" prefWidth="440.0" styleClass="alertBox, ceinAlert" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
   fx:controller="io.mosip.registration.controller.reg.AlertController">
@@ -31,7 +31,7 @@
           </children>
         </HBox>
 
-        <!-- MOSIP elements without a place in the CEIN dialog (icon, close link), kept for the controller -->
+        <!-- MOSIP elements without a place in the SamaID dialog (icon, close link), kept for the controller -->
         <HBox fx:id="alertHbox" managed="false" visible="false">
           <children>
             <VBox fx:id="imageVbox">

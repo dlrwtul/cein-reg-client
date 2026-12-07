@@ -406,7 +406,7 @@ public class VirtualKeyboard {
 	}
 
 	public void changeControlOfKeyboard(TextField textField) {
-		// CEIN: physical keystrokes are no longer re-mapped to the virtual keyboard layout
+		// SamaID: physical keystrokes are no longer re-mapped to the virtual keyboard layout
 		// (keyboard_<lang>.properties); what the operator types goes straight to the field.
 		textField.textProperty().addListener(new ChangeListener<String>() {
 			@Override

@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: UIN update (design "MiseAJour"): UIN number, groups of information to update (one card
+<!-- SamaID: UIN update (design "MiseAJour"): UIN number, groups of information to update (one card
      per group of the process spec), Continue. Every fx:id / handler of UpdateUINController is kept. -->
 <GridPane fx:id="uinUpdateRoot" styleClass="updateUinparentPane, ceinPage" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
   fx:controller="io.mosip.registration.controller.reg.UpdateUINController">

@@ -97,7 +97,7 @@ public class DOBFxControl extends FxControl {
 		VBox yyyyBox = addDateTextField(uiFieldDTO, RegistrationConstants.YYYY,
 				resourceBundle.getString(RegistrationConstants.YYYY));
 		dobHBox.getChildren().add(yyyyBox);
-		/** CEIN: calendar button filling the three fields */
+		/** SamaID: calendar button filling the three fields */
 		dobHBox.getChildren().add(io.mosip.registration.cein.CeinDatePicker.create(
 				(TextField) ddBox.getChildren().get(1), (TextField) mmBox.getChildren().get(1),
 				(TextField) yyyyBox.getChildren().get(1),
@@ -130,7 +130,7 @@ public class DOBFxControl extends FxControl {
 		/** DOB Text Field */
 		TextField dateField = getTextField(uiFieldDTO.getId() + dd + RegistrationConstants.TEXT_FIELD, text,
 				RegistrationConstants.DEMOGRAPHIC_TEXTFIELD, prefWidth, false);
-		// CEIN: day / month / year / age share the width of the row
+		// SamaID: day / month / year / age share the width of the row
 		dateField.setPrefWidth(64);
 		dateField.setMinWidth(48);
 		dateField.setMaxWidth(Double.MAX_VALUE);

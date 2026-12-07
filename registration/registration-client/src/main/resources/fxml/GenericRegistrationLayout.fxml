@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: registration flow layout (designs "Enregistrement", "Documents", "Biometrie"...). The
+<!-- SamaID: registration flow layout (designs "Enregistrement", "Documents", "Biometrie"...). The
      process name is shown as the page title of the top bar; GenericController adds the screens
      (TabPane = steps) to anchorPane. Footer: Previous, messages, required-field hint, Next. -->
 <GridPane fx:id="genericScreen" styleClass="parentPane, ceinFlow" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"

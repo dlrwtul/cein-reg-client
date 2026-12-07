@@ -179,7 +179,7 @@ public class GenericBiometricsController extends BaseController {
 	@FXML
 	private GridPane checkBoxPane;
 
-	// CEIN (design "Biometrie")
+	// SamaID (design "Biometrie")
 	@FXML
 	private Label ceinBioInstruction;
 	@FXML
@@ -258,7 +258,7 @@ public class GenericBiometricsController extends BaseController {
 		setImage(scanImageView	, RegistrationConstants.SCAN_IMG);
 		setImage(closeButtonImageView	, RegistrationConstants.CLOSE_IMG);
 		if (ceinBioExceptions != null && checkBoxPane != null) {
-			// CEIN: the exceptions block is shown only for modalities that have an exception pane
+			// SamaID: the exceptions block is shown only for modalities that have an exception pane
 			final javafx.scene.layout.VBox exceptionsBlock = ceinBioExceptions;
 			// the pane itself opens in a modal (rare operation): it leaves the page layout
 			if (exceptionsBlock.getParent() instanceof Pane) {
@@ -358,7 +358,7 @@ public class GenericBiometricsController extends BaseController {
 		LOGGER.info("{} Biometrics captured", fxControl.getUiSchemaDTO().getId());
 	}
 
-	// ---------------------------------------------------------------- CEIN exceptions modal
+	// ---------------------------------------------------------------- SamaID exceptions modal
 
 	/** Number of fingers / eyes currently declared as exceptions in the exception pane. */
 	private int countExceptions() {
@@ -433,7 +433,7 @@ public class GenericBiometricsController extends BaseController {
 
 	private static final String ICON_WARNING = "M12 8v5M12 16.5v.01M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20.4h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z";
 
-	// CEIN: Scan button icon follows the modality (fingerprint / eye / face)
+	// SamaID: Scan button icon follows the modality (fingerprint / eye / face)
 	private static final String ICON_FINGERPRINT = "M12 11v2.5c0 3-1 5.5-2.5 7.5M8 5.6A7 7 0 0 1 19 11v2M5 9a7 7 0 0 0-.4 2.3v2M15.5 13c0 3-.6 5.5-1.8 7.6M8.6 11a3.5 3.5 0 0 1 6.9 0";
 	private static final String ICON_EYE = "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z";
 	private static final String ICON_FACE = "M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 10v1M15 10v1M9.5 15c.7.7 1.5 1 2.5 1s1.8-.3 2.5-1";
@@ -469,7 +469,7 @@ public class GenericBiometricsController extends BaseController {
 		Pane exceptionPane = getExceptionImagePane(currentModality, configBioAttributes, nonConfigBioAttributes,
 				fxControl.getUiSchemaDTO().getId());
 		if (exceptionPane != null) {
-			// CEIN: smaller hand / eyes picture (children are placed in a 200 x 200 area) so the page scrolls less
+			// SamaID: smaller hand / eyes picture (children are placed in a 200 x 200 area) so the page scrolls less
 			final double scale = 0.78;
 			exceptionPane.setPrefSize(200 * scale, 200 * scale);
 			exceptionPane.setMinSize(200 * scale, 200 * scale);
@@ -1067,7 +1067,7 @@ public class GenericBiometricsController extends BaseController {
 
 				LOGGER.info("Mouse Event by attempt Started");
 
-				// CEIN: the attempt is found from the clicked node (its id is retryAttempt_<n>)
+				// SamaID: the attempt is found from the clicked node (its id is retryAttempt_<n>)
 				int attempt = -1;
 				Node picked = mouseEvent.getPickResult() == null ? null : mouseEvent.getPickResult().getIntersectedNode();
 				while (picked != null && picked != bioRetryBox) {
@@ -1591,7 +1591,7 @@ public class GenericBiometricsController extends BaseController {
 		displayBiometric(modality);
 	}
 
-	// ---------------------------------------------------------------- CEIN helpers
+	// ---------------------------------------------------------------- SamaID helpers
 
 	private static String formatScore(double score) {
 		return score == Math.rint(score) ? String.valueOf((long) score) : String.valueOf(score);

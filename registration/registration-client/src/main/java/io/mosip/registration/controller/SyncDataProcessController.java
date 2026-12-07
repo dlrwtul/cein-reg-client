@@ -98,7 +98,7 @@ public class SyncDataProcessController extends BaseController implements Initial
 
 		setImage(homeImageView	, RegistrationConstants.HOME_IMG);
 
-		// CEIN (design "Synchronisation"): job status shown in colour (succeeded green, failed red)
+		// SamaID (design "Synchronisation"): job status shown in colour (succeeded green, failed red)
 		syncDataStatusId.setCellFactory(column -> new javafx.scene.control.TableCell<SyncDataProccessVO, String>() {
 			@Override
 			protected void updateItem(String item, boolean empty) {
@@ -117,7 +117,7 @@ public class SyncDataProcessController extends BaseController implements Initial
 		});
 	}
 
-	/** CEIN: marks the selected follow-up tab. */
+	/** SamaID: marks the selected follow-up tab. */
 	private void selectTab(Button selected) {
 		for (Button tab : new Button[] { syncDataRunningButton, syncDataLastCompletedButton, syncDataHistoryButton }) {
 			tab.getStyleClass().remove("ceinTabSelected");
@@ -211,7 +211,7 @@ public class SyncDataProcessController extends BaseController implements Initial
 
 	// Event Listener on Button[#startSyncDataButton].onAction
 	/**
-	 * CEIN (design "Synchronisation"): "Start the synchronisation" runs all the synchronisations with
+	 * SamaID (design "Synchronisation"): "Start the synchronisation" runs all the synchronisations with
 	 * the server now (it used to start the job scheduler); the list shows the result afterwards.
 	 */
 	@FXML

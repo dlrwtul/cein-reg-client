@@ -18,7 +18,7 @@
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.web.WebView?>
 
-<!-- CEIN: re-registration notifications (design "Reinscription"). Left: search, table, Authenticate
+<!-- SamaID: re-registration notifications (design "Reinscription"). Left: search, table, Authenticate
      and validate. Right: preview of the selected application with the follow-up buttons
      (Informed / Cannot inform) that act on the selected row (MOSIP behaviour). Every fx:id /
      handler of ReRegistrationController is kept. -->

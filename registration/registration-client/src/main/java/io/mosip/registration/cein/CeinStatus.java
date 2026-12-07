@@ -4,7 +4,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
 /**
- * Values shown in the CEIN top bar that are computed elsewhere (e.g. the last synchronisation
+ * Values shown in the SamaID top bar that are computed elsewhere (e.g. the last synchronisation
  * time computed by the home page). The top bar binds to them.
  */
 public final class CeinStatus {
@@ -38,7 +38,7 @@ public final class CeinStatus {
 		}
 	}
 
-	/** Label of a settings screen in the CEIN vocabulary (the server label is only the fallback). */
+	/** Label of a settings screen in the SamaID vocabulary (the server label is only the fallback). */
 	public static String settingLabel(String fxml, String serverLabel) {
 		String key = settingKey(fxml);
 		try {

@@ -83,7 +83,7 @@ public class DocumentFxControl extends FxControl {
 		this.uiFieldDTO = uiFieldDTO;
 		this.control = this;
 
-		// CEIN (design "Documents"): category | document type | reference number | file actions
+		// SamaID (design "Documents"): category | document type | reference number | file actions
 		GridPane row = new GridPane();
 		row.setHgap(16);
 		row.getStyleClass().addAll("ceinCard", "ceinDocRow");
@@ -184,7 +184,7 @@ public class DocumentFxControl extends FxControl {
 		return this.control;
 	}
 
-	/** CEIN: label of a button of the document row. */
+	/** SamaID: label of a button of the document row. */
 	private String ceinLabel(String key) {
 		ResourceBundle rb = ApplicationContext.getInstance()
 				.getBundle(getRegistrationDTo().getSelectedLanguagesByApplicant().get(0), RegistrationConstants.LABELS);
@@ -232,7 +232,7 @@ public class DocumentFxControl extends FxControl {
 		return info;
 	}
 
-	/** CEIN: "2 pages · PDF" (page count known when the document was captured in this session). */
+	/** SamaID: "2 pages · PDF" (page count known when the document was captured in this session). */
 	private void updateCeinInfo(Integer pages) {
 		if (ceinInfoLabel == null) {
 			return;
@@ -246,7 +246,7 @@ public class DocumentFxControl extends FxControl {
 				? documentDto.getRefNumber() : "");
 	}
 
-	/** CEIN: title of the scan window, "category - document type". */
+	/** SamaID: title of the scan window, "category - document type". */
 	public String getScanTitle() {
 		String category = String.join(RegistrationConstants.SLASH, uiFieldDTO.getLabel().values());
 		List<String> labels = new ArrayList<>();
@@ -600,7 +600,7 @@ public class DocumentFxControl extends FxControl {
 		//VBox vbox = new VBox();
 		field.setId(id);
 		field.setPrefWidth(prefWidth);
-		// CEIN: the category already names the row; the placeholder must not look like a chosen value
+		// SamaID: the category already names the row; the placeholder must not look like a chosen value
 		field.setPromptText(ceinLabel("ceinDocChoose"));
 		field.setDisable(isDisable);
 		field.setConverter((StringConverter<DocumentCategoryDto>) uiRenderForComboBox);
@@ -673,7 +673,7 @@ public class DocumentFxControl extends FxControl {
 		return true;
 	}
 
-	/** CEIN: a category offering a single document type does not ask the operator to choose it. */
+	/** SamaID: a category offering a single document type does not ask the operator to choose it. */
 	private void selectOnlyChoice(ComboBox<DocumentCategoryDto> comboBox) {
 		if (comboBox.getValue() == null && comboBox.getItems().size() == 1) {
 			comboBox.getSelectionModel().select(0);

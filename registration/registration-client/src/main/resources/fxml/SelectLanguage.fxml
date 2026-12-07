@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: input languages dialog (design "ChoixLangue"). Every fx:id / handler of
+<!-- SamaID: input languages dialog (design "ChoixLangue"). Every fx:id / handler of
      LanguageSelectionController is kept. -->
 <VBox minWidth="520.0" prefWidth="520.0" styleClass="scanPage, ceinDialog" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"
   fx:controller="io.mosip.registration.controller.reg.LanguageSelectionController">

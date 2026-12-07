@@ -19,7 +19,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-/** Renders an FXML screen inside the CEIN shell. usage: ShellPreview <resCopy> <out.png> <fxml> <active> <collapsed> */
+/** Renders an FXML screen inside the SamaID shell. usage: ShellPreview <resCopy> <out.png> <fxml> <active> <collapsed> */
 public class ShellPreview {
 	public static void main(String[] a) throws Exception {
 		Path res = Path.of(a[0]);

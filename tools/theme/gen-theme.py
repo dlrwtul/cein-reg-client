@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate registration-client/src/main/resources/application-cein.css.
 
-application-cein.css = MOSIP application.css with the CEIN palette and fonts
+application-cein.css = MOSIP application.css with the SamaID palette and fonts
                        substituted + tools/theme/cein-overrides.css appended.
 
 Run after editing application.css or cein-overrides.css:
@@ -16,9 +16,9 @@ BASE = RES / "application.css"
 OVERRIDES = pathlib.Path(__file__).with_name("cein-overrides.css")
 OUT = RES / "application-cein.css"
 
-# MOSIP colour -> CEIN colour (case-insensitive)
+# MOSIP colour -> SamaID colour (case-insensitive)
 PALETTE = {
-    "#005baa": "#006B33",  # main blue -> CEIN green
+    "#005baa": "#006B33",  # main blue -> SamaID green
     "#004887": "#00532A",  # dark blue -> dark green
     "#0b6a82": "#006B33",
     "#175768": "#00532A",

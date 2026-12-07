@@ -5,7 +5,7 @@ import java.io.InputStream;
 import javafx.scene.text.Font;
 
 /**
- * Registers the fonts of the CEIN theme (Inter, Space Grotesk - SIL Open Font License, see
+ * Registers the fonts of the SamaID theme (Inter, Space Grotesk - SIL Open Font License, see
  * /fonts/OFL-*.txt) so that they are available to every scene, the preloader included.
  */
 public final class CeinFonts {

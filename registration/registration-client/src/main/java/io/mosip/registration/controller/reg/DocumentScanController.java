@@ -161,7 +161,7 @@ public class DocumentScanController extends BaseController {
 	}
 
 	/**
-	 * CEIN: viewing a captured document or importing a file does not need a scanner, the window
+	 * SamaID: viewing a captured document or importing a file does not need a scanner, the window
 	 * opens without device in that case (scan / live view disabled).
 	 */
 	private boolean initializeAndShowScanPopup(boolean isPreviewOnly, boolean importOnly) {
@@ -193,7 +193,7 @@ public class DocumentScanController extends BaseController {
 		return true;
 	}
 
-	/** CEIN: opens the document window and the file chooser directly ("Importer"). */
+	/** SamaID: opens the document window and the file chooser directly ("Importer"). */
 	public void importDocument(String fieldId, FxControl fxControl) {
 		try {
 			this.fxControl = fxControl;

@@ -161,7 +161,7 @@ public class UpdateUINController extends BaseController implements Initializable
 		fxUtils.listenOnSelectedCheckBox(checkBox);
 		checkBoxKeeper.put(groupName, checkBox);
 		
-		// CEIN (design "MiseAJour"): one bordered card per group of fields, green border when checked
+		// SamaID (design "MiseAJour"): one bordered card per group of fields, green border when checked
 		GridPane gridPane = new GridPane();
 		gridPane.getStyleClass().add("ceinChoiceCard");
 		gridPane.setPrefWidth(260);

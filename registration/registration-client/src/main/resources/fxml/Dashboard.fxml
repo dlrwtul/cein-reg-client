@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- CEIN: native dashboard. The Velocity/WebView page of the server template is replaced by cards
+<!-- SamaID: native dashboard. The Velocity/WebView page of the server template is replaced by cards
      built by DashBoardController from the same services (counters, users, synchronisation jobs,
      versions). The header is the common one. -->
 <GridPane fx:id="dashBoardRootPane" styleClass="parentPane, ceinPage" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"

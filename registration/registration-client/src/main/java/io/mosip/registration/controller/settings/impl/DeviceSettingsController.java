@@ -66,7 +66,7 @@ public class DeviceSettingsController extends BaseController implements Settings
 	@FXML
 	private VBox contentPane;
 
-	// CEIN: "N devices ready" line of the detection card
+	// SamaID: "N devices ready" line of the detection card
 	@FXML
 	private Label ceinDeviceSummary;
 	private int ceinReady;
@@ -302,7 +302,7 @@ public class DeviceSettingsController extends BaseController implements Settings
 	}
 
 	private GridPane createGridPane(int size) {
-		// CEIN (design "Peripheriques"): device cards, two per row
+		// SamaID (design "Peripheriques"): device cards, two per row
 		GridPane gridPane = new GridPane();
 		gridPane.setAlignment(Pos.TOP_CENTER);
 		gridPane.setHgap(16);

@@ -18,7 +18,7 @@
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.web.WebView?>
 
-<!-- CEIN: supervisor approval (design "Approbation"). Left: search, export, table, Authenticate and
+<!-- SamaID: supervisor approval (design "Approbation"). Left: search, export, table, Authenticate and
      validate. Right: preview of the selected application (server template, no biometric images)
      with the decision buttons that act on the selected row (MOSIP behaviour). Every fx:id /
      handler of RegistrationApprovalController is kept. -->

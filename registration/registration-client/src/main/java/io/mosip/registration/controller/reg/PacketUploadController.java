@@ -166,7 +166,7 @@ public class PacketUploadController extends BaseController implements Initializa
 
 	private javafx.collections.ObservableList<PacketStatusVO> selectedPackets = javafx.collections.FXCollections.observableArrayList();
 
-	// CEIN (design "EnvoiPaquets")
+	// SamaID (design "EnvoiPaquets")
 	@FXML
 	private Label ceinSelectedCount;
 	@FXML
@@ -421,7 +421,7 @@ public class PacketUploadController extends BaseController implements Initializa
 	                super.updateItem(item, empty);
 
 	                TableRow<PacketStatusVO> currentRow = getTableRow();
-	                // CEIN: cells are recycled, so the disabled state must be reset (a cell that once showed an
+	                // SamaID: cells are recycled, so the disabled state must be reset (a cell that once showed an
 	                // uploaded packet stayed disabled and its box could no longer be ticked)
 	                boolean uploaded = currentRow != null && currentRow.getItem() != null && !empty
 	                        && uploadedPackets.contains(currentRow.getItem());
@@ -437,7 +437,7 @@ public class PacketUploadController extends BaseController implements Initializa
 					if (!displayData.wasUpdated()) {
 						continue;
 					}
-					// CEIN: act on the packet that was ticked (its position in the unsorted list), not on the
+					// SamaID: act on the packet that was ticked (its position in the unsorted list), not on the
 					// row at the same index of the sorted/filtered table, which is another packet
 					for (int i = displayData.getFrom(); i < displayData.getTo() && i < list.size(); i++) {
 						PacketStatusVO packet = list.get(i);

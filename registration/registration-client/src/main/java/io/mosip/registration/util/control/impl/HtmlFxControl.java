@@ -74,7 +74,7 @@ public class HtmlFxControl extends FxControl {
         });
         labels.removeAll(Collections.singletonList(null));
 
-        // CEIN: the consent text is long, so it sits in an accordion that is folded by default; the
+        // SamaID: the consent text is long, so it sits in an accordion that is folded by default; the
         // applicant opens it to read. The language is only named when several were selected.
         String title = String.join(RegistrationConstants.SLASH, labels);
 
@@ -208,7 +208,7 @@ public class HtmlFxControl extends FxControl {
     }
 
     /**
-     * CEIN: the registration language is forced to French, but the server may only provide the
+     * SamaID: the registration language is forced to French, but the server may only provide the
      * template (consent, ...) in other languages: when it is empty in the requested language, the
      * other languages are tried so that the applicant always sees a text.
      */

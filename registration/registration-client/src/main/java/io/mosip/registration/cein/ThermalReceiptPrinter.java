@@ -47,18 +47,18 @@ public final class ThermalReceiptPrinter {
 		int rollWidthMm = CeinSettings.getReceiptRollWidthMm();
 		Printer printer = findPrinter();
 		if (printer == null) {
-			LOGGER.error("CEIN receipt: no printer available");
+			LOGGER.error("SamaID receipt: no printer available");
 			return false;
 		}
 
 		PrinterJob job = PrinterJob.createPrinterJob(printer);
 		if (job == null) {
-			LOGGER.error("CEIN receipt: unable to create a print job on {}", printer.getName());
+			LOGGER.error("SamaID receipt: unable to create a print job on {}", printer.getName());
 			return false;
 		}
 
 		Paper paper = findRollPaper(printer, rollWidthMm).orElseGet(() -> {
-			LOGGER.warn("CEIN receipt: no {} mm paper exposed by driver of {}, using its default paper",
+			LOGGER.warn("SamaID receipt: no {} mm paper exposed by driver of {}, using its default paper",
 					rollWidthMm, printer.getName());
 			return printer.getDefaultPageLayout().getPaper();
 		});
@@ -69,7 +69,7 @@ public final class ThermalReceiptPrinter {
 
 		injectThermalStyle(engine, CeinSettings.getReceiptPrintableWidthMm(), rollWidthMm, layout.getPrintableWidth());
 
-		LOGGER.info("CEIN receipt: printing on {} - paper {} ({} x {} mm), printable width {} mm",
+		LOGGER.info("SamaID receipt: printing on {} - paper {} ({} x {} mm), printable width {} mm",
 				printer.getName(), paper.getName(), Math.round(paper.getWidth() / POINTS_PER_MM),
 				Math.round(paper.getHeight() / POINTS_PER_MM), Math.round(layout.getPrintableWidth() / POINTS_PER_MM));
 
@@ -85,7 +85,7 @@ public final class ThermalReceiptPrinter {
 					return printer;
 				}
 			}
-			LOGGER.warn("CEIN receipt: printer \"{}\" not found, using the default printer", wanted);
+			LOGGER.warn("SamaID receipt: printer \"{}\" not found, using the default printer", wanted);
 		}
 		return Printer.getDefaultPrinter();
 	}
@@ -141,7 +141,7 @@ public final class ThermalReceiptPrinter {
 		try {
 			engine.executeScript(STACK_SCRIPT);
 		} catch (RuntimeException e) {
-			LOGGER.error("CEIN receipt: unable to stack the receipt tables", e);
+			LOGGER.error("SamaID receipt: unable to stack the receipt tables", e);
 		}
 	}
 
@@ -153,7 +153,7 @@ public final class ThermalReceiptPrinter {
 		try {
 			engine.executeScript(script);
 		} catch (RuntimeException e) {
-			LOGGER.error("CEIN receipt: unable to inject the thermal stylesheet", e);
+			LOGGER.error("SamaID receipt: unable to inject the thermal stylesheet", e);
 		}
 		stackTables(engine);
 	}

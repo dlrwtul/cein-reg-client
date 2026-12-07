@@ -18,7 +18,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 /**
- * CEIN modal dialog (rounded card with a soft shadow on a transparent window): icon badge, title,
+ * SamaID modal dialog (rounded card with a soft shadow on a transparent window): icon badge, title,
  * subtitle, content, optional legend, footer with a counter and a "Done" button. Used for rare
  * operations that would otherwise overload a page (biometric exceptions).
  */

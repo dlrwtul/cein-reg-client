@@ -247,7 +247,7 @@ public class RegistrationApprovalController extends BaseController implements In
 		imageAnchorPane.setVisible(false);
 		filterField.clear();
 
-		// CEIN: on a narrow window the operator column gives way to the others (id, date, decision)
+		// SamaID: on a narrow window the operator column gives way to the others (id, date, decision)
 		if (approveRegistrationRootSubPane != null) {
 			approveRegistrationRootSubPane.widthProperty().addListener(
 					(observable, oldWidth, newWidth) -> operatorId.setVisible(newWidth.doubleValue() >= 1000));
@@ -267,7 +267,7 @@ public class RegistrationApprovalController extends BaseController implements In
 		operatorId.setCellValueFactory(new PropertyValueFactory<RegistrationApprovalVO, String>(
 				RegistrationConstants.OPERATOR_ID));
 		
-		// CEIN (design "Approbation"): the decision is shown as a word instead of an icon
+		// SamaID (design "Approbation"): the decision is shown as a word instead of an icon
 		statusComment.setCellFactory(param -> new TableCell<RegistrationApprovalVO, Image>() {
 			@Override
 			protected void updateItem(Image item, boolean empty) {
@@ -284,7 +284,7 @@ public class RegistrationApprovalController extends BaseController implements In
 		});
 
 		id.setCellFactory(param -> {
-			// CEIN: an application containing blocked words is flagged with a warning line (was a yellow cell);
+			// SamaID: an application containing blocked words is flagged with a warning line (was a yellow cell);
 			// a copy icon at the end of the cell copies the id
 			ResourceBundle cellLabels = applicationContext.getApplicationLanguageLabelBundle();
 			return new io.mosip.registration.cein.CeinCopyCell<RegistrationApprovalVO>(cellLabels.getString("ceinCopyId"),
@@ -339,13 +339,13 @@ public class RegistrationApprovalController extends BaseController implements In
 		LOGGER.info(LOG_REG_PENDING_APPROVAL, APPLICATION_NAME, APPLICATION_ID, "Page loading has been completed");
 	}
 
-	// CEIN: dossier shown in the preview, reused by the enlarged dialog
+	// SamaID: dossier shown in the preview, reused by the enlarged dialog
 	private String ceinAckContent;
 
 	@FXML
 	private Button ceinExpandBtn;
 
-	/** CEIN: opens the selected dossier in a large dialog, with the decision buttons. */
+	/** SamaID: opens the selected dossier in a large dialog, with the decision buttons. */
 	@FXML
 	public void expandPreview() {
 		if (ceinAckContent == null || ceinAckContent.isEmpty() || table.getSelectionModel().getSelectedItem() == null) {

@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: local configuration (design "Peripheriques", tab 3). Top bar, then the settings tabs (filled by CeinShell from the settings the
+<!-- SamaID: local configuration (design "Peripheriques", tab 3). Top bar, then the settings tabs (filled by CeinShell from the settings the
      user may open: devices, scheduled jobs, local configuration), then the content. Every fx:id /
      handler of the controller is kept. -->
 <GridPane fx:id="configSettingsRoot" styleClass="parentPane, ceinPage" xmlns="http://javafx.com/javafx/11" xmlns:fx="http://javafx.com/fxml/1"

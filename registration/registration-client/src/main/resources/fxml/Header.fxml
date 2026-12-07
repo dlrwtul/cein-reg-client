@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- CEIN: top bar of the logged-in screens (design "Topbar"): page title, network status and last
+<!-- SamaID: top bar of the logged-in screens (design "Topbar"): page title, network status and last
      synchronisation, device shortcuts, user menu (MOSIP menu items: operations, user guide, reset
      password, logout). The centre and the machine are shown at the bottom of the navigation.
      Every fx:id / handler of HeaderController is kept. -->
@@ -93,7 +93,7 @@
       </children>
     </HBox>
 
-    <!-- MOSIP header items shown elsewhere in the CEIN layout (navigation: home, settings, centre, machine) -->
+    <!-- MOSIP header items shown elsewhere in the SamaID layout (navigation: home, settings, centre, machine) -->
     <VBox managed="false" visible="false">
       <children>
         <HBox fx:id="settingsIconHBox" visible="false">
