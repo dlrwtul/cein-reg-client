@@ -235,6 +235,17 @@ public class HtmlFxControl extends FxControl {
             if (first == null) {
                 first = content;
             }
+            if (candidate.equals(langCode) && (content == null || content.trim().isEmpty()
+                    || content.contains("Template Name not set"))) {
+                // no template in the applicant's language: the text configured or bundled for this
+                // language comes before a template in another language (the applicant must read his own)
+                String local = localConsentText(langCode);
+                if (local != null) {
+                    LOGGER.warn("Template {} is empty in {} language, showing the configured / bundled text",
+                            this.uiFieldDTO.getTemplateName(), langCode);
+                    return local;
+                }
+            }
             if (content != null && !content.trim().isEmpty() && !content.contains("Template Name not set")) {
                 if (!candidate.equals(langCode)) {
                     LOGGER.warn("Template {} is empty in {} language, showing the {} version", 
@@ -244,6 +255,27 @@ public class HtmlFxControl extends FxControl {
             }
         }
         return first;
+    }
+
+    /** SamaID: text configured for this deployment, else the bundled default of the language; null if none. */
+    private String localConsentText(String langCode) {
+        String text = io.mosip.registration.cein.CeinSettings.getString(
+                "mosip.registration.cein.consent-text." + langCode,
+                io.mosip.registration.cein.CeinSettings.getString("mosip.registration.cein.consent-text", ""));
+        if (text == null || text.trim().isEmpty()) {
+            try {
+                java.util.ResourceBundle bundle = io.mosip.registration.context.ApplicationContext.getBundle(langCode, RegistrationConstants.LABELS);
+                if (bundle != null && bundle.containsKey("ceinConsentDefault")) {
+                    text = bundle.getString("ceinConsentDefault");
+                }
+            } catch (RuntimeException e) {
+                LOGGER.debug("No bundled consent text for {}", langCode);
+            }
+        }
+        if (text == null || text.trim().isEmpty()) {
+            return null;
+        }
+        return "<html><body style=\"font-family:sans-serif;color:#0E1A24;line-height:1.5\">" + text + "</body></html>";
     }
 
     private String buildContent(String langCode) {
